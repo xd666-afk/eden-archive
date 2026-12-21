@@ -1,0 +1,43 @@
+.instrument{--fig-hi:#94e5dc;--fig-mute:#abc0cd;--fig-line:#a7c8cb30;color:#eff4f2;background:#0d2029;border:1px solid var(--fig-line);padding:22px;margin:32px 0;font:14px/1.75 "Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:.02em;overflow:hidden}
+.instrument .fig-head,.instrument .fig-value,.fig-range{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.instrument .fig-head b{font-size:18px;letter-spacing:.05em}
+.instrument .fig-head small{font:12px "Microsoft YaHei",sans-serif;letter-spacing:.07em;color:var(--fig-mute)}
+.fig-modes{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.instrument button{border:1px solid var(--fig-line);padding:7px 13px;font-size:14px;color:#cedee0}
+.instrument button[aria-pressed=true]{color:#0c252c;background:var(--fig-hi);border-color:var(--fig-hi)}
+.instrument button:hover:not([aria-pressed=true]){color:var(--fig-hi);border-color:var(--fig-hi)}
+.instrument button:focus-visible,.fig-range input:focus-visible{outline:2px solid var(--fig-hi);outline-offset:2px}
+.fig-display svg{width:100%;background-image:linear-gradient(#a7dbec0b 1px,transparent 1px),linear-gradient(90deg,#a7dbec0b 1px,transparent 1px);background-size:23px 23px;border-block:1px solid var(--fig-line);padding-block:10px;display:block;aspect-ratio:632/247;height:auto}
+.fig-display text{font:19px "Microsoft YaHei",sans-serif;fill:#d2e3e8;letter-spacing:.04em}
+.fig-display .em{fill:#ffd28b;font-weight:700}
+.fig-display .loc{fill:#ffe0a8;stroke:#16272a;stroke-width:2;animation:fieldSpot .38s ease-out both}
+.fig-display .blue{fill:var(--fig-hi)}
+.fig-display text.on-ice{fill:#122f37}
+.fig-display .ice-cut{stroke:#6f97ab}
+.fig-display .plume{stroke:#c19868}
+.fig-display .ground{stroke:#b0ac83}
+.fig-display .support{stroke:#b0ac8388}
+.instrument[data-figure=pass] .fig-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.instrument[data-figure=pass] .fig-modes button{padding-inline:2px}
+@media(max-width:615px){.instrument[data-figure=pass] .fig-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fig-display .fine{stroke:#88a7b7;stroke-dasharray:5 7}
+.fig-display .aqua{stroke:#80dfe2}
+.fig-display .fg{stroke:#e4ce9e}
+.fig-display .stream,.fig-display .rain{stroke:#78e0ec;fill:none;stroke-dasharray:12 9;animation:flowTrace 1.85s linear 3}
+.fig-display .rain{animation-direction:reverse}
+.fig-display .halo{stroke:#78e0ec55}
+.fig-display .sea{stroke:#3388a9}
+.fig-display .forest{stroke:#81ac85}
+.fig-display .pitch{stroke:#17101d}
+.fig-display .salt{stroke:#e4e6df}
+.fig-value{margin-top:15px}
+.fig-value span{color:var(--fig-hi);font:500 19px/1.5 Bahnschrift,"Microsoft YaHei",sans-serif;letter-spacing:.04em}
+.fig-desc{font-size:15px;color:#e0e8e6;line-height:1.9;margin-top:7px}
+.fig-range{margin-top:10px;min-height:42px}
+.fig-range input{flex:1;min-width:30px;cursor:pointer;accent-color:var(--fig-hi);padding:0;min-height:30px}
+.fig-range output{min-width:46px;text-align:right;color:var(--fig-hi)}
+.fig-key{border-top:1px solid var(--fig-line);font-size:13px;color:var(--fig-mute);padding-top:12px;margin-top:15px}
+@keyframes flowTrace{to{stroke-dashoffset:-84}}
+@keyframes fieldSpot{from{stroke-width:6;stroke:#f5d3a7bb}to{stroke-width:2;stroke:#16272a}}
+@media(max-width:600px){.instrument{padding:16px 13px;margin:25px 0}.instrument .fig-head small{font-size:10px}.instrument .fig-head b{font-size:16px}.instrument button{font-size:12px;padding:7px 9px;min-height:36px}.fig-modes{gap:5px;margin:13px 0}.fig-display svg{margin-left:-5px;width:calc(100% + 10px);aspect-ratio:632/276}.fig-desc{font-size:14px}.fig-value span{font-size:17px}.fig-display text{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.fig-display *{animation:none!important}}

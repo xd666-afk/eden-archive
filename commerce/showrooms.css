@@ -1,0 +1,450 @@
+/* 各家门面共用的按钮、价签及图注。 */
+.show{--h:clamp(500px,42vw,765px);--main:var(--tone);--base:var(--stock);position:relative;isolation:isolate;overflow:hidden;line-height:1.5}
+.show :is(h1,h2,p){text-wrap:pretty}
+.show h1{font-size:clamp(54px,5.6vw,106px);line-height:1.13;font-weight:900;color:inherit;letter-spacing:-.025em}
+.show p{font-size:clamp(16px,1.28vw,24px);line-height:1.85}
+.show .s-pitch{position:relative;z-index:1}
+.show .s-tag{font:700 clamp(19px,1.89vw,36px)/1.5 var(--serif);letter-spacing:.03em;margin-top:14px}
+.show [class*=s-] button{cursor:pointer}
+.show button:focus-visible{outline:3px solid #ff753a;outline-offset:4px}
+.s-kicker,.s-link,.s-buy{display:flex;align-items:center;gap:12px}
+.s-kicker{line-height:1.6;font-size:clamp(13px,1.03vw,18px);letter-spacing:.08em;font-weight:700;margin-bottom:clamp(18px,1.8vw,30px)}
+.s-kicker i{background:var(--slope);display:block;flex:none;width:28px;height:13px}
+.s-link{width:max-content;min-height:41px;letter-spacing:.025em;font-weight:700;font-size:clamp(14px,1vw,19px);border-bottom:1px solid}
+.show .s-link:is(:hover,:focus-visible){color:inherit;opacity:.88}
+.s-buy{font:700 clamp(16px,1.2vw,22px) var(--sans);width:max-content;max-width:100%;min-height:clamp(54px,4.5vw,73px);background:var(--main);color:var(--base);padding:12px clamp(20px,1.8vw,36px);gap:clamp(14px,1.7vw,32px)}
+.s-buy b{display:inline-flex;align-items:center;font:700 1.23em/1 var(--mono)}
+.s-buy>svg,.s-link>svg,.s-halls button>svg:last-child{transition:transform .3s var(--ease)}
+.show .s-buy:is(:hover,:focus-visible),.show .s-choices button:is(:hover,:focus-visible){background:var(--highlight,#121f1a);color:white}
+.s-buy:hover>svg,.s-link:hover>svg,.s-halls button:hover>svg:last-child{transform:translate(4px,-2px)}
+.s-choices{display:flex;width:max-content;border:1px solid;max-width:100%;margin:clamp(24px,2.7vw,55px) 0 16px}
+.s-choices button{font-size:clamp(14px,1.12vw,21px);padding:.7em 1.38em;position:relative;letter-spacing:.04em;font-weight:700;flex:1;white-space:nowrap}
+.s-choices button+button:before{content:"";position:absolute;left:0;width:1px;inset-block:0;background:var(--main)}
+.s-choices button[aria-pressed=true]{background:var(--main);color:var(--base)}
+.s-offer p,.part-text p{font-size:clamp(15px,1.16vw,21px);line-height:1.8}
+.s-offer p{min-height:3.6em;max-width:23em;margin-bottom:clamp(17px,1.8vw,30px)}
+.show .s-pin{position:absolute;width:clamp(40px,3.1vw,57px);height:auto;aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;background:#17232cd9;color:#fff;z-index:2;box-shadow:0 2px 18px #15222e52}
+.show .s-pin:enabled:hover,.show .s-pin[aria-pressed=true]{color:white;background:#dc471b}
+.show .s-pin[aria-pressed=true]:after{content:"";inset:-7px;position:absolute;border:1px solid #f35e1d;border-radius:inherit}
+.s-pin svg{transition:transform .35s var(--ease)}
+.s-pin[aria-pressed=true] svg{transform:rotate(45deg)}
+.part-text strong{font-size:clamp(19px,1.5vw,26px);line-height:1.4}
+/* 站前百货　钟下集合 */
+.s-store{background:#392214;color:#ffedce}
+.station,.s-halls{position:relative;padding-inline:var(--pad)}
+.station{min-height:clamp(425px,35.8vw,700px);padding-block:clamp(44px,4.4vw,91px);display:flex;align-items:center}
+.station-view,.station-view:after{position:absolute;inset:0}
+.station-view .photo{object-position:50% 47%}
+.station-view:after{content:"";background:linear-gradient(90deg,#180e08e0 0%,#211009b5 22%,#2415071a 67%),linear-gradient(transparent 74%,#1e100974)}
+.station-title{position:relative;padding-left:clamp(14px,2.2vw,44px);border-left:3px double #ecd59a9c}
+.station-title h1{font:900 clamp(63px,6.25vw,121px)/1.2 var(--serif);letter-spacing:.075em;text-shadow:0 4px 15px #240e0490}
+.station-title p{font-family:var(--serif);font-weight:700;letter-spacing:.14em;margin:clamp(17px,1.8vw,39px) 0}
+.station-title .s-kicker{color:#f8d6a4;margin-bottom:16px}
+.doors{display:flex;gap:9px}
+.doors button{text-align:left;background:#f9e6bc;color:#632c1f;padding:12px 23px;font-size:clamp(16px,1.24vw,22px);font-weight:800}
+.doors button+button{color:#f9e6bc;background:#22120996;border:1px solid #ede0b5a6}
+.doors button>svg{margin-left:19px;width:18px}
+.doors small{display:block;font:600 .85em/1.3 var(--mono);letter-spacing:.04em;margin-top:5px}
+.doors button:enabled:hover{background:#ab432b;color:white}
+.s-halls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#822f20;border-block:4px double #ecce91}
+.s-halls button{display:flex;align-items:center;text-align:left;gap:1.2vw;border-inline-start:1px solid #ffebbf52;padding:clamp(21px,1.9vw,41px) 2.15vw;font-weight:700;font-size:clamp(19px,1.55vw,31px);letter-spacing:.07em}
+.s-halls button:last-child{border-inline-end:1px solid #ffebbf52}
+.s-halls small{display:block;font:500 clamp(13px,1vw,18px)/1.65 var(--sans);margin-top:4px;letter-spacing:.03em}
+.s-halls button>svg:first-child{fill:none;stroke:currentColor;stroke-width:3;width:clamp(35px,3vw,70px);height:auto}
+.s-halls button>svg:last-child{margin-left:auto}
+.s-halls button:enabled:hover{background:#f6d9a5;color:#63291e}
+.s-all{padding:9px 18px;font-size:15px;border:1px solid currentColor}
+#goods:focus{outline:none}
+/* 峡口　落日瓶签 */
+.s-gorge{color:#123f2c;background:#f0e2b6 radial-gradient(ellipse at 51% 44%,#fff8d8,#f3e6bd 65%,#e5cf99);padding:clamp(45px,5.35vw,128px) var(--pad) clamp(100px,10.7vw,205px);min-height:var(--h);display:flex;align-items:center}
+.s-gorge .s-pitch{width:49%;padding-left:2vw}
+.s-gorge h1{font:900 clamp(49px,6.1vw,118px)/1.14 var(--serif);letter-spacing:.025em}
+.s-gorge .s-kicker i,.s-gorge .s-tag{color:#a9421c}
+.g-landscape{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1}
+.s-gorge-art{position:absolute;inset:5% var(--pad) 7% 50%;display:grid;place-items:center;pointer-events:none}
+.s-gorge-art .photo{position:absolute;height:100%;width:100%;object-fit:contain;transform:rotate(8deg);filter:drop-shadow(15px 18px 10px #09221547)}
+.g-sun{position:absolute;top:5%;width:min(80%,35vw,720px);aspect-ratio:1;border-radius:50%;background:linear-gradient(175deg,#ed6429,#d6410c);z-index:-2;outline:1px solid #cd572385;outline-offset:10px}
+.drops{position:absolute;inset:0}
+.drops i{position:absolute;display:block;width:calc(5px + var(--i)*.65px);aspect-ratio:1;border:1px solid #fffbe7a8;border-radius:50%;box-shadow:inset 1px 1px #fffdf294,0 0 3px #c5791733}
+.g-bottom{position:absolute;bottom:0;left:0;padding:0 var(--pad);width:100%;display:flex;align-items:center;gap:1em;height:46px;color:#f6e7b7;background:#103c2c;letter-spacing:.17em;font:700 12px var(--mono);border-bottom:6px double #fa8638}
+.g-bottom i{height:1px;flex:1;background:#f6e7b76e}
+/* 九仓　罐身印刷 */
+.s-silo{background-color:#ab2813;background-image:radial-gradient(circle at 80% 86%,#db4618,#a92813);color:#ffe6b6;--main:#ffe7af;--base:#9b240f;--highlight:#662315;min-height:var(--h);display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(45px,5.2vw,112px) var(--pad);border-bottom:12px double #ffe3a9}
+.s-silo:after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffc8843d 1px,transparent 1px);background-size:5px 5px;mask-image:linear-gradient(100deg,#000 0,transparent 49%,#000 95%)}
+.s-silo h1{font-size:clamp(61px,7.6vw,149px);letter-spacing:-.07em;text-shadow:4px 5px 0 #7f180c;font-style:italic;width:max-content;padding-right:.16em}
+.s-silo h1 span{display:inline-block;background:#ffe4a8;color:#b02c16;letter-spacing:.06em;writing-mode:vertical-rl;font:900 .37em/1.17 var(--sans);padding:.24em .18em;text-shadow:none;transform:skew(-9deg);margin-left:.6em}
+.s-silo .s-tag{font-size:clamp(22px,2.28vw,45px)}
+.s-can{position:relative;display:grid;place-items:center;align-self:stretch;isolation:isolate}
+.s-can .photo{position:absolute;height:111%;width:100%;object-fit:contain;filter:drop-shadow(20px 18px 8px #46160080);transform:rotate(12deg)}
+.can-rays{position:absolute;width:107%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 5deg,#ffb33d 0 6deg,#ffc964 6deg 13deg);border:4px solid #a52b16;outline:2px solid #ffc965;outline-offset:6px;z-index:-1}
+.s-can button{position:absolute;right:2%;bottom:0;width:clamp(122px,10vw,178px);aspect-ratio:1;border-radius:50%;border:4px double #ffe6b1;outline:4px solid #651f12;font-size:clamp(14px,1.1vw,21px);font-weight:700;color:#ffe6b1;background:#651f12;transform:rotate(-11deg);box-shadow:6px 10px 12px #310e0460}
+.s-can button b{display:block;font-size:1.55em}
+.s-can button:enabled:hover{color:#ffca5c;background:#431a0b}
+/* 三堤　套色渔港招贴 */
+.s-reef{color:#13384c;background:#f1d69d;--main:#f2dead;--base:#13384c;--highlight:#b44519}
+.s-catch{position:relative;width:100%;aspect-ratio:1921/819;min-height:390px}
+.s-catch .photo{position:absolute;inset:0;object-fit:fill}
+.s-catch .s-pitch{padding:4.85vw var(--pad) 0}
+.s-catch .s-kicker{color:#993619;margin-bottom:1vw}
+.s-catch h1{letter-spacing:.03em;font:900 5.65vw/1.13 var(--serif)}
+.s-catch p{font:700 clamp(15px,1.39vw,34px)/1.7 var(--serif);margin-top:1.2vw;letter-spacing:.04em}
+.fish-bar,.fish-bar>span{display:flex;align-items:center;gap:clamp(10px,1.3vw,28px)}
+.fish-bar{position:relative;padding:clamp(20px,1.85vw,36px) var(--pad);background:#11384d;color:#ffebbf;border-top:5px double #f2d699}
+.fish-bar>span{margin-right:auto;font-size:clamp(17px,1.5vw,28px);font-family:var(--serif);font-weight:700}
+.fish-bar .sign{width:clamp(44px,4.6vw,78px);height:auto;padding:6px;background:#f5deab}
+.fish-bar .s-buy:last-child{color:#fff7e1;background:#ba411b}
+.fish-bar .s-buy:last-child:hover{background:#942f0c}
+/* 穗河　田块吊牌 */
+.s-field{display:flex;align-items:center;min-height:var(--h);padding:clamp(54px,5.7vw,110px) var(--pad);color:#234737;background:#655735}
+.f-view,.f-view:after,.depot-scene,.depot-scene:after{position:absolute;inset:0}
+.f-view:after{content:"";background:linear-gradient(95deg,#1c201a73,transparent 75%)}
+.farm-tag{position:relative;width:clamp(372px,32.8vw,650px);padding:clamp(50px,4.2vw,96px) clamp(24px,2.8vw,53px) clamp(25px,2.6vw,54px);background:#f8eed2;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#5d4d2609 3px 4px);border-bottom:7px double #195346;box-shadow:3px 9px 25px #2414045c;transform:rotate(-1.2deg)}
+.farm-tag:before,.farm-tag:after{position:absolute;content:"";inset-inline:0;background:radial-gradient(circle at top,#f8eed2 0 3px,transparent 3.2px) repeat-x;background-size:9px 4px;height:4px;bottom:-10px}
+.farm-tag:after{bottom:auto;top:-3px;transform:rotate(180deg)}
+.eyelet{position:absolute;top:16px;left:calc(50% - 9px);width:19px;height:19px;border-radius:50%;background:#2f2214;border:4px solid #a57c3f;box-shadow:0px 1px 2px #4a321f90}
+.eyelet:before{content:"";position:absolute;bottom:4px;left:2px;width:6px;height:300px;transform-origin:bottom center;transform:rotate(-9deg);background:repeating-linear-gradient(44deg,#ae8753 0 1px,#e5ca95 1px 3px);box-shadow:2px 2px 3px #3d2d1520}
+.farm-tag .s-kicker{margin-bottom:12px}
+.farm-tag h1{font-size:clamp(41px,3.55vw,72px);font-family:var(--serif);letter-spacing:.055em}
+.farm-tag>p{margin-top:10px;font-size:clamp(15px,1.09vw,21px)}
+.crop-list{margin:clamp(17px,1.6vw,33px) 0 12px;border-block:1px dashed #918562;padding:8px 0}
+.crop-list button{display:flex;width:100%;align-items:center;gap:10px;padding:12px 0;font-size:clamp(16px,1.2vw,26px);font-weight:700}
+.crop-list button:enabled:hover,.farm-tag .s-link{color:#9b4118}
+.crop-list i{border-top:2px dotted #1d503454;flex:1}
+.crop-list b{font:700 1.1em var(--mono)}
+/* 岭轮　车架与调校 */
+.s-ridge{display:grid;grid-template-columns:37% minmax(0,63%);background-color:#f3eeda;background-image:var(--mesh);background-size:42px 42px;--main:#bb391c;--base:#fff4d4;min-height:var(--h);padding-top:clamp(42px,4.5vw,99px);align-items:center}
+.ride-type{position:absolute;top:-.08em;right:-.05em;color:transparent;-webkit-text-stroke:1.5px #99250b33;transform:skew(-11deg);font:900 14vw/.94 Arial,sans-serif;letter-spacing:-.06em;user-select:none;z-index:-1}
+.s-ridge:before{position:absolute;content:"";width:80%;height:36%;bottom:9%;left:44%;background:linear-gradient(#b83315 0 63%,#f3eeda 63% 67%,#ea652b 67% 78%,#f3eeda 78% 82%,#c33119 82% 88%,transparent 88%);transform:skew(-27deg) rotate(-12deg);z-index:-2}
+.ride-copy{margin-left:max(5.7vw,calc(50vw - 755px));position:relative;z-index:1;padding:5% 0 12%}
+.ride-copy .s-kicker,.ride-copy .s-link{color:#b13718}
+.ride-copy h1{font:900 clamp(56px,6.8vw,132px)/1.06 var(--sans);letter-spacing:-.07em;transform:skewX(-10deg);transform-origin:bottom}
+.ride-copy h1 span{display:block;color:#b93518}
+.ride-copy p{margin:20px 0 25px;font-weight:700}
+.ride-copy .s-link{margin-top:14px}
+.ride-photo{padding:0 max(4vw,calc(50vw - 755px)) 3.2vw 0}
+.ride-frame{position:relative;aspect-ratio:1.5;margin:auto}
+.ride-frame .photo{position:absolute;object-fit:contain;filter:drop-shadow(6px 12px 4px #14151838)}
+.ride-foot{grid-column:1/-1;display:flex;align-items:center;gap:4vw;background:#242a2a;color:#fbf1d7;padding:23px var(--pad);align-self:end}
+.ride-track{font:800 clamp(15px,1.35vw,27px) var(--mono);color:#ff753f;letter-spacing:.12em;border-right:1px solid #ffedd26b;padding-right:4vw;white-space:nowrap}
+.ride-track:before{display:block;content:"";background:var(--slope);height:10px;width:48px;margin-bottom:8px}
+.ride-foot .part-text{display:flex;align-items:center;gap:3vw;min-height:4.3em}
+.ride-foot .part-text strong{white-space:nowrap}
+.ride-foot p{color:#e4dccb;max-width:38em}
+/* 双线　机织布标 */
+.s-loom{display:grid;grid-template-columns:36fr 64fr;background:#b07830;color:#f8e7be;--main:#efb960;--base:#18293a;--highlight:#b2491c}
+.fabric{position:relative;grid-row:1;grid-column:1;padding:clamp(46px,4.7vw,110px) 4.2vw clamp(42px,4.5vw,88px) max(4.9vw,calc(50vw - 775px));background-color:#1c2e41;background-image:repeating-linear-gradient(31deg,#08151425 0 1px,transparent 1px 3px),repeating-linear-gradient(-35deg,transparent 0 2px,#e5d4ad0a 2px 3px)}
+.fabric:after{content:"";position:absolute;inset:13px;border:2px dashed #f5c47773;pointer-events:none}
+.fabric-label{background:#f2dfb6;display:flex;align-items:center;gap:10px;padding:5px 18px 5px 11px;color:#213645;border:3px double;transform:rotate(-2deg);width:max-content}
+.fabric-label .sign{width:38px;height:auto}
+.fabric-label span{font-weight:800;font-size:18px;letter-spacing:.12em}
+.fabric-label small{display:block;font:600 10px var(--mono);letter-spacing:.14em}
+.fabric h1{font:800 clamp(32px,3.65vw,78px)/1.21 var(--serif);margin:clamp(25px,2.75vw,57px) 0 17px}
+.selvedge{height:12px;border-block:4px solid #edb760;width:68px;margin-bottom:22px}
+.fabric .part-text{min-height:10em}
+.fabric .part-text strong{color:#edb760}
+.fabric .part-text p{margin-top:9px;max-width:23em}
+.fabric .s-buy{margin:10px 0 15px}
+.loom-piece{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;container-type:size}
+.loom-photo{position:absolute;width:max(100%,177.78cqh);aspect-ratio:16/9;max-width:none}
+.loom-photo .photo{position:absolute}
+.loom-piece .s-pin{background:#192b4a}
+.loom-piece .s-pin[aria-pressed=true]{background:#b94612}
+/* 秦记　磅房双联单 */
+.s-qin{padding:clamp(40px,4.4vw,90px) var(--pad);display:flex;gap:32px;align-items:center;justify-content:space-between;min-height:var(--h);background:#30231b;color:#faeacb}
+.depot-scene:after{content:"";background:linear-gradient(60deg,#130b02e0,#1f140972 44%,#1b110317 80%),linear-gradient(90deg,#13080165,transparent 55%)}
+.depot-scene .photo{object-position:center 24%}
+.depot-title{position:relative;padding-top:6vw;text-shadow:1px 2px 18px #140902aa}
+.depot-title h1{font:900 clamp(50px,5.2vw,102px)/1.15 var(--serif);letter-spacing:.14em}
+.depot-title p{margin:18px 0}
+.depot-title .s-link{color:#ffe4a4}
+.reckon{width:clamp(412px,35vw,624px);background-color:#f6e8ca;background-image:var(--mesh);background-size:28px 28px;color:#4a301f;position:relative;padding:clamp(26px,2.65vw,57px);box-shadow:8px 9px #ccb788,14px 15px #e3cfaa,22px 26px 22px #0d050352}
+.reckon:after,.reckon:before{content:"";background:radial-gradient(circle,#75563768 3px,transparent 4px);background-size:100% 20px;position:absolute;inset:10px auto 10px 2px;width:15px}
+.reckon:after{left:auto;right:2px}
+.reckon :is(.receipt-title,.receipt-row,.receipt-total,.receipt-bottom){display:flex;gap:6px;justify-content:space-between;align-items:center}
+.receipt-title{border-bottom:3px double;padding-bottom:18px}
+.receipt-title>div{display:flex;align-items:center;gap:10px;font:bold clamp(17px,1.3vw,23px) var(--serif)}
+.receipt-title .sign{width:44px;height:auto}
+.receipt-title small{font:700 11px var(--mono);display:block;margin-top:6px;letter-spacing:.2em}
+.receipt-title b{padding:5px 10px;border:3px double;transform:rotate(-7deg);color:#a1311d;font-size:clamp(20px,1.7vw,31px);font-family:var(--serif)}
+.receipt-price{padding-block:14px 9px;font-weight:600;color:#76533b}
+.receipt-row{padding:13px 0;border-bottom:1px dashed #60452363;font-size:clamp(15px,1.16vw,21px)}
+.receipt-row span{display:flex;gap:5px;align-items:center}
+.receipt-row button{border:1px solid #60371e59;width:38px;height:38px}
+.receipt-row button:enabled:hover{color:#fef1c8;background:#744226}
+.receipt-row input{text-align:center;appearance:textfield;font:700 20px var(--mono);width:3em;border-bottom:1px solid}
+.receipt-row input::-webkit-inner-spin-button,.receipt-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.receipt-row small{margin-right:6px}
+.receipt-total{border-block:1px solid #7152369c;margin:8px 0;padding:12px 0;font-weight:700}
+.receipt-total output{color:#952910;font:700 15px/2 var(--mono)}
+.receipt-total output:has(svg){font-size:clamp(23px,2.12vw,43px);line-height:1.45}
+.receipt-bottom button{border-bottom:1px solid;min-height:34px}
+.receipt-bottom small{color:#715236}
+/* 铁岭机械　机务产品选型 */
+.s-forge{background-color:#152633;background-image:linear-gradient(#9fb9cc0c 1px,transparent 1px),linear-gradient(90deg,#9fb9cc0c 1px,transparent 1px);background-size:32px 32px;color:#edf0e9;--main:#ff782e;--base:#0b1a26;--highlight:#b9380f;padding:clamp(30px,2.8vw,59px) var(--pad) 0}
+.steel-cap{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfedfb52;padding-bottom:clamp(16px,1.4vw,27px);color:#ff8a47}
+.steel-cap .s-kicker{margin:0}
+.steel-cap>span{letter-spacing:.2em;font:700 13px var(--mono);color:#b7c8ce}
+.steel-stage{display:grid;grid-template-columns:41% minmax(0,1fr);padding-block:clamp(23px,2.6vw,53px)}
+.steel-copy{padding:clamp(14px,1.75vw,39px) 3vw clamp(16px,2vw,50px) 0}
+.steel-copy small{font:700 clamp(14px,1.15vw,22px) var(--mono);color:#b9c6c9;letter-spacing:.14em}
+.steel-copy h1{font-size:clamp(36px,3.8vw,79px);margin:20px 0 14px;line-height:1.23;letter-spacing:.005em}
+.steel-copy h2{color:#ff8d4c;font-size:clamp(20px,1.8vw,38px)}
+.steel-copy p{font-size:clamp(15px,1.18vw,22px);color:#dae2e1;max-width:23em;margin:20px 0;min-height:5.5em}
+.steel-copy .s-buy{gap:48px}
+.steel-view{position:relative;border:1px solid #f9f8eb63;overflow:hidden}
+.steel-view .photo,.steel-view .s-bearing{position:absolute;inset:0;width:100%;height:100%}
+.steel-view i{position:absolute;inset:auto auto -1px -1px;width:24%;height:13px;background:var(--slope);color:#ff8035;background-color:#07161d}
+.steel-view:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,#fff6dc 0 1px,transparent 1px 12px) 100% 0 / 7px 100% no-repeat;pointer-events:none}
+.steel-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #8da4b966}
+.steel-list button{display:flex;align-items:center;gap:1.5vw;border-inline-start:1px solid #8da4b966;padding:clamp(21px,2.1vw,41px);font-size:clamp(17px,1.46vw,30px);font-weight:700}
+.steel-list button:last-child{border-right:1px solid #8da4b966}
+.steel-list small{font:700 .8em var(--mono);opacity:.82}
+.steel-list svg{margin-left:auto}
+.steel-list button:is([aria-pressed=true],:enabled:hover){color:#142331;background:#fe813a}
+/* 新港船台　船形簿 */
+.s-yard{background:#082b42;color:#f0f5eb;--main:#d7e6e7;--base:#0a2f49;--highlight:#a24a28}
+.s-launch{min-height:clamp(398px,33vw,700px);position:relative;display:flex;align-items:center;padding:50px var(--pad)}
+.s-launch .photo,.s-launch:after{position:absolute;inset:0;object-position:center 51%}
+.s-launch:after{content:"";background:linear-gradient(90deg,#001a2bf2,rgba(4,31,49,.66) 28%,#081c2b00 70%),linear-gradient(transparent 75%,#061e31a8)}
+.s-launch h1{font:800 clamp(42px,4.3vw,92px)/1.32 var(--serif);letter-spacing:.055em}
+.s-launch .s-kicker{color:#f4cf8d}
+.s-launch p{margin-top:22px;letter-spacing:.12em}
+.draught{position:absolute;z-index:1;right:0;top:10%;bottom:10%;width:36px;background:repeating-linear-gradient(#f8f9f8 0 2px,transparent 2px 16px) right/15px 100% no-repeat,repeating-linear-gradient(#f8f9f8 0 2px,transparent 2px 80px)}
+.yard-cab,.s-vessel{display:flex;align-items:center;gap:clamp(21px,3vw,57px)}
+.yard-cab{padding:clamp(26px,2.7vw,56px) var(--pad);border-top:4px solid #db642d}
+.hull-tabs{display:grid;flex:none}
+.hull-tabs button{letter-spacing:.05em;border-left:4px solid #e4f6fa42;padding:10px 1.5vw;color:#b6ced9;font-size:clamp(14px,1.1vw,21px);font-weight:700}
+.hull-tabs button:is([aria-pressed=true],:enabled:hover){border-left-color:#ff8d4e;background:#ffffff12;color:#fff}
+.hull{width:clamp(162px,22vw,390px);height:auto;fill:none;stroke:#b4d4e1;stroke-width:2}
+.hull .tide{stroke:#ff8952;stroke-dasharray:8 5}
+.s-vessel{flex:1;justify-content:space-between}
+.hull-copy{max-width:26em}
+.hull-copy strong{font-size:clamp(17px,1.36vw,28px)}
+.hull-copy p{color:#bfd1da;line-height:1.65;margin-top:8px;font-size:clamp(14px,1.07vw,19px)}
+.s-vessel .s-buy{flex:none}
+/* 玻璃气泡和水线。静止偏好下保留全部操作。 */
+@media(prefers-reduced-motion:no-preference){
+ .drops i{animation:rise calc(4s + var(--i)*.16s) calc(var(--i)*-.58s) linear infinite}
+ @keyframes rise{0%{opacity:0;transform:translateY(26px) scale(.64)}25%,72%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
+ .hull .tide{animation:waterline 6s linear infinite}
+ @keyframes waterline{to{stroke-dashoffset:-52}}
+ .show .s-pitch,.show .station-title,.show .depot-title,.show .ride-copy{animation:lift-copy .68s var(--ease) both}
+ @keyframes lift-copy{from{opacity:0;translate:0 13px}}
+ .s-can .photo,.s-gorge-art .photo{animation:lift-goods .94s var(--ease) both}
+ @keyframes lift-goods{from{opacity:0;translate:4% 5%;rotate:-7deg}}
+}
+.flagship:is([data-brand=field],[data-brand=loom],[data-brand=reef],[data-brand=yard],[data-brand=silo]) .story figure{grid-column:1;grid-row:1}
+.flagship:is([data-brand=field],[data-brand=loom],[data-brand=reef],[data-brand=yard],[data-brand=silo]) .story{grid-template-columns:1.2fr 1fr}
+.flagship:is([data-brand=store],[data-brand=gorge],[data-brand=field],[data-brand=reef],[data-brand=qin],[data-brand=yard]) :is(.story h2,.nameplate>span,.lead h2){font-family:var(--serif)}
+.flagship:is([data-brand=forge],[data-brand=yard],[data-brand=loom]) header{background:var(--tone);color:#f6f3e6;border-bottom-color:#f9f5d248}
+.flagship:is([data-brand=forge],[data-brand=yard],[data-brand=loom]) header .nameplate img{filter:brightness(0) invert(1)}
+.flagship:is([data-brand=forge],[data-brand=yard],[data-brand=loom]) header :is(a:hover,button:hover,.clip-link b){color:#ffaf78}
+.flagship:is([data-brand=forge],[data-brand=yard],[data-brand=loom]) :is(.story,.visits){background:#f2f0e6}
+.flagship[data-brand=loom] .range{border-block:5px double #30374a}
+.flagship[data-brand=reef] header{background:#f4d8a4}
+.flagship[data-brand=qin] .range{border-block:2px dashed #7152368c}
+.flagship[data-brand=silo] .lead .bands,.flagship[data-brand=ridge] .lead .bands{width:52px}
+.flagship[data-brand=store] .range{border-block:4px double #8e462b7d}
+.flagship[data-brand=field] .range{background:#eef0d3}
+@media(max-width:1150px){
+ .s-halls button{padding-inline:1.45vw}.s-halls button>svg:last-child{width:17px}
+ .s-loom{grid-template-columns:43fr 57fr}.loom-photo{left:56%;transform:translateX(-57%)}
+ .fabric{padding-right:3vw}.hull{width:17vw}
+ .s-ridge{grid-template-columns:39% minmax(0,61%)}.ride-copy{padding-block:10px 32px}
+ .s-gorge{padding-block:48px 100px}.s-gorge .s-pitch{width:54%;padding-left:0}.s-gorge-art{left:54%;bottom:10%;top:9%}
+ .s-gorge-art .photo{height:95%}.s-gorge h1{font-size:6.35vw}
+ .s-silo{grid-template-columns:56% 44%}.s-can .photo{height:100%}
+ .s-offer p{max-width:21em}
+ .s-forge .steel-stage{grid-template-columns:45% minmax(0,1fr)}
+ .steel-copy h1{font-size:4.15vw}
+}
+@media(max-width:960px){
+ .s-catch{min-height:360px}.s-catch p{font-size:15px}.s-halls button>svg:last-child{display:none}
+ .s-halls button{gap:13px}.s-halls button>svg:first-child{width:30px}
+ .s-choices button{padding-inline:1em}
+ .s-loom{grid-template-columns:44% 56%}.fabric{padding:40px 4vw}.fabric h1{font-size:3.65vw}.loom-photo{left:45%;transform:translateX(-55%)}
+ .farm-tag{width:346px}.farm-tag h1{font-size:38px}
+ .ride-track{font-size:14px}.ride-foot .part-text{display:block;min-height:6em}
+ .s-qin{padding-inline:4vw;gap:21px}.reckon{width:370px;flex:none}
+ .s-vessel{flex-wrap:wrap;gap:12px 22px}.hull-copy{max-width:100%;order:-1;flex-basis:100%}.hull{width:28vw}
+}
+
+
+@media(max-width:840px){
+ .flagship .nameplate{font-size:16px}.flagship .nameplate .sign{width:35px;height:35px}
+ .flagship header nav{font-size:13px;gap:1.6vw}
+ .s-halls button{gap:8px}.s-halls small{font-size:12px}.s-halls button>svg:first-child{width:23px}
+ .s-qin{gap:16px}.depot-title p{font-size:15px}
+ .s-choices button{padding-inline:.9em}
+}
+@media(min-width:741px) and (max-width:1110px){
+ .flagship .directory{gap:6px;padding-left:12px}.flagship header .rail-end{gap:14px}
+ .s-offer p{max-width:20em}.s-gorge .s-pitch{width:50%}
+ .ride-copy p{font-size:15px}.s-ridge:before{bottom:21%;height:30%;left:46%}
+}
+@media(max-width:740px){
+ .show{--h:auto}
+ .flagship header nav{font-size:clamp(12px,3.5vw,15px);gap:4px}
+ .show .s-kicker{font-size:12px;margin-bottom:12px;gap:9px}
+ .show .s-tag{font-size:clamp(16px,4.5vw,23px);margin-top:9px}
+ .show .s-buy{gap:16px;min-height:48px;font-size:15px;padding:12px 17px}
+ .show .s-link{font-size:14px}
+ .s-choices button{padding:10px min(4.15vw,25px)}
+ .s-choices{margin:20px 0 12px}
+ .s-offer p,.part-text p{font-size:14px}
+ .show .s-pin{width:36px;border-width:1.5px}.s-pin>svg{width:17px}
+ .station{min-height:380px;padding-block:44px}
+ .station-view .photo{object-position:61% center}
+ .station-view:after{background:linear-gradient(90deg,#281305db,#2414093b),linear-gradient(transparent,#1c0c0478)}
+ .station-title{padding-left:15px}.station-title h1{font-size:clamp(42px,12vw,66px)}
+ .station-title p{font-size:15px;letter-spacing:.08em;margin:20px 0 26px}
+ .doors button{font-size:15px;padding:10px 13px}.doors button svg{margin-left:10px}
+ .s-halls{grid-template-columns:1fr 1fr;padding:0}.s-halls button{border:1px solid #ffebbf4f;border-width:0 0 1px 1px;font-size:16px;gap:12px;padding:17px 4vw}
+ .s-halls button>svg:first-child{width:29px}
+ .s-halls small{margin-top:2px;font-size:12px;letter-spacing:0}
+ .s-gorge,.s-silo{display:grid;grid-template-columns:1fr;align-items:center;text-align:center;padding:28px var(--pad) 0}
+ .s-gorge .s-pitch,.s-silo .s-pitch{display:contents}
+ :is(.s-gorge,.s-silo) .s-kicker{justify-content:center}
+ :is(.s-gorge,.s-silo) h1{margin-inline:auto;font-size:clamp(39px,11.4vw,74px)}
+ :is(.s-gorge,.s-silo) .s-tag{margin-bottom:17px}
+ :is(.s-gorge,.s-silo) .s-choices{margin:18px auto 12px;order:3}
+ :is(.s-gorge,.s-silo) .s-offer{order:4;display:flex;flex-direction:column;align-items:center;padding-bottom:28px}
+ .s-offer p{max-width:23em;margin:0 auto 13px;min-height:3.6em}
+ .s-gorge-art{order:1;position:relative;inset:auto;height:clamp(220px,63vw,306px);margin:0 calc(-1 * var(--pad))}
+ .g-sun{width:clamp(190px,53vw,264px);top:6%;outline-offset:6px}
+ .g-landscape{height:clamp(268px,70vw,370px);bottom:260px}
+ .s-gorge:before{content:"";position:absolute;height:280px;inset:auto 0 0;background:#103c2c;z-index:-1}
+ .s-gorge .s-choices,.s-gorge .s-offer{color:#fff1cd;--main:#f2deaf;--base:#153729;--highlight:#ae3d15}
+ .g-bottom{position:static;order:5;width:auto;letter-spacing:.04em;margin:0 calc(-1 * var(--pad));font-size:10px;height:34px;border-top:1px solid #f0deb72e}
+ .s-can{height:clamp(220px,63vw,290px);margin:5px auto 8px;width:83%;max-width:346px}
+ .can-rays{width:clamp(195px,55vw,259px);outline-offset:2px}
+ .s-can button{width:clamp(85px,23vw,106px);font-size:12px;right:1%}
+ .s-silo h1{font-size:clamp(53px,13.8vw,84px)}
+ .s-catch{min-height:0;aspect-ratio:auto;padding-top:28px;display:flex;flex-direction:column-reverse;background:#fae3b8}
+ .s-catch .s-pitch{padding:0 var(--pad);margin-bottom:-10px}
+ .s-catch h1{font-size:clamp(42px,10vw,66px)}.s-catch p{font-size:14px;margin-top:12px}
+ .s-catch .photo{position:relative;inset:auto;aspect-ratio:1921/819;object-fit:cover;mask-image:linear-gradient(transparent,black 10%)}
+ .fish-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:16px 22px;gap:10px}
+ .fish-bar>span{grid-column:1/-1;font-size:16px;letter-spacing:0}.fish-bar .sign{width:33px;padding:3px}
+ .fish-bar .s-buy{padding:10px;width:100%;gap:8px;justify-content:space-between}
+ .fish-bar .s-buy svg:not(.settle){width:16px}
+ .s-field{display:block;padding:0 0 30px;background:#baa971}
+ .f-view{position:relative;inset:auto;aspect-ratio:1.78}.f-view:after{background:none}
+ .farm-tag{width:89%;max-width:465px;margin:-37px auto 0;padding:42px 6vw 22px;transform:rotate(-.7deg)}
+ .farm-tag .eyelet{top:11px}.eyelet:before{height:38vw}
+ .farm-tag h1{font-size:clamp(34px,8.8vw,48px)}.crop-list{margin-top:11px}.crop-list button{padding:9px 0}
+ .s-ridge{display:flex;flex-direction:column;padding:0;background-size:29px 29px}
+ .ride-type{font-size:16vw;top:12px}
+ .ride-copy{display:contents}
+ .ride-copy .s-kicker{order:0;margin-top:30px}
+ .ride-copy h1{font-size:clamp(42px,11.4vw,64px);order:1;white-space:nowrap}
+ .ride-copy h1 span{display:inline;margin-left:.13em}
+ .ride-copy p{font-size:15px;order:2;margin:10px 0}
+ .ride-copy .s-buy,.ride-copy .s-link{order:5}
+ .ride-copy .s-link{margin:6px auto 17px}
+ .s-ridge:before{height:19%;top:27%;left:20%;width:160%}
+ .ride-photo{width:min(94%,510px);padding:4% 0;order:3}
+ .ride-foot{order:4;display:block;padding:15px var(--pad);margin-bottom:18px;width:100%}
+ .ride-track{display:none}.ride-foot .part-text{min-height:5.5em;text-align:center}.ride-foot p{margin:7px auto 0}
+ .s-loom{display:flex;flex-direction:column}
+ .loom-piece{order:0;aspect-ratio:16/9;width:100%}
+ .loom-photo{left:0;transform:none;width:100%}
+ .fabric{order:1;padding:33px 8vw 27px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px}
+ .fabric:after{inset:9px}
+ .fabric h1{grid-column:1/-1;font-size:clamp(30px,7.6vw,46px);margin:0}
+ .fabric-label{position:absolute;top:-7%;left:7vw;z-index:2;padding:4px 9px}
+ .fabric-label .sign{width:24px}.fabric-label span{font-size:14px}.fabric-label small{font-size:8px}
+ .selvedge{display:none}.fabric .part-text{min-height:0;grid-column:1/-1}
+ .fabric .part-text p{max-width:100%;margin-top:6px}.fabric .s-buy{margin:0}.fabric .s-link{font-size:13px;gap:4px}
+ .s-qin{flex-direction:column;display:flex;align-items:stretch;padding:0 var(--pad) 40px;background:#614531;gap:17px}
+ .depot-scene{bottom:auto;height:45%;background:#43251a}
+ .depot-scene .photo{object-position:center 0}
+ .depot-scene:after{background:linear-gradient(transparent 9%,#36180994 45%,#39220cf0)}
+ .depot-title{padding-top:clamp(76px,17vw,154px)}
+ .depot-title h1{font-size:clamp(30px,8.7vw,53px);letter-spacing:.07em;white-space:nowrap}
+ .depot-title h1 br{display:none}.depot-title h1{word-spacing:.13em}.depot-title p{margin:11px 0 4px}
+ .reckon{width:min(96%,470px);margin:auto;padding:23px clamp(20px,6vw,38px);box-shadow:6px 7px #ccb788,10px 11px #e3cfaa}
+ .receipt-title b{font-size:18px}.receipt-title .sign{width:32px}.receipt-title>div{font-size:16px}
+ .receipt-row{padding-block:9px;font-size:14px}.receipt-row span{gap:3px}.receipt-row input{font-size:17px;width:2.45em}
+ .receipt-price{font-size:13px}
+ .s-forge{padding-top:27px}.steel-cap .s-kicker{margin-bottom:0}.steel-cap>span{display:none}
+ .s-forge .steel-stage{grid-template-columns:1fr;gap:18px;padding-block:18px}
+ .steel-view{grid-row:1;aspect-ratio:1.78}
+ .steel-copy{padding:0}.steel-copy small{display:none}
+ .steel-copy h1{font-size:clamp(31px,7.5vw,50px);margin:0 0 12px}.steel-copy h2{font-size:18px}
+ .steel-copy p{min-height:3.6em;max-width:none;font-size:14px;margin:12px 0}
+ .steel-list{margin-inline:calc(-1 * var(--pad))}.steel-list button{padding:17px 0;justify-content:center;font-size:14px}
+ .steel-list button>svg{display:none}
+ .s-launch{align-items:end;padding-block:38px;min-height:clamp(337px,79vw,495px)}
+ .s-launch h1{font-size:clamp(32px,8.3vw,46px)}
+ .s-launch p{font-size:13px;margin:16px 0 0}
+ .s-launch:after{background:linear-gradient(transparent 16%,#0b2533a1 55%,#061c2bea)}
+ .s-launch .photo{object-position:62% center}.draught{width:21px}
+ .yard-cab{display:block;padding:16px var(--pad) 25px}
+ .hull-tabs{grid-template-columns:1fr 1fr}
+ .hull-tabs button{font-size:14px;letter-spacing:0}
+ .s-vessel{justify-content:center;margin-top:20px;gap:15px}
+ .hull{width:min(74%,300px)}.hull-copy{order:0;max-width:none;text-align:center}.hull-copy p{max-width:28em;margin:6px auto}
+ .flagship:is([data-brand=field],[data-brand=loom],[data-brand=reef],[data-brand=yard],[data-brand=silo]) .story{grid-template-columns:1fr}
+ .flagship:is([data-brand=field],[data-brand=loom],[data-brand=reef],[data-brand=yard],[data-brand=silo]) .story figure{grid-row:2}
+}
+@media(max-width:420px){
+ .s-halls button{gap:9px;padding:14px 3vw}.s-halls button>svg:first-child{width:24px}
+ .receipt-title>div{font-size:15px;gap:5px}.receipt-title b{font-size:16px;padding:5px}
+ .fabric{gap:14px 6px;padding-inline:7vw}
+ .fabric .s-buy{gap:9px;padding:11px}.fabric .s-link svg{display:none}
+ .receipt-row span{gap:1px}.receipt-row button{width:32px}.receipt-row small{margin-right:2px}
+}
+@media(max-width:365px){
+ .s-choices button{padding-inline:13px}.s-halls button>svg:first-child{display:none}
+ .fish-bar .s-buy,.fabric .s-buy{font-size:14px}.fish-bar .s-buy svg:not(.settle),.fabric .s-buy>svg{display:none}
+ .receipt-row label{font-size:13px}.receipt-row span{gap:0}.receipt-row input{width:2.15em;font-size:16px}
+ .depot-title h1{font-size:8.7vw}.doors button{font-size:14px}.doors button svg{margin-left:5px}
+ .receipt-title .sign{display:none}
+}
+@media(min-width:1800px){
+ .s-ridge{grid-template-columns:calc(50% - 170px) minmax(0,1fr)}
+ .s-loom{grid-template-columns:calc(50% - 190px) 1fr}.loom-photo{width:max(100%,177.78cqh)}
+ .s-gorge .s-pitch{padding:0}.s-gorge-art{left:51%}
+ .s-gorge h1{font-size:100px}
+ .s-catch .s-pitch{padding-left:6vw}
+ .s-yard .s-launch{max-height:none}
+}
+
+.show .s-buy{white-space:nowrap;flex-shrink:0}
+@media(min-width:741px) and (max-width:960px){
+ .fish-bar .s-buy{padding-inline:14px;gap:12px;font-size:15px}.fish-bar>span{font-size:15px}.fish-bar .sign{width:35px}.fish-bar{gap:9px}
+}
+@media(min-width:741px) and (max-width:790px){
+ .fish-bar .sign{display:none}
+}
+
+.bottle-return{margin-top:2.8vw;background:#153e2f;color:#f2e3bb;display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:clamp(24px,3vw,56px);border-bottom:6px double #ea853a;align-items:center}
+.bottle-return h3{font:700 clamp(23px,1.83vw,40px)/1.37 var(--serif)}
+.bottle-return p{max-width:34em;font-size:clamp(14px,1.09vw,21px);line-height:1.91;margin-top:15px}
+.empty-count{display:flex;align-items:center;gap:10px;margin:20px 0 12px}
+.empty-count input{width:3.2em;padding:4px;border-bottom:1px solid;font:600 21px var(--mono);text-align:center;appearance:textfield}
+.empty-count input::-webkit-inner-spin-button,.empty-count input::-webkit-outer-spin-button{-webkit-appearance:none}
+.empty-count button{padding:8px 15px;border:1px solid #f2e3bb85}
+.empty-count button:is([aria-pressed=true],:enabled:hover){background:#f2e3bb;color:#153e2f}
+.return-note output{display:block;font:700 16px/32px var(--sans);color:#ffc783}
+.return-note output:has(svg){font-size:22px}
+.bottle-depots button{display:flex;align-items:center;text-align:left;width:100%;gap:12px;padding:16px 0;border-bottom:1px solid #f2e3bb42}
+.bottle-depots button:first-child{border-top:1px solid #f2e3bb42}
+.bottle-depots b{margin-left:auto;font:600 15px var(--mono);white-space:nowrap}
+.bottle-depots button:enabled:hover{color:#ffb75c}
+.bottle-depots svg{width:17px}
+@media(max-width:815px){
+ .bottle-return{grid-template-columns:1fr;gap:23px;margin-top:26px}
+ .bottle-depots button{font-size:14px;padding:14px 0;gap:7px}
+}
+@media(max-width:520px){
+ .bottle-return{padding:23px 5vw}.empty-count{font-size:14px;gap:7px}
+ .empty-count button{padding:8px 11px}
+ .bottle-depots button{display:grid;grid-template-columns:1fr auto;gap:3px}
+ .bottle-depots svg{grid-column:2;grid-row:1/3}.bottle-depots b{margin:0;color:#d1cbae;font-size:14px}
+}
+@media(max-width:360px){.empty-count button{padding:8px}.empty-count input{width:2.4em}}
+
+.bottle-return h3{text-wrap:balance;word-break:keep-all}.return-note p{text-wrap:pretty}
+@media(max-width:422px){.bottle-return h3{font-size:clamp(18px,5.2vw,22px)}}

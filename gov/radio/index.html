@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e1216">
+  <title>伊顿联合广播电台 · 生活短讯</title>
+  <link rel="icon" href="/eden-archive/gov/archive/radio/mark.svg?v=f854f8208b">
+  <link rel="preload" as="image" href="/eden-archive/gov/archive/plates/80.webp">
+  <link rel="stylesheet" href="/eden-archive/gov/archive/public/base.css?v=610ac976d0">
+  <link rel="stylesheet" href="/eden-archive/gov/archive/public/net.css?v=776dc0240a">
+  <link rel="stylesheet" href="/eden-archive/gov/archive/public/identity.css?v=dbffc113a0">
+  <link rel="stylesheet" href="/eden-archive/gov/archive/radio/radio.css?v=284889abd0">
+</head>
+<body>
+<header class="portal-header"></header>
+<main tabindex="-1">
+  <section class="booth wrap" aria-label="短讯播放器">
+    <div class="studio"><img src="/eden-archive/gov/archive/plates/80.webp" fetchpriority="high" alt="登陆城播音室。窗外是雨后的站前广场与钟楼。"></div>
+    <div class="lead" aria-live="polite" aria-atomic="true">
+      <div class="edition"><i class="bands" aria-hidden="true"></i><strong id="edition"></strong><span id="date"></span><b id="time"></b></div>
+      <h1 id="headline"></h1>
+      <p id="story"></p>
+      <div class="origin"><a id="place"></a><span id="topic"></span><span id="position"></span></div>
+    </div>
+    <div class="deck">
+      <button id="expand" title="返回本期短讯"></button>
+      <div class="transport">
+        <button type="button" id="previous" title="上一条" aria-label="上一条"></button>
+        <button type="button" id="play" aria-label="播放"></button>
+        <button type="button" id="next" title="下一条" aria-label="下一条"></button>
+      </div>
+      <div class="timeline">
+        <label class="wave">
+          <canvas aria-hidden="true"></canvas><i aria-hidden="true"></i>
+          <input id="seek" aria-label="播放进度" type="range" min="0" max="1" step=".05" value="0">
+        </label>
+        <div class="readout"><span id="elapsed">00:00</span><b>/</b><span id="length"></span></div>
+      </div>
+      <div class="level">
+        <button id="mute" type="button" aria-label="静音"></button>
+        <input id="volume" aria-label="音量" type="range" value="80" min="0" max="100">
+      </div>
+      <button id="chain" type="button" aria-label="本期连播" aria-pressed="true"><i></i>连播</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+  <section class="wrap programme" id="panel" aria-label="节目目录"></section>
+  <noscript>请开启浏览器脚本以查阅生活短讯。</noscript>
+</main>
+<footer class="portal-foot"><span>伊顿联合广播电台　·　播出时刻以伊顿时间为准</span><a href="/eden-archive/gov/#3/landing">登陆城档案　↗</a><a href="/eden-archive/gov/library/">伊顿图书馆　↗</a><a href="/eden-archive/gov/council/">伊顿议会　↗</a><a href="/eden-archive/gov/transport/">公共交通网　↗</a></footer>
+<script src="/eden-archive/gov/archive/public/core.js?v=07823f29ad"></script>
+<script src="/eden-archive/gov/archive/public/guide.js?v=9b189c0f47"></script>
+<script src="/eden-archive/gov/archive/radio/bulletins.js?v=38e489ce2c"></script>
+<script src="/eden-archive/gov/archive/radio/radio.js?v=2d9b04c246"></script>
+</body>
+</html>

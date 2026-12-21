@@ -1,0 +1,46 @@
+/* 授权时段与运输剖面 */
+.mandates,.transfer{--stroke:#b9c9d142;margin-top:36px;border-top:2px solid #ff712e;padding-top:20px}
+.grant-chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 13px;font-size:14px;line-height:1.55;position:relative;isolation:isolate;row-gap:7px}
+.grant-chart:before{content:"";position:absolute;inset:0 33.333%;background:repeating-linear-gradient(120deg,#ffffff12 0 3px,transparent 3px 9px);z-index:-1;border-inline:1px solid var(--stroke)}
+.grant-chart>span{font-size:13px;text-align:center;padding:5px 3px;color:var(--dim)}
+.grant-chart a{padding:11px 14px;background:#ff762033;border-left:3px solid var(--eden);color:#fff}
+.grant-chart a:first-of-type{grid-column:1/3}
+.grant-chart a:last-of-type{grid-column:2/4;background:#7ca7c72b;border-color:#a1bfcb}
+.grant-chart small{display:block;font-family:var(--mono),var(--sans);font-size:13px;color:#ced3d6;margin-top:4px}
+.grant-chart svg{width:16px;height:16px}
+.grant-chart a:hover{color:var(--edge-lit);background-color:#f3712459}
+.phase-note,.transfer footer{font-size:13px;color:var(--dim)}
+.tf-title>span{display:block;font:14px var(--mono),var(--sans);color:var(--edge-lit);margin-bottom:9px;letter-spacing:.12em}
+.tf-pick,.tf-pick>div,.tf-points,.transfer footer{display:flex;align-items:center;flex-wrap:wrap}
+.tf-pick,.transfer footer{justify-content:space-between;gap:10px}
+.tf-pick{margin-block:20px 13px}
+.tf-pick button,.tf-points button{padding:10px 15px;color:#d2d8db;border:1px solid var(--stroke);font-size:14px;font-weight:600;line-height:1.5}
+.tf-pick button[aria-pressed=true]{background:var(--eden);color:var(--coal);border-color:var(--eden)}
+.tf-pick button[aria-pressed=true]:hover{background:#ff9859;color:#101419}
+#tf-scene>svg{width:100%;display:block;border:1px solid var(--stroke)}
+.grain-stream{stroke:#ff813b;stroke-width:6;stroke-linecap:round;stroke-dasharray:7 13;animation:grainLine 1.6s ease-in-out 1;fill:none}
+@keyframes grainLine{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.stop-point{cursor:pointer;fill:white;font:600 23px var(--mono)}
+.stop-point .marker{fill:#13191e;stroke:#e1e9ed;stroke-width:2}
+.stop-point.now,.stop-point:hover{fill:#141819}
+.stop-point.now .marker,.stop-point:hover .marker{fill:#ff803a;stroke:#101419}
+.tf-points button{flex:1;border:0;border-bottom:2px solid var(--stroke);padding:15px 4px;white-space:nowrap}
+.tf-points span{font-family:var(--mono);color:#aab3b8;margin-right:10px}
+.tf-points button[aria-pressed=true]{color:var(--edge-lit);border-color:var(--eden);background-color:#ff82150d}
+.tf-points button[aria-pressed=true] span{color:var(--eden)}
+#tf-note{padding:17px 0 10px;min-height:6em}
+#tf-note p{margin:0;font-size:16px;line-height:1.9}
+.transfer footer{padding-top:14px;border-top:1px solid var(--stroke)}
+.transfer footer a{color:var(--edge-lit)}
+.transfer footer svg{width:15px}
+@media(max-width:680px){
+ .grant-chart>span,.grant-chart small{font-size:11px}.grant-chart a{font-size:13px;padding:9px 6px}
+ .tf-pick button,.tf-points button{font-size:13px;padding:10px 7px}
+ .tf-points button{padding-inline:2px}
+ .tf-points span{display:block;margin-right:0}
+ #tf-note p{font-size:15px}
+ .phase-note,.transfer footer{font-size:12px}
+ .stop-point{transform-box:fill-box}
+}
+@media(prefers-reduced-motion:reduce){.grain-stream{animation:none}}
+

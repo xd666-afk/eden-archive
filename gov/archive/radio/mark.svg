@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#f6f7f5">
+  <title>伊顿联合广播电台</title>
+  <path d="m32 11 3.1 9.8L45 24l-9.9 3.2L32 37l-3.1-9.8L19 24l9.9-3.2Z" fill="#ff712e"/>
+  <g stroke="#f6f7f5" fill="none" stroke-width="4.6">
+    <path d="M14 3.5a27 27 0 0 0 0 41M50 3.5a27 27 0 0 1 0 41M21 10.2a17.5 17.5 0 0 0 0 27.6M43 10.2a17.5 17.5 0 0 1 0 27.6"/>
+  </g>
+  <path d="m25 34 4.7 6.2L26 49h12l-3.7-8.8L39 34l12 27h-8l-2.8-6H23.8L21 61h-8Z"/>
+</svg>
