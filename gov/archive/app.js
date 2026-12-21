@@ -112,7 +112,7 @@ function panel(html,init=()=>{},remember=true){
 function previous(){let [h,y]=back.pop();dlg.innerHTML=h;dlg.scrollTop=y;if($('#q')){ $('#q').value=query;results() }}
 dlg.onclick=e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dismissPanel()
  let a=e.target.closest('a');if(!a)return
- let k=f.indexOf(decodeURIComponent(a.pathname.slice(1)));if(k>=0){e.preventDefault();openFile(k,a.hash.slice(2))}}
+ let k=f.indexOf(decodeURIComponent(a.pathname.slice('/eden-archive/gov/'.length)));if(k>=0){e.preventDefault();openFile(k,a.hash.slice(2))}}
 function fileButton(i){return btn('<span>'+title(i)+'</span>'+arrow,'openFile('+i+')','row')}
 const satellite=i=>i===14||i===15||orbital(i)
 const groundArt={
