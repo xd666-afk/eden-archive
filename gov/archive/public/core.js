@@ -38,6 +38,7 @@ window.Eden = (() => {
     shelf:'M1 3h4v16H1zM7 3h4v16H7zM12 4l4-1 5 15-4 1zM0 20h24v2H0z',
     map:'M1 5l6-3v17l-6 3zM9 2l6 3v17l-6-3zM17 5l6-3v17l-6 3z',
     file:'M4 2h11l5 5v15H4zM7 10v2h10v-2zM7 15v2h7v-2zM14 4v4h4z',
+    measure:'M1 4h22v16H1zM3 6v12h18V6h-2v5h-2V6h-4v9h-2V6H7v5H5V6z',
     compass:'M12 1l10 11-10 11L2 12zM12 5l-3 10 3-1 3 1z'
   };
   E.symbol=name=>'<svg class="eden-symbol" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="'+(glyph[name]||glyph.file)+'"/></svg>';
@@ -52,6 +53,7 @@ window.Eden = (() => {
       ['council','伊顿议会','Parliament','/eden-archive/gov/council/'],
       ['library','伊顿图书馆','Library','/eden-archive/gov/library/'],
       ['radio','伊顿联合广播电台','United Radio','/eden-archive/gov/radio/'],
+      ['measure','伊顿计量局','Metrology','/eden-archive/gov/measure/'],
       ['transport','伊顿公共交通网','Public Transport','/eden-archive/gov/transport/']
     ];
     const root=document.createElement('div');
@@ -76,6 +78,7 @@ window.Eden = (() => {
       council:['parliament','伊顿议会','PARLIAMENT'],
       library:['library/mark','伊顿图书馆','LIBRARY'],
       radio:['radio/mark','伊顿联合广播电台','UNITED RADIO'],
+      measure:['measure/mark','伊顿计量局','METROLOGY'],
       transport:['transport/mark','伊顿公共交通网','PUBLIC TRANSPORT']
     }[site];
     const head=document.querySelector('.portal-header');

@@ -17,18 +17,16 @@ const Rail=(()=>{
     shed:['三号工棚','GP','南线 · 乡社',56,'从铺轨时的苇席棚发展而来的砖房集镇。站台只在干线一侧，榨油坊运料的货车从老道口绕行。','老道口|步行|榨油坊、工棚集市|11','老道口西侧|班车|西山口料场|12|06:25,14:30']
   };
   const ids=Object.keys(places),name=k=>places[k][0],code=k=>places[k][1];
-  const DAY=1440, day=t=>Math.floor(t/DAY), two=x=>pad(Math.floor(x));
-  const hm=t=>two((t%DAY+DAY)%DAY/60)+':'+two((t%60+60)%60);
-  const parse=x=>Number(x.split(':')[0])*60+Number(x.split(':')[1]);
-  // A running station clock anchored on the first visit, shared between tabs.
+  const DAY=1536, day=t=>Math.floor(t/DAY), two=x=>pad(Math.floor(x));
+  const hm=t=>two((t%DAY+DAY)%DAY/64)+':'+two((t%64+64)%64);
+  const parse=x=>Number(x.split(':')[0])*64+Number(x.split(':')[1]);
+  // 统一授时与票夹存储。
   const storage=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('eden.rail.'+key))??fallback}catch{return fallback}};
   const save=(key,v)=>{try{localStorage.setItem('eden.rail.'+key,JSON.stringify(v));return true}catch{return false}};
-  let epoch=storage('epoch',0);
-  if(!Number.isFinite(epoch)||epoch<=0||epoch>Date.now()){epoch=Date.now();save('epoch',epoch)}
-  const now=()=>350+Math.max(0,Date.now()-epoch)/60000;
+  const now=()=>EUT.now()/60-337*DAY;
   function date(d,full=false){
-    const cal=new Date(Date.UTC(105,8,18+d));
-    return (full?'伊顿纪元 '+cal.getUTCFullYear()+' 年 ':'')+(cal.getUTCMonth()+1)+' 月 '+cal.getUTCDate()+' 日';
+    const label=EUT.date((337+d)*EUT.day).label;
+    return full?'伊顿纪元 '+label:label.split('年 ')[1];
   }
   const duration=t=>(t>=DAY?Math.floor(t/DAY)+'日 ':'')+hm(t);
   // 首末两站均计入，换乘站只算一次。

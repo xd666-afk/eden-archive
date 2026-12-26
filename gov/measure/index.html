@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伊顿计量局 · 统一授时</title>
+<link rel="icon" href="../archive/measure/mark.svg">
+<link rel="stylesheet" href="../archive/public/base.css"><link rel="stylesheet" href="../archive/public/net.css"><link rel="stylesheet" href="../archive/public/identity.css"><link rel="stylesheet" href="style.css?v=units"><link rel="stylesheet" href="units.css"><link rel="stylesheet" href="finish.css"></head>
+<body><header class="portal-header"></header>
+<main class="wrap">
+<section id="clock"><div class="scene"></div>
+<div class="readout"><h1>伊顿统一时间 <span> EUT</span></h1>
+<div id="digits"></div><p id="today"></p></div>
+<button id="caption" type="button"></button><div id="seconds"></div></section>
+<nav class="doors" aria-label="办事与参观">
+<a href="#standards"><small>01　/　伊顿公制</small>计量标准与换算 ↗</a>
+<a href="#campus"><small>02　/　研究综合体</small>走进计量局 ↗</a>
+<a href="#calendar"><small>03　/　八日周历</small>查月相与节令 ↗</a>
+<a href="#service"><small>04　/　计量服务</small>仪器送检指南 ↗</a>
+<a href="#supply"><small>05　/　器具供应</small>团体采购 ↗</a></nav><section id="almanac">
+<div class="strip"><h2>天文历</h2><div class="controls"><button id="prev" aria-label="前一日">−</button><strong id="date"></strong><button id="next" aria-label="后一日">＋</button><button id="reset">今日</button></div></div>
+<div class="panes"><article class="moon">
+<div><small>01　/　波洛</small><h3 id="phase"></h3><p id="lit"></p><p id="event"></p></div>
+<canvas width="400" height="400" aria-label="波洛亮面示意"></canvas></article>
+<article><small>02　/　北地东岸</small><h3 id="tide"></h3>
+<svg viewBox="0 0 320 52" id="wave" aria-label="一个朔望月内的相对潮差趋势"></svg>
+<p>朔望前后大潮，弦月前后小潮。各港潮时以当地观测为准。</p></article>
+<article><small>03　/　季节</small><h3 id="season"></h3><div id="track"><i></i></div><p id="turn"></p><p id="south"></p></article></div>
+<label>逐日查阅　<span>−240 日</span><input aria-label="与今日相差天数" type="range" min="-240" max="240" value="0"><span>＋240 日</span></label>
+</section>
+<section><h2>历法与天象</h2>
+<details open><summary>统一授时与校历</summary><p>全境采用同一时刻和日期。每时 64 分，每分 60 秒，每日 24 时，末秒为 23:63:59。地方太阳时用于测绘、农业与天文观测。</p><p>每周 8 日，每月 5 周，全年 12 个月。每逢纪年可被 5 整除，12 月 40 日后增设校历日，不计入月序与周序。</p></details>
+<details><summary>波洛与沿岸潮汐</summary><p>波洛顺行，恒星公转周期约 30.352 日，平均朔望周期 32.4 日。相邻两轮大潮约隔 16.2 日。北地东岸以半日潮为主，波洛主半日分潮的周期约为 12 时 24 分。</p><p>新太阳的引潮作用调节潮差。因特德体量小，沿更高的逆行轨道运行，对日常潮汐影响极弱。西湾湾顶的水位变化与岛弧窄口的急流各有滞后。</p></details>
+<details><summary>二分二至与南北季节</summary><p>北地以春分、夏至、秋分、冬至为四季起点。南地季节相反。北地春、夏各约 121.88 日，秋、冬各约 118.22 日。天文历按平均轨道推算，节令交接时刻不固定在月初。</p></details>
+</section></main>
+<main class="wrap" id="standards" hidden><h1>计量标准 <small>EDEN　/　伊顿公制</small></h1>
+<nav class="units-nav" aria-label="计量类别"></nav>
+<div id="sheet"></div>
+<section id="duration" hidden></section>
+</main><main hidden class="wrap extra" id="extra"></main><footer class="portal-foot"><span>伊顿计量局　 /　授时与历法</span><a href="../../">网站索引　↗</a></footer>
+<script src="../archive/public/core.js"></script><script src="eut.js"></script><script src="site.js?v=units"></script><script src="motion.js"></script><script src="supply.js?v=style"></script><script src="units.js"></script><script src="hall.js?v=style"></script></body></html>

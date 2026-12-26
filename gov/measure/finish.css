@@ -1,0 +1,77 @@
+/* 计量局 · 导航与读数 */
+:root{--signal:#ff792e;--case:#111b23;--motion:cubic-bezier(.2,.78,.2,1)}
+.portal-header nav a{transition:color .24s}
+.portal-header nav a:hover{color:#ff975e}
+.portal-header nav a:before{transition:transform .35s var(--motion)}
+#standards h1,.extra h1{display:flex;align-items:center;gap:14px}
+#standards h1:before,.extra h1:before{margin-right:0}
+#standards h1 small{color:#9caeba;letter-spacing:.23em}
+#standards h1:after,.extra h1:after{content:"";flex:1;height:7px;background:repeating-linear-gradient(115deg,#abc6da48 0 2px,transparent 2px 6px);mask-image:linear-gradient(90deg,transparent,black);max-width:240px;margin-left:auto}
+.units-nav,.halltabs,#sfilters{position:relative;isolation:isolate}
+.units-nav a,.halltabs button,#sfilters button,.doors a{position:relative;transition:background .25s,color .25s,box-shadow .25s;overflow:hidden}
+.units-nav a,.halltabs button,#sfilters button{background:#111b23;color:#c6d4de}
+.units-nav a[aria-current],.extra .halltabs button.active,.extra #sfilters button.active{color:#10161a;background:var(--signal);box-shadow:none;font-weight:700}
+.units-nav a[aria-current]:after,.halltabs button.active:after{content:"";position:absolute;right:-4px;bottom:0;width:22px;height:14px;background:repeating-linear-gradient(115deg,#0a162244 0 3px,transparent 3px 6px)}
+.units-nav svg{transition:transform .32s var(--motion)}
+.units-nav a:hover svg{transform:translateY(-2px)}
+.sheet{position:relative;overflow:hidden;border-color:#526472}
+.sheet .drawing{position:relative;background-color:#162935;background-image:linear-gradient(90deg,#84b3d312 1px,transparent 1px),linear-gradient(#84b3d312 1px,transparent 1px),radial-gradient(ellipse at 48% 52%,#244354,#101e2b);background-size:20px 20px,20px 20px,auto;border-right:1px solid #526472;overflow:hidden}
+.drawing:before{content:"";position:absolute;right:20px;top:30px;width:20%;height:12px;background:repeating-linear-gradient(90deg,#badeea70 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,#bfdcea 0 1px,transparent 1px 30px);background-size:auto 5px,auto;background-repeat:repeat-x}
+.drawing:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 28%,#a5e5ff11 48%,#bfeeff40 50%,transparent 50.3%);transform:translateX(65%)}
+.drawing p{font-size:14px;color:#d0dce5}
+.drawing h3{font-size:clamp(18px,1.55vw,26px)}
+.sheet .calc{background:linear-gradient(135deg,#1b2833,#101820 82%)}
+.calc small,.museum small,.objects small,.order small,.panes small{display:flex;align-items:center;gap:9px}
+.calc small:before,.museum small:before,.objects small:before,.order small:before,.panes small:before{content:"";width:16px;height:10px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--signal) 0 3px,transparent 3px 6px)}
+.unit-pair select{cursor:pointer;background:#20303c;color:#dce6e9;transition:background .25s}
+.unit-pair select:hover{background:#2b4253}
+.unit-pair input[type=number]{background:#0a1016;font-family:Consolas,monospace;font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px #69869c;transition:box-shadow .3s}
+.unit-pair input[type=number]:focus{box-shadow:inset 0 -3px var(--signal);outline:none}
+.unit-pair button{transition:transform .25s,color .25s}
+.unit-pair button:hover{color:#ffb688;transform:scale(1.14)}
+.calc output{font:600 16px/1.6 var(--mono);letter-spacing:.03em}
+.samples button{transition:background .25s,border-color .25s,color .25s}
+.samples button:hover,.samples button.picked{background:#ff792e14;border-color:var(--orange);color:#ff995e}
+.unit-ref h3{border-left:3px solid var(--signal);padding-left:10px;line-height:1.1}
+.unit-ref h3:not(:first-child){margin-top:23px}
+.unit-ref p{margin-top:10px}
+.unit-ref th{font-size:13px;letter-spacing:.08em}
+.unit-ref tbody tr:nth-child(odd){background:#24364544}
+.unit-ref tbody tr{transition:background .22s}
+.unit-ref tbody tr:hover{background:#31424e}
+.unit-ref td:first-child{border-left:2px solid transparent;padding-left:10px}
+.unit-ref tr.current td:first-child{border-left-color:var(--signal);background:#ff782012}
+.unit-ref td:nth-child(2){font-variant-numeric:tabular-nums}
+.objects a,.order aside,#products section,.museum,.panes article,.doors a{transition:background-color .27s,border-color .27s,box-shadow .27s}
+.objects a:hover,#products section:hover,.panes article:hover,.doors a:hover{box-shadow:inset 3px 0 var(--signal);background-color:#1b2b36}
+#products section,.objects a{position:relative;overflow:hidden}
+#products section:after,.objects a:after{position:absolute;content:"";width:74px;height:8px;top:26px;right:20px;background:repeating-linear-gradient(115deg,#99b4c34d 0 3px,transparent 3px 7px);transition:background-position .4s var(--motion)}
+#products section:hover:after,.objects a:hover:after{background-position:23px 0}
+#products section a{font:600 13px var(--mono);letter-spacing:.08em;align-self:start}
+#products section h3{margin:14px 0 0}
+#products section button{border-left:2px solid var(--signal)}
+.order aside{border-top:3px solid var(--signal)}
+.order input:focus,.order select:focus{outline:1px solid var(--signal)}
+.calendar button{transition:background .18s,color .18s}
+.calendar button.active{background:#37271f;color:#ff975d}
+:focus-visible{outline:2px solid #ffa363;outline-offset:2px}
+@media(max-width:600px){#standards h1,.extra h1{gap:8px}#standards h1 small{font-size:10px}.drawing:before{top:22px;width:15%}.units-nav a[aria-current]:after{width:14px;height:9px}}
+@keyframes plate-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes plate-out{to{opacity:0;transform:translateY(-7px)}}
+@keyframes pass{from{transform:translateX(-65%)}to{transform:translateX(65%)}}
+@keyframes ink{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:plate-out .15s ease-in both}
+ ::view-transition-new(root){animation:plate-in .36s .07s var(--motion) both}
+ ::view-transition-group(root){animation-duration:.42s}
+ .drawing:after{animation:pass .83s .08s var(--motion) both}
+ .drawing svg path,.drawing svg rect{stroke-dasharray:900;animation:ink .75s .08s var(--motion) both}
+ @keyframes weight-in{from{opacity:0}to{opacity:1}}
+ .drawing svg g{animation:weight-in .36s var(--motion) backwards;animation-delay:calc(.05s + var(--seq,0)*.035s)}
+ #products section,.objects a,.unit-ref tbody tr{animation:plate-in .38s var(--motion) backwards;animation-delay:calc(.06s + var(--seq,0)*.035s)}
+ #detail,.extra #report,.calendar,.count:only-child{animation:plate-in .32s var(--motion) both}
+ .doors a:hover small{transform:translateX(4px)}
+ .doors small{transition:transform .28s var(--motion)}
+}
+
+#sheet{display:flow-root}#standards{overflow-x:clip}::view-transition{pointer-events:none}

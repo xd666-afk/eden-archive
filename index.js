@@ -5,6 +5,7 @@
  const gov='/eden-archive/gov/',shop='/eden-archive/commerce/';
  // 路径、站名、服务、图记、检索词。
  const publicly=[
+  ['measure/','伊顿计量局','计量标准　/　统一授时','measure/mark.svg','波洛 潮汐 日历 时间 温度 长度 质量 容积 锭 格 量 保障温标 团体采购 器具 送检 EUT'],
   ['council/','伊顿议会','议会机构　/　公共事务','parliament.svg','政府 行政 议员 机构 部门 委员会 议案 委员厅 登陆城 parliament'],
   ['#0','伊顿文明档案馆','行星探索　/　自然与文明影像','','地理 世界 地图 城市 历史 地表 卫星 深空 生态 照片 档案馆 典藏 archive 北地 南地 西陆 登陆城 穗城 新港 铁岭 南原 西港'],
   ['library/','伊顿图书馆','阅读馆藏　/　地方文献','library/mark.svg','书 阅读 小说 水不等人 铁轨两端 穿山行记 越冰船 文学 书架 图书馆 登陆城 library'],
