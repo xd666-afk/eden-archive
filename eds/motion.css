@@ -1,0 +1,20 @@
+@view-transition{navigation:auto}
+:root:root{view-transition-name:root}
+body[data-eds] :is(main,header,.grid,[data-eden-focus]){view-transition-name:none!important}
+body[data-eds]::after{content:"";position:fixed;inset:0;pointer-events:none;view-transition-name:eds-edge;z-index:99999}
+:root[data-sweep]{--start:calc(-1 * var(--radius) - 5px);--end:calc(var(--start) + var(--travel));--duration:450ms;--ease-orbit:cubic-bezier(.32,0,.24,1)}
+:root[data-sweep=out]{--start:calc(100vw + var(--radius) + 5px);--end:calc(var(--start) - var(--travel))}
+:root[data-sweep]::view-transition-old(root),:root[data-sweep]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root[data-sweep]:not([data-sweep=peer])::view-transition-new(root){animation:reveal-eds var(--duration) var(--ease-orbit) both}
+::view-transition-old(eds-edge){display:none}
+::view-transition-group(eds-edge){z-index:99999;animation:none}
+:root[data-sweep]:not([data-sweep=peer])::view-transition-new(eds-edge){background:radial-gradient(circle var(--radius) at var(--axis) 50%,transparent calc(100% - 2px),#ff7338 calc(100% - 1px) 100%,transparent calc(100% + 1px) calc(100% + 7px),#e9ebe68a calc(100% + 8px),transparent calc(100% + 9px));animation:edge-eds var(--duration) var(--ease-orbit) both}
+@property --axis{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes reveal-eds{from{clip-path:circle(var(--radius) at var(--start) 50%)}to{clip-path:circle(var(--radius) at var(--end) 50%)}}
+@keyframes edge-eds{from{--axis:var(--start)}to{--axis:var(--end)}}
+.eds-wait{position:fixed;bottom:24px;right:24px;z-index:50000;background:#0e151bf5;color:#e9ebe6;padding:12px;border:1px solid #a8b9be52;font:14px var(--sans)}
+.eds-wait svg{display:block;width:96px;height:96px}
+.eds-wait g{animation:orbit-eds linear infinite}
+.eds-wait button{background:var(--eden);color:var(--bg);padding:8px}
+@keyframes orbit-eds{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}body[data-eds] *,body[data-eds] *::before,body[data-eds] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

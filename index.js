@@ -34,7 +34,7 @@
    return list.map(([path,name,desc,symbol,keys],index)=>{
      const a=document.createElement('a');
      a.href=(group?shop:gov)+path+(group&&path?'/':'');
-     a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name+'，'+desc+'，新窗口打开');
+     if(group){a.target='_blank';a.rel='noopener noreferrer'}a.setAttribute('aria-label',name+'，'+desc+(group?'，新窗口打开':''));a.dataset.no=pad(index+1);
      const logo=group?shop+(path||'mark')+'.svg':symbol&&gov+'archive/'+symbol;
      a.innerHTML=`<div class="symbol">${logo?'<img alt="" src="'+logo+'">':archive}</div>
       <div class="identity"><strong>${name}</strong><span>${desc}</span></div>

@@ -9,7 +9,7 @@ $('#search').innerHTML=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"
 $('#menu').onclick=()=>$('nav').classList.toggle('show')
 $('#search').onclick=()=>find()
 $('nav').innerHTML=nav.map((t,i)=>'<a href="#'+i+'" onclick="$(\'nav\').classList.remove(\'show\')">'+Eden.symbol(['archive','planet','nature','city','stars','photo'][i])+'<span>'+t+'</span></a>').join('')
-fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>r.json()).then(d=>{db=d;f=Object.keys(d);
+;(window.edsLoad||(p=>p))(fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>r.json()).then(d=>{db=d;f=Object.keys(d);
  // Slot 11 was withdrawn. Keep the other archive IDs and skip it in map().
  if(f[11]==='伊顿历史年表.md')f.splice(11,0,null)
  delete f[11]
@@ -18,16 +18,16 @@ fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>r.json()).then(d=>{db=
  if(f[40]?.includes('伊顿实景图集/'))f.splice(40,0,null)
  delete f[40]
  f.splice(41,0,...orbitFiles.map(n=>"Eden_Orbit/renders/"+n+".png"))
- Editorial.init();onhashchange=route;route();Eden.loadBooks().then(()=>{if(dlg.open&&$('#q'))results()})})
+ Editorial.init();onhashchange=route;route();Eden.loadBooks().then(()=>{if(dlg.open&&$('#q'))results()})})).catch(()=>window.edsError?.())
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 let changing,revision=0
 function switchView(name,dir,paint){
  const ticket=++revision
  changing?.skipTransition()
  document.documentElement.dataset.direction=dir<0?'back':'forward'
- if(still.matches||!document.startViewTransition||!main.firstChild){changing=null;delete document.documentElement.dataset.motion;paint();return}
+ if(still.matches||!window.edsTurn||!main.firstChild){changing=null;delete document.documentElement.dataset.motion;paint();return}
  document.documentElement.dataset.motion=name
- const effect=document.startViewTransition(()=>{if(revision===ticket)paint()})
+ const effect=window.edsTurn(()=>{if(revision===ticket)paint()})
  changing=effect
  effect.ready.catch(()=>{})
  effect.finished.finally(()=>{

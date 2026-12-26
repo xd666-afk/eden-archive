@@ -1,0 +1,43 @@
+@import url("motion.css");
+@import url("institutions.css");
+:root:root{
+ --eden-orange:#FF7338;--space-black:#0E151B;--space-blue:#18262E;--structural-blue:#223039;--instrument-grey:#A8B9BE;--bulkhead-white:#E9EBE6;
+ --eden:var(--eden-orange);--accent:var(--eden);--edge-lit:var(--eden);--flame:var(--eden);--coal:var(--space-black);--bg:var(--coal);--tint:var(--space-blue);--sheet:var(--structural-blue);--dim:var(--instrument-grey);--ink:var(--bulkhead-white);--paper:var(--ink);--line:#a8b9be42;--rule:var(--line);
+ --mono:"IBM Plex Mono",Consolas,monospace;--indexfont:var(--mono);--sans:Inter,"Source Han Sans SC","Microsoft YaHei",sans-serif;
+ --step:4px;--gap:24px;--cols:12;--display:clamp(40px,4vw,72px);--title:clamp(24px,2vw,36px);--tech:12px;
+ color-scheme:dark;background:var(--bg)
+}
+@media(max-width:1024px){:root:root{--cols:8;--gap:16px}}
+@media(max-width:700px){:root:root{--cols:4;--gap:12px}}
+body[data-eds]{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums}
+body[data-eds] :is(button,a,input,select,summary){transition:none!important}
+body[data-eds] :is(a,button):focus-visible,body[data-eds] :is(input,select,summary):focus-visible{outline:2px solid var(--eden)!important;outline-offset:-2px}
+body[data-eds] :is(button,a):active:not(:disabled){box-shadow:inset 0 -3px var(--eden)}
+body[data-eds] :disabled{cursor:not-allowed;opacity:.54}
+body[data-eds] :is(input,select,button,dialog){border-radius:0}
+body[data-eds] :is(th,thead){font-weight:600;background:var(--sheet);color:var(--ink)}
+body[data-eds] tbody tr:hover{background:#a8b9be12}
+body[data-eds] :is(dialog,#net-menu){background-color:var(--tint);border:1px solid var(--dim);border-top:3px solid var(--eden)}
+body[data-eds] :is(.eyebrow,.kicker,.edition,.portal-logo small){font:600 var(--tech)/1.45 var(--mono);letter-spacing:.13em}
+body[data-eds] :is(.portal-header,header:not(.portal-header):has(.brand)){background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:none;--accent:var(--eden)}
+body[data-eds] :is(.portal-logo,.brand){font:700 19px/1.24 var(--sans);letter-spacing:.06em}
+body[data-eds] :is(.portal-logo img,.brand>svg){width:40px;height:40px}
+body[data-eds] :is(.portal-logo,.brand) small{color:var(--dim);font:11px/1.4 var(--mono);letter-spacing:.14em}
+body[data-eds] :is(.portal-logo,.brand) small:after{display:none}
+body[data-eds] header nav a{font-size:15px;letter-spacing:.04em}
+body[data-eds] header nav a:is([aria-current=page],.active,:hover){color:var(--eden)}
+body[data-eds] .net-button{border-left:1px solid var(--rule);padding-left:16px}
+body[data-eds] .net-button svg{color:var(--eden)}
+body[data-eds] .portal-header:before{content:"";position:absolute;left:0;top:0;height:100%;width:4px;background:var(--eden)}
+body[data-eds] :is(.office-tile,.book-tile,.record-row,.cut,.layers a,.doors a):hover{transform:none;box-shadow:inset 3px 0 var(--eden)}
+body[data-eds] :is(.office-tile,.book-tile,.record-row,.cut,.layers a,.doors a):hover img{transform:none}
+body[data-eds] :is(.office-tile,.book-tile,.record-row,.cut,.feature-copy h1,.lede,.hero-photo,.story-photo img,#scene img,.panorama img,.studio img,.drawing g){animation:none!important}
+body[data-eds] .fallback{display:flex;flex-wrap:wrap;position:relative;z-index:9999;gap:20px;padding:24px;background:var(--bg)}
+.fallback a{color:var(--ink);text-decoration:underline}
+@media(max-width:730px){
+ body[data-eds] :is(.portal-logo,.brand){font-size:16px;letter-spacing:0}
+ body[data-eds] :is(.portal-logo img,.brand>svg){width:32px;height:32px}
+ body[data-eds] .portal-logo small{font-size:9px}
+ body[data-eds] header nav a{font-size:13px}
+ body[data-eds] .net-button{padding-left:8px}
+}

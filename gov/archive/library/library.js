@@ -545,8 +545,8 @@
     },direction,{restore,y:restore?shelfY:0,pair:restore?pair?.reverse():pair});
   }
   history.scrollRestoration='manual';
-  Promise.all([E.loadBooks(),E.loadReferences()]).then(()=>{
+  (window.edsLoad||(p=>p))(Promise.all([E.loadBooks(),E.loadReferences()])).then(()=>{
     alignShoreBookmarks();alignNovels();
     window.addEventListener('hashchange',route);route();
-  });
+  }).catch(()=>window.edsError?.());
 })();

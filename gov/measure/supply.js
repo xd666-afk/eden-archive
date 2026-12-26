@@ -22,7 +22,7 @@ function supply(root){
  buttons.forEach((b,k)=>b.onclick=()=>{
  buttons.forEach((el,j)=>el.classList.toggle('active',k===j))
  $('#products').innerHTML=items.map(([id,name,cat,spec,use,unit,link],i)=>!k||cat===filters[k]?'<section><a href="#standards/'+link+'">'+cat+'　/　'+id+' ↗</a><h3>'+name+'</h3><p>'+spec+'<br>'+use+'</p><button data-i="'+i+'">＋ 加入清单</button></section>':'').join('')
- measureMotion.sequence(root,'#products section')
+
  $('#products').querySelectorAll('button').forEach(el=>el.onclick=()=>{const n=Number(el.dataset.i);qty[n]++;draw();measureMotion.accent(el.closest('section'));measureMotion.accent($('#basket'));status.textContent=items[n][1]+'已加入'})
  })
  function draw(){

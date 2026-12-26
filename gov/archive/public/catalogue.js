@@ -71,7 +71,7 @@
           return {head,label,name,body,bold,plate:b.plates[i],plateAt:b.plateAt?.[i]||0};
         });
         b.chars=b.chapters.map(c=>c.body.join('')).join('').replace(/[\s>]/g,'').length;
-      }catch(err){b.chapters=[];b.unavailable=true}
+      }catch(err){b.chapters=[];b.unavailable=true;window.edsError?.()}
     }));
     return E.reading;
   };

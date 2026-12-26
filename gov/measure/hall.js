@@ -20,7 +20,7 @@ function renderList(campus){
  extra.insertAdjacentHTML('beforeend','<p>'+(campus?'计量局占据研究综合体水庭东侧的连续楼群。公共连廊将各实验区、温室和观测平台连在一起。':'选择仪器类型，查阅受理实验室、送检材料和比对项目。')+'</p><div class="halltabs">'+data.map(a=>'<button>'+a[0]+'</button>').join('')+'</div><div id="detail"></div>')
  const btns=extra.querySelectorAll('button')
  function choose(i){
- measureMotion.play($('#detail'),[{opacity:.35,transform:'translateY(10px)'},{opacity:1,transform:'none'}])
+
  btns.forEach((b,j)=>b.classList.toggle('active',i===j))
  const [,title,a,b,c]=data[i]
  $('#detail').innerHTML=(campus?'<img src="'+['entrance','length','thermal','time'][i]+'.png?v=campus" alt="'+['研究综合体水庭全景','光学比对长廊','温标实验室恒温槽','统一授时室钟组'][i]+'">':'')+'<div class="split"><div><small>'+(campus?'参观路线　/　0'+(i+1):'受理与准备')+'</small><h3>'+title+'</h3><p>'+a+'</p></div><div><small>'+(campus?'现场问答':'比对项目')+'</small><h3>'+(campus?b:'检定记录')+'</h3><p>'+(campus?'':b) +c+'</p></div></div><a href="'+(campus?'#service':'#standards')+'">'+(campus?'查看仪器送检指南':'查阅计量标准与换算')+'　→</a>'
@@ -48,14 +48,14 @@ function calendar(){
  b.innerHTML=(i===40?'校历日':pad(i+1))+'<small>'+events.map(e=>e[0]).join(' ')+'</small>'
  b.onclick=()=>{
  box.querySelector('.active')?.classList.remove('active');b.classList.add('active')
- measureMotion.play($('#report'),[{opacity:.5,transform:'translateX(10px)'},{opacity:1,transform:'none'}])
+
  const f=phase(d+.5),pct=Math.round(50-50*Math.cos(f*2*Math.PI))
  $('#report').innerHTML='<small>伊顿纪元 '+date(d*day).label+'　/　EUT</small><h3>'+(events.map(([e,x])=>e+' '+clock(x+1e-9)).join('　')||'当日无主要月相或节令交接')+'</h3><p>12:00　波洛亮面 '+pct+'%　·　'+['大潮期','潮差渐小','小潮期','潮差渐大'][Math.round(f*8)%4]+'　·　北地'+names[a.i]+'季，南地'+names[(a.i+2)%4]+'季</p><p>北地东岸以半日潮为主。月相可供判断潮差变化，具体涨落时刻请查港区观测记录。</p>'
  }
  box.append(b);if(i===n)b.click()
  }
  }
- function move(delta){measureMotion.play($('.calendar'),[{opacity:.45,transform:'translateX('+delta*18+'px)'},{opacity:1,transform:'none'}]);m+=delta;if(m>11){y++;m=0}if(m<0){y--;m=11}draw(0)}
+ function move(delta){;m+=delta;if(m>11){y++;m=0}if(m<0){y--;m=11}draw(0)}
  prev.onclick=()=>move(-1);next.onclick=()=>move(1)
  today.onclick=()=>{t=date(EUT.now());y=t.y;m=Math.min(11,Math.floor(t.n/40));draw(t.n-m*40)}
  today.click()

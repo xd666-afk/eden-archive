@@ -61,6 +61,7 @@ window.Eden = (() => {
     root.innerHTML='<button type="button" class="net-button" aria-label="伊顿公共站点" aria-expanded="false" aria-controls="net-menu">'+E.icon('network')+'<span>公共站点</span></button>'+
        '<div id="net-menu" hidden>'+sites.map(([id,name,en,url])=>'<a href="'+url+'" '+(id===site?'aria-current="true"':'')+'>'+E.symbol(id)+'<span>'+name+'<small>'+en+'</small></span>'+ (id===site?'<b></b>':E.icon('go'))+'</a>').join('')+'</div>';
     const trigger=root.firstElementChild,menu=root.lastElementChild;
+    menu.insertAdjacentHTML('afterbegin','<a href="/eden-archive/">'+E.icon('back')+'<span>伊顿网站索引<small>Directory</small></span></a>');
     const toggle=open=>{
       trigger.setAttribute('aria-expanded',String(open));
       menu.hidden=!open;
@@ -92,45 +93,15 @@ window.Eden = (() => {
       else el.removeAttribute('aria-current');
     }
   };
-  // Only a visible, matching seal or plate travels between the index and its entry.
-  let animation,serial=0;
-  const visible=img=>{
-    if(!img)return false;
-    const r=img.getBoundingClientRect(),top=document.querySelector('.portal-header').getBoundingClientRect().bottom;
-    return r.width>0&&Math.min(innerHeight,r.bottom)-Math.max(top,r.top)>=r.height*.55;
-  };
-  const clearFocus=()=>{
-    document.querySelector('[data-eden-focus]')?.removeAttribute('data-eden-focus');
-    delete document.documentElement.dataset.turn;
-  };
-  E.change = (paint,mode='view',{pair,y=0,restore=false}={})=>{
-    const step=++serial,main=document.querySelector('main');
-    animation?.skipTransition();clearFocus();
+  E.change = (paint,mode='view',{y=0}={})=>{
+    const main=document.querySelector('main');
     const apply=()=>{
-      if(step!==serial)return;
       paint();
-      if(restore)main.querySelectorAll('.office-tile,.book-tile,.record-row').forEach(el=>el.getAnimations().forEach(a=>a.finish()));
       window.scrollTo({top:y,behavior:'instant'});
       main.focus({preventScroll:true});
     };
-    if(!document.startViewTransition||E.prefersStill.matches||!main.firstElementChild){apply();return}
-    const source=pair&&main.querySelector(pair[0]),carry=source?.naturalWidth&&visible(source);
-    if(carry)source.setAttribute('data-eden-focus','');
-    document.documentElement.dataset.turn=mode;
-    const anim=animation=document.startViewTransition(async()=>{
-      apply();
-      if(!carry||step!==serial)return;
-      const target=main.querySelector(pair[1]);
-      if(!target)return;
-      for(const el of [target,target.closest('.volume-art')]){
-        el?.getAnimations().filter(a=>a.animationName==='curtain').forEach(a=>a.finish());
-      }
-      if(!visible(target))return;
-      target.setAttribute('data-eden-focus','');
-      if(!target.naturalWidth)await Promise.race([target.decode().catch(()=>{}),new Promise(done=>setTimeout(done,85))]);
-    });
-    anim.ready.catch(()=>{});
-    anim.finished.finally(()=>{if(step===serial){clearFocus();animation=undefined}});
+    if(!main.firstElementChild||!window.edsTurn)apply();
+    else window.edsTurn(apply);
   };
   return E;
 })();

@@ -1,0 +1,67 @@
+/* Each lead has its own aperture, drawn against the same coordinate plane. */
+body[data-eds]:not([data-eds=index]){background-image:none}
+body[data-eds] .portal-foot{background:var(--space-blue);border-top:1px solid var(--rule)}
+.portal-foot span:before{content:"";display:inline-block;background:url(eden.svg) center/contain no-repeat;width:72px;height:15px;margin-right:18px;vertical-align:middle}
+body[data-eds] :is(.directory,.shelf,.programme,.home-info,#almanac){padding-top:32px}
+body[data-eds] :is(.office-tile,.book-tile,.cut,.doors a,.layers a){background-color:var(--tint);border-color:var(--rule)}
+body[data-eds] :is(.office-tile,.book-tile,.cut,.doors a,.layers a):hover{background-color:var(--sheet)}
+body[data-eds] :is(.filters,.shelf-tabs,.controls,.units-nav,.boardsel) :is(.active,.on,[aria-selected=true]){border-color:var(--eden)}
+body[data-eds] .cut.selected{background:var(--sheet);box-shadow:inset 3px 0 var(--eden)}
+body[data-eds] .deck{background:var(--tint);border-block:1px solid var(--rule);padding-inline:18px}
+body[data-eds] .office-tile{border-width:0 0 1px;min-height:96px}
+body[data-eds] .doors a small{font-family:var(--mono);color:var(--eden)}
+body[data-eds] .page-title,body[data-eds] #standards>h1{font-size:var(--display)}
+body[data-eds] #standards>h1{background:url(field.svg) right center/auto 340% no-repeat;border-bottom:1px solid var(--rule);padding-bottom:16px}
+body[data-eds] :is(.unit-ref,.drawing,.unit-pair,.map-foot,.record-row,.publication){border-color:var(--rule)}
+body[data-eds] .drawing{background:url(grid.svg) center/800px auto,var(--sheet)}
+body[data-eds] .drawing svg g{transform-box:view-box}
+body[data-eds] .units-nav a[aria-current]{color:var(--bg);background:var(--eden)}
+body[data-eds] :is(.hero,.lead,.hero-text,.readout){text-shadow:none}
+body[data-eds] .hero h1{background:url(eden.svg) left center/contain no-repeat;color:transparent!important;text-shadow:none;font-size:0;width:min(34vw,530px);aspect-ratio:226/44;height:auto;margin:24px 0}
+body[data-eds] .hero h2{font-size:clamp(22px,2vw,38px);letter-spacing:.2em}
+body[data-eds] .civic-title h1,body[data-eds] .hero-text h1,body[data-eds] #headline{font-size:var(--display);letter-spacing:.025em}
+@media(min-width:961px){
+ body[data-eds] :where(.civic-hero,.lib-feature,.booth,.mast.wrap,#clock){background:var(--tint) url(grid.svg) left center/800px 320px}
+ body[data-eds] .civic-hero{background:var(--tint) url(grid.svg) left center/800px auto;min-height:320px;padding-block:38px}
+ body[data-eds] .civic-hero figure{inset:0 0 0 50%;clip-path:ellipse(94% 175% at 94% 70%)}
+ body[data-eds] .civic-hero figure:after{background:linear-gradient(0deg,#0e151bd9,transparent 38%)}
+ body[data-eds] .civic-hero:before{background:url(field.svg) center/cover;opacity:.45;inset:0 50% 0 0;mask-image:linear-gradient(90deg,transparent 40%,black)}
+ body[data-eds] .civic-title{width:47%}
+ body[data-eds] .lib-feature{min-height:420px;background:var(--bg)}
+ body[data-eds] .feature-pane{padding-block:40px}
+ body[data-eds] .story-photo{inset:24px 0 24px 48%;border-left:3px solid var(--eden)}
+ body[data-eds] .story-photo img{width:100%}
+ body[data-eds] .story-photo:after{background:linear-gradient(0deg,#0e151bef,transparent 36%)}
+ body[data-eds] .feature-copy{width:44%;min-width:0}
+ body[data-eds] .feature-copy h1:not(.long){font-size:clamp(48px,5vw,72px)}
+ body[data-eds] .feature-info,body[data-eds] .feature-rail{bottom:40px}
+ body[data-eds] .lib-feature:before{content:"";position:absolute;inset:0 52% 0 0;background:url(field.svg) center top/cover;opacity:.27;z-index:-2;mask-image:linear-gradient(75deg,transparent 46%,black)}
+ body[data-eds] .booth{min-height:clamp(390px,31vw,545px);background:var(--tint) url(field.svg) -280px 60%/78% auto no-repeat}
+ body[data-eds] .studio{inset:0 0 0 auto;width:47%;clip-path:circle(79% at 79% 42%)}
+ body[data-eds] .studio:before{background:linear-gradient(0deg,#0e151bc4,transparent 32%)}
+ body[data-eds] .studio img{object-position:79% 50%}
+ body[data-eds] .lead{width:51%;padding-block:48px;background:linear-gradient(90deg,#18262efa,#18262ed9 74%,transparent)}
+ body[data-eds] .mast.wrap{min-height:clamp(380px,48vh,580px);background:linear-gradient(90deg,#18262efa,#18262e99 28%,transparent 46%),var(--space-blue) url(survey.svg) -14vw center/64% auto no-repeat}
+ body[data-eds] .mast .panorama{left:42%;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+ body[data-eds] .panorama:after{background:linear-gradient(0deg,#0e151bda,transparent 44%)}
+ body[data-eds] .finder{border-top:2px solid var(--eden)}
+ body[data-eds] #clock{background:var(--bg) url(field.svg) -210px 70%/85% auto no-repeat;isolation:isolate}
+ body[data-eds] #clock .scene{left:43%;width:57%;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+ body[data-eds] #clock .readout{background:linear-gradient(90deg,#0e151bc9,transparent)}
+ body[data-eds] #scene{inset:var(--top,82px) 0 0 auto;width:63%;height:auto;clip-path:ellipse(96% 97% at 96% 49%)}
+ body[data-eds] #scene img{object-position:64% center}
+ body[data-eds] .shade{background:linear-gradient(0deg,#0e151b 0%,transparent 28%),linear-gradient(90deg,#0e151b 14%,transparent 68%)}
+ body[data-eds] .shade:after{content:"";position:absolute;inset:0 38% 0 0;background:url(survey.svg) 85% 50%/auto 84% no-repeat;opacity:.38;mask-image:linear-gradient(90deg,transparent 6%,#000 80%,transparent)}
+}
+@media(max-width:960px){
+ body[data-eds] .hero h1{width:56vw}
+ body[data-eds] :is(.civic-hero,.booth,.lib-feature,.mast.wrap,#clock){border-bottom:2px solid var(--eden)}
+ body[data-eds] :is(.shelf-head,.section-heading,.strip,.filterbar){background:var(--bg) url(field.svg) top right/auto 270% no-repeat;background-blend-mode:soft-light}
+ body[data-eds] #standards>h1{background-size:38% auto}
+ body[data-eds] :is(.eyebrow,.edition,.kicker){font-size:10px}
+}
+
+body[data-eds] [data-adjusted]{box-shadow:inset 3px 0 var(--eden)}
+body[data-eds] :is(.rotor,.survey,.rack-light){animation:none!important}
+body[data-eds] :is(.units-nav a,.drawing,.unit-ref tbody tr,#products section,.office-tile,.book-tile,.record-row,.cut,.branch,.feature-copy h1,.feature-copy .lede){animation:none!important}
+body[data-eds] .rackFloor:before,body[data-eds] .rackFloor:after{animation:none!important}

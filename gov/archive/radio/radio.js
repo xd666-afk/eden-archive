@@ -19,7 +19,7 @@
   };
   const icon=k=>'<svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">'+icons[k]+'</svg>';
   const label=(el,title)=>{el.title=title;el.setAttribute('aria-label',title)};
-  const turn=()=>{if(!E.prefersStill.matches)panel.animate([{opacity:.2,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'})};
+
   let issue=issues[0],index=0,current,view='',serial=0,playing=false,chain=true,frame=0;
   const canvas=document.querySelector('.wave canvas'), ctx=canvas.getContext('2d');
   let bars=[],lastWave=-1;
@@ -233,6 +233,11 @@
     $('query').oninput=()=>search(true);search(false);
   }
   function route(autoplay=false,restore=false){
+    const paint=()=>renderRoute(autoplay,restore);
+    if(!view||!window.edsTurn||autoplay)paint();
+    else window.edsTurn(paint);
+  }
+  function renderRoute(autoplay,restore){
     const [key,id,n]=location.hash.slice(1).split('?')[0].split('/');
     view=['editions','search'].includes(key)?key:'listen';
     const b=byId.get(id)||(!id&&issue?issue:issues[0]);
@@ -243,7 +248,7 @@
     ({listen,editions,search:find})[view]();
     visual(!audio.paused);
     document.title='伊顿联合广播电台 · '+({listen:'生活短讯',search:'短讯检索',editions:'往期回听'})[view];
-    if(!restore)turn();
+
     if(autoplay)start();
     if(restore)window.scrollTo({top:history.state?.top||0,behavior:'instant'});
     else window.scrollTo({top:0,behavior:'instant'});
