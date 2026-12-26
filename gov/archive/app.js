@@ -69,18 +69,49 @@ function route(){
   if(topic)Editorial.point(topic,section)
  })
 }
+// Pixel anchors on the four registered 1672 × 941 panoramas.
+const panorama={width:1672,height:941,landmarks:[
+ [680,164,'记忆圣殿'],[1190,233,'议会大厦'],[1334,471,'河滨钟楼']
+]}
 function home(){
- main.innerHTML='<div id="scene">'+[36,37,38,39].map(i=>'<img src="'+url(i)+'" alt="'+title(i)+'">').join('')+'</div><div class="shade"></div><div id="marks"></div><div class="hero"><div class="kicker"><i></i>新太阳系　/　第四行星</div><h1>EDEN</h1><h2>伊顿文明档案馆</h2><a href="#1" class="cta">探索伊顿'+arrow+'</a></div><footer><button class="place" onclick="entry(0)">'+pin+'<span>登陆城<small>北地东岸　 / 　伊顿纪元 105 年</small></span></button><div class="seasons">'+[...'春夏秋冬'].map((s,i)=>btn(img(i+36)+'<span>'+s+'</span>','choose('+i+',true)')).join('')+'<button id="play" onclick="auto=!auto;choose(season)"></button></div></footer>'
- function position(){
- const w=innerWidth,h=innerHeight,x=Math.max(w,h*1672/941),y=x*941/1672
- $('#marks').innerHTML=[[.36,.204,'记忆圣殿'],[.687,.248,'议会大厦'],[.798,.508,'河滨钟楼']].map(([a,b,t],i)=>{
- let l=w/2+(a-.5)*x,u=h/2+(b-.5)*y
- return l<45||l>w-45||u<107||u>h-155||(l<w*.47&&u>h*.32)?'':'<button class="mark" style="left:'+l+'px;top:'+u+'px" onclick="land('+i+')" aria-label="'+t+'"><span>'+t+'</span></button>'}).join('')
+ main.innerHTML='<div id="scene"><div class="sky-plane">'+[36,37,38,39].map(i=>'<img src="'+url(i)+'" alt="'+title(i)+'">').join('')+'<div id="marks"></div></div></div><div class="shade"></div><div class="hero"><div class="kicker"><i></i>新太阳系　/　第四行星</div><h1>EDEN</h1><h2>伊顿文明档案馆</h2><a href="#1" class="cta">探索伊顿'+arrow+'</a></div><footer><button class="place" onclick="entry(0)">'+pin+'<span>登陆城<small>北地东岸　 / 　伊顿纪元 105 年</small></span></button><div class="seasons">'+[...'春夏秋冬'].map((s,i)=>btn(img(i+36)+'<span>'+s+'</span>','choose('+i+',true)')).join('')+'<button id="play" onclick="auto=!auto;choose(season)"></button></div></footer>'
+ const scene=$('#scene'),plane=scene.querySelector('.sky-plane')
+ const {width,height,landmarks}=panorama
+ const pins=landmarks.map(([x,y,name],i)=>{
+   const pin=document.createElement('button')
+   pin.className='mark'
+   pin.style.left=x/width*100+'%'
+   pin.style.top=y/height*100+'%'
+   pin.setAttribute('aria-label',name)
+   pin.innerHTML='<span>'+name+'</span>'
+   pin.onclick=()=>land(i)
+   scene.querySelector('#marks').append(pin)
+   return pin
+ })
+ // Cover once for the entire image and annotation layer, including when a
+ // breakpoint, the header or a split view changes the photograph's aperture.
+ function fit(){
+   const box=scene.getBoundingClientRect()
+   const scale=Math.max(box.width/width,box.height/height)
+   plane.style.width=width*scale+'px'
+   plane.style.height=height*scale+'px'
+   const frame=plane.getBoundingClientRect()
+   pins.forEach((pin,i)=>{
+     const [x,y]=landmarks[i]
+     const left=frame.left+x*scale,top=frame.top+y*scale
+     const inset=18
+     pin.hidden=left<box.left+inset||left>box.right-inset||top<box.top+inset||top>box.bottom-inset
+     pin.classList.toggle('below',top<box.top+60)
+     pin.style.setProperty('--shift',Math.min(0,box.right-left-56)+'px')
+   })
  }
- position();window.addEventListener('resize',position);stop=()=>window.removeEventListener('resize',position)
+ fit()
+ const observe=new ResizeObserver(fit)
+ observe.observe(scene)
+ stop=()=>observe.disconnect()
  Editorial.homeLinks();if(still.matches)auto=false;choose(season);timer=setInterval(()=>{if(auto&&!dlg.open&&!document.hidden)choose((season+1)%4)},15000)
 }
-function land(i){panel('<article><div class="kicker">登陆城　/　地标 0'+(i+1)+'</div><h2>'+['记忆圣殿','议会大厦','河滨钟楼'][i]+'</h2><img class="land" style="object-position:'+['30%','80%','100%'][i]+' top" src="'+url(36+season)+'"><p>'+['方舟号残余船腹改建而成，保留了登陆时的曲面舰壳。外侧增设的地面支承承担舰体自重。圣殿内保存有母舰技术资料和复苏纪元历史档案。','议会大厦位于台地老城。低矮的厅室沿台地横向排列，短跨屋盖由成列肋墙支承。复苏纪元316年，议会通过重返太空的长期建设计划。','河滨钟楼位于下层站区，承担城市报时功能。钟面高于沿岸的站房和仓库，从河道与铁路线均可辨认。'][i]+'</p>'+(i===1?'<a class="row" href="/eden-archive/gov/council/">伊顿议会　↗</a>':'')+btn('登陆城概览 '+arrow,'entry(0)','row')+'</article>')}
+function land(i){panel('<article><div class="kicker">登陆城　/　地标 0'+(i+1)+'</div><h2>'+panorama.landmarks[i][2]+'</h2><img class="land" style="object-position:'+['30%','80%','100%'][i]+' top" src="'+url(36+season)+'"><p>'+['方舟号残余船腹改建而成，保留了登陆时的曲面舰壳。外侧增设的地面支承承担舰体自重。圣殿内保存有母舰技术资料和复苏纪元历史档案。','议会大厦位于台地老城。低矮的厅室沿台地横向排列，短跨屋盖由成列肋墙支承。复苏纪元316年，议会通过重返太空的长期建设计划。','河滨钟楼位于下层站区，承担城市报时功能。钟面高于沿岸的站房和仓库，从河道与铁路线均可辨认。'][i]+'</p>'+(i===1?'<a class="row" href="/eden-archive/gov/council/">伊顿议会　↗</a>':'')+btn('登陆城概览 '+arrow,'entry(0)','row')+'</article>')}
 function choose(i,m){season=i;if(m)auto=false
  document.querySelectorAll('#scene img,.seasons button:not(#play)').forEach((a,j)=>a.classList.toggle('on',j%4===i))
  $('#play').innerHTML=auto?'Ⅱ':'▶';$('#play').ariaLabel=auto?'暂停轮播':'自动轮播'}

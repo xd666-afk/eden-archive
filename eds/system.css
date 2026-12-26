@@ -1,5 +1,5 @@
 @import url("motion.css");
-@import url("institutions.css");
+@import url("institutions.css?v=41c9f8ee52");
 :root:root{
  --eden-orange:#FF7338;--space-black:#0E151B;--space-blue:#18262E;--structural-blue:#223039;--instrument-grey:#A8B9BE;--bulkhead-white:#E9EBE6;
  --eden:var(--eden-orange);--accent:var(--eden);--edge-lit:var(--eden);--flame:var(--eden);--coal:var(--space-black);--bg:var(--coal);--tint:var(--space-blue);--sheet:var(--structural-blue);--dim:var(--instrument-grey);--ink:var(--bulkhead-white);--paper:var(--ink);--line:#a8b9be42;--rule:var(--line);
