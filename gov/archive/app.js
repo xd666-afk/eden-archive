@@ -2,14 +2,17 @@ const orbitRoot=''
 const orbitFiles=['01-Northland','02-Southland','03-Westland','04-South pole','05-East Coast','06-Terminator']
 const orbitTitles=['北地全景','南地','西陆火山','南极冰盖','北地东岸','北地晨昏线']
 const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),pad=i=>String(i).padStart(2,'0'),icon=p=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">'+p+'</svg>',arrow=icon('<path d="M2 12h19m-7-7 7 7-7 7"/>'),pin=icon('<path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/>'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let db,f,section=0,season=0,auto=true,timer,stop=()=>{},back=[],mode=0
+let db,f,catalogueFailed=false,section=0,season=0,auto=true,timer,stop=()=>{},back=[],mode=0
 const orbital=i=>i>=41&&i<47
 const title=i=>orbital(i)?orbitTitles[i-41]:i===14?'伊顿全球卫星影像':f[i].split('/').pop().replace(/\.\w+$/,'').replace(/^\d+-/,'').replace(/^([春夏秋冬])$/,'登陆城 · $1'),url=i=>(i>=41?orbitRoot:'')+'/eden-archive/gov/'+f[i],thumb=i=>orbital(i)?orbitRoot+'/eden-archive/gov/archive/orbit/'+(i-41)+'.webp':(i>=47?orbitRoot:'')+'/eden-archive/gov/'+db[f[i]],img=(i,cls='')=>'<img class="'+cls+'" src="'+thumb(i)+'" alt="'+title(i)+'">',btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'
 $('#search').innerHTML=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')
 $('#menu').onclick=()=>$('nav').classList.toggle('show')
 $('#search').onclick=()=>find()
 $('nav').innerHTML=nav.map((t,i)=>'<a href="#'+i+'" onclick="$(\'nav\').classList.remove(\'show\')">'+Eden.symbol(['archive','planet','nature','city','stars','photo'][i])+'<span>'+t+'</span></a>').join('')
-;(window.edsLoad||(p=>p))(fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>r.json()).then(d=>{db=d;f=Object.keys(d);
+;(window.edsLoad||(p=>p))(fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>{
+ if(!r.ok)throw Error('Catalog HTTP '+r.status)
+ return r.json()
+}).then(d=>{db=d;f=Object.keys(d);
  // Slot 11 was withdrawn. Keep the other archive IDs and skip it in map().
  if(f[11]==='伊顿历史年表.md')f.splice(11,0,null)
  delete f[11]
@@ -18,7 +21,13 @@ $('nav').innerHTML=nav.map((t,i)=>'<a href="#'+i+'" onclick="$(\'nav\').classLis
  if(f[40]?.includes('伊顿实景图集/'))f.splice(40,0,null)
  delete f[40]
  f.splice(41,0,...orbitFiles.map(n=>"Eden_Orbit/renders/"+n+".png"))
- Editorial.init();onhashchange=route;route();Eden.loadBooks().then(()=>{if(dlg.open&&$('#q'))results()})})).catch(()=>window.edsError?.())
+ Editorial.init();onhashchange=route;route()
+ Eden.loadBooks().then(refreshSearch)
+})).catch(()=>{
+ catalogueFailed=true
+ window.edsError?.()
+ refreshSearch()
+})
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 let changing,revision=0
 function switchView(name,dir,paint){
@@ -59,14 +68,19 @@ function route(){
  const next=/^[0-5]$/.test(page)?Number(page):0
  const direction=next-section
  switchView('page',direction,()=>{
-  stopRack();stop();clearInterval(timer);dlg.close();section=next
+  // The search dialog can be opened before the initial catalog request completes.
+  const keepSearch=!main.firstElementChild&&dlg.open&&$('#q')
+  stopRack();stop();clearInterval(timer)
+  if(!keepSearch)dlg.close()
+  section=next
   selectTab('nav a',section,'active')
   document.body.className='page'+section
   main.scrollTop=0
   if(section===0)home()
   else if(section===1)stop=planet(topic)
   else library()
-  if(topic)Editorial.point(topic,section)
+  if(keepSearch)results()
+  else if(topic)Editorial.point(topic,section)
  })
 }
 // Pixel anchors on the four registered 1672 × 941 panoramas.
@@ -238,7 +252,24 @@ function renderCards(m){
 function card(i,t,action){return btn(img(i)+'<strong>'+t+arrow+'</strong>',action,'card')}
 let query=''
 function find(){query='';panel('<article><h2>搜索档案</h2><input id="q" placeholder="城市、机构、书名或文献全文" oninput="results()"><div id="results"></div></article>',()=>{$('#q').focus();results()})}
-function results(){Editorial.searchAll()}
+function refreshSearch(){if(dlg.open&&$('#q'))results()}
+function results(){
+ const list=$('#results')
+ if(catalogueFailed){
+  list.removeAttribute('aria-busy')
+  list.innerHTML='<p role="alert">馆藏目录加载失败</p>'+btn('重新载入','location.reload()','row')
+  return
+ }
+ if(!f){
+  if(!list.hasAttribute('aria-busy')){
+   list.setAttribute('aria-busy','true')
+   list.innerHTML='<p role="status">正在载入馆藏目录…</p>'
+  }
+  return
+ }
+ list.removeAttribute('aria-busy')
+ Editorial.searchAll()
+}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='/'&&!dlg.open){e.preventDefault();find()}if($('.viewer')&&dlg.open&&['ArrowLeft','ArrowRight'].includes(e.key))$('.viewer aside').children[+(e.key==='ArrowRight')].click()})
 let stopRack=()=>{}
 const opticalSets=[
