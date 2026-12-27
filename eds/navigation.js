@@ -1,18 +1,73 @@
 /* Explicit route hierarchy. Browser history supplies the real previous document. */
 (()=>{
  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const rank=url=>{
-   const {pathname,hash}=new URL(url,location.href);
-   if(!pathname.includes('/gov/'))return 0;
-   const [page,id]=hash.slice(1).split(/[/?]/);
-   if(['read','hit','resume'].includes(page))return 4;
-   if(['book','office','record','journey'].includes(page)||(['stations','fleet','supply','standards'].includes(page)&&id))return 3;
-   return ['','0','offices','shelf','clock','home','listen'].includes(page)?1:2;
+ /* One column per site, in the order shown in the public sites menu.
+    Subtabs stay on their parent page. Detail views have an explicit depth. */
+ const sections={
+   archive:['0','1','2','3','4','5'],
+   council:['offices','records','procedure'],
+   library:['shelf','rack','search','desk'],
+   radio:['listen','editions','search'],
+   measure:['clock','standards','campus','calendar','service','supply'],
+   transport:['home','map','stations','fleet','wallet'],
+   space:['system','objects','ephemeris','history','questions']
  };
- let last=location.href,active;
- function direction(from,to){
-   const delta=rank(to)-rank(from);
+ const details={
+   council:{office:['offices',1],record:['records',1]},
+   library:{book:['shelf',1],read:['shelf',2],hit:['shelf',2],passage:['shelf',2],resume:['shelf',2],mark:['shelf',2]},
+   transport:{journey:['home',1]},
+   space:{body:['objects',1],question:['questions',1]}
+ };
+ const sites=Object.keys(sections);
+ const base=new URL('../',document.currentScript.src).pathname;
+ function route(url){
+   if(!url)return null;
+   const {origin,pathname,hash}=new URL(url,location.href);
+   if(origin!==location.origin||!pathname.startsWith(base))return null;
+   const path=pathname.slice(base.length).replace(/index\.html$/,'').replace(/\/$/,'');
+   if(!path)return {site:'index'};
+   const site=path==='gov'?'archive':path.startsWith('gov/')?path.slice(4):'';
+   if(!sites.includes(site))return null;
+   const [key=sections[site][0],id,sub,...tail]=hash.slice(1).split('?')[0].split('/').filter(Boolean);
+   const [parent,depth]=Object.hasOwn(details[site]||{},key)?details[site][key]:[key,site==='archive'&&id?1:0];
+   const tab=Math.max(0,sections[site].indexOf(parent));
+   // These pages open directly on their first selected item.
+   let item=id||({standards:'length',stations:'landing',fleet:'heavy',objects:'all',ephemeris:'compare',history:'stages'}[key]||'');
+   if(key==='listen'||key==='search')item=''; // playback and typing are immediate
+   if(key==='rack')item=id==='books'||window.Eden?.books?.some(b=>b.id===id)?'books':'';
+   const part=depth?[key,item,sub,...tail].join('/'):item;
+   return {site,tab,depth,key,part,item,sub};
+ }
+ // Read secondary navigation in its actual display order (including vehicles and stops).
+ function order(a,b){
+   if(a.key==='body'&&b.key==='body'){
+     const index=id=>window.NovaSol?.findIndex(o=>o.id===id)??0;
+     return index(b.item)-index(a.item);
+   }
+   if(a.key==='question'&&b.key==='question')return Number(b.item)-Number(a.item);
+   if(a.depth===2&&a.item===b.item)return Number(b.sub)-Number(a.sub);
+   if(a.key==='rack')return b.item?1:-1;
+   const ids=Array.from(document.querySelectorAll('.units-nav a,.place-index a,.periods a,.subnav a'),link=>link.hash.split('/')[1]);
+   return ids.includes(a.item)&&ids.includes(b.item)?ids.indexOf(b.item)-ids.indexOf(a.item):0;
+ }
+ function direction(from,to,step=0,historyStep=0){
+   const a=route(from),b=route(to);
+   if(!a||!b)return false;
+   let delta=0;
+   if(a.site!==b.site){
+     if(a.site==='index'||b.site==='index')delta=a.site==='index'?1:-1;
+     else step=sites.indexOf(b.site)-sites.indexOf(a.site);
+   }else if(a.site!=='index'&&!step){
+     delta=b.depth-a.depth;
+     if(!delta){
+       step=b.tab-a.tab;
+       if(!step&&a.part!==b.part)step=order(a,b)||historyStep||1;
+     }
+   }
+   if(!delta&&!step)return false;
    root.dataset.sweep=delta>0?'in':delta<0?'out':'peer';
+   root.dataset.flow=(delta||step)<0?'back':'forward';
+   return true;
  }
  // Constant radius. Only the centre translates. The leading edge sits on this same circle.
  function geometry(){
@@ -22,23 +77,91 @@
    root.style.setProperty('--travel',(innerWidth+sag+12)+'px');
  }
  geometry();addEventListener('resize',geometry);
- window.edsTurn=paint=>{
-   active?.skipTransition();
-   direction(last,location.href);last=location.href;
-   if(reduced.matches||!document.startViewTransition||root.dataset.sweep==='peer'){
-     paint();return {ready:Promise.resolve(),finished:Promise.resolve(),skipTransition(){}};
-   }
-   const vt=active=document.startViewTransition(paint);
-   vt.ready.catch(()=>{});return vt;
- };
- addEventListener('pagereveal',e=>{
+ const position=()=>window.navigation?.currentEntry?.index??0;
+ let last=location.href,index=position(),active,revision=0,trace;
+ function sync(){
    last=location.href;
-   if(!e.viewTransition)return;
-   const from=window.navigation?.activation?.from?.url;
-   if(!from||reduced.matches)return e.viewTransition.skipTransition();
-   geometry();direction(from,last);
-   if(root.dataset.sweep==='peer')e.viewTransition.skipTransition();
+   index=position();
+ }
+ window.navigation?.addEventListener('currententrychange',event=>{
+   if(event.navigationType==='replace')sync();
  });
+ function observe(vt){
+   active=vt;
+   vt.ready.catch(()=>{}); // interrupted by another selection
+   const done=()=>{if(active===vt)active=null};
+   vt.finished.then(done,done);
+   return vt;
+ }
+ function cancel(){
+   active?.skipTransition();
+   active=null;
+   trace?.remove();
+ }
+ // Fallback for browsers without snapshots. Keep links synchronous and sweep over
+ // the live page. Local category switches draw only over the affected panel.
+ function rule(box){
+   if(!document.body||reduced.matches)return;
+   trace?.remove();
+   const el=document.createElement('div');
+   el.className=box?'eds-panel-rule':'eds-page-rule';
+   el.setAttribute('aria-hidden','true');
+   if(box){
+     const rect=box.getBoundingClientRect();
+     if(!rect.width||!rect.height)return;
+     const top=Math.max(0,rect.top),bottom=Math.min(innerHeight,rect.bottom);
+     if(bottom<=top)return;
+     Object.assign(el.style,{left:rect.left+'px',top:top+'px',width:rect.width+'px',height:(bottom-top)+'px'});
+   }
+   trace=el;
+   document.body.append(el);
+   const remove=()=>{el.remove();if(trace===el)trace=null};
+   el.addEventListener('animationend',remove,{once:true});
+   el.addEventListener('animationcancel',remove,{once:true});
+   if(el.getAnimations&&!el.getAnimations().length)remove();
+ }
+ window.edsPanel=(box,button)=>{
+   if(!box||!button||reduced.matches)return;
+   let step=button;
+   if(typeof button!=='number'){
+     const buttons=[...button.parentElement.querySelectorAll('button')];
+     const from=buttons.findIndex(b=>b.matches('[aria-pressed=true],.active'));
+     step=buttons.indexOf(button)-from;
+     if(from<0||!step)return;
+   }
+   cancel();
+   root.dataset.flow=step<0?'back':'forward';
+   requestAnimationFrame(()=>{if(box.isConnected&&!active)rule(box)});
+ };
+ window.edsTurn=(paint,step=0)=>{
+   cancel();
+   const ticket=++revision;
+   const animate=!reduced.matches&&direction(last,location.href,step,position()-index);
+   sync();
+   if(!animate||!document.startViewTransition){
+     paint();
+     if(animate)rule();
+     return {ready:Promise.resolve(),finished:Promise.resolve(),skipTransition(){}};
+   }
+   return observe(document.startViewTransition(()=>{if(revision===ticket)paint()}));
+ };
+ // pagereveal covers both a new document and a page restored from the back/forward cache.
+ function reveal(event){
+   sync();
+   const vt=event.viewTransition,activation=window.navigation?.activation;
+   const from=activation?.from?.url||document.referrer;
+   if(reduced.matches||activation?.navigationType==='reload'||!from||!direction(from,last)){
+     vt?.skipTransition();
+     return;
+   }
+   geometry();
+   if(vt)observe(vt);
+   else rule();
+ }
+ if('onpagereveal' in window)addEventListener('pagereveal',reveal);
+ else addEventListener('pageshow',reveal);
+ addEventListener('pagehide',cancel);
+ reduced.addEventListener('change',()=>{if(reduced.matches)cancel()});
  let failed=false,loader,pending=0;
  function status(){
    if(!document.body)return;

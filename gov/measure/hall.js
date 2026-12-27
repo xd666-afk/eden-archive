@@ -25,7 +25,7 @@ function renderList(campus){
  const [,title,a,b,c]=data[i]
  $('#detail').innerHTML=(campus?'<img src="'+['entrance','length','thermal','time'][i]+'.png?v=campus" alt="'+['研究综合体水庭全景','光学比对长廊','温标实验室恒温槽','统一授时室钟组'][i]+'">':'')+'<div class="split"><div><small>'+(campus?'参观路线　/　0'+(i+1):'受理与准备')+'</small><h3>'+title+'</h3><p>'+a+'</p></div><div><small>'+(campus?'现场问答':'比对项目')+'</small><h3>'+(campus?b:'检定记录')+'</h3><p>'+(campus?'':b) +c+'</p></div></div><a href="'+(campus?'#service':'#standards')+'">'+(campus?'查看仪器送检指南':'查阅计量标准与换算')+'　→</a>'
  }
- btns.forEach((b,i)=>b.onclick=()=>choose(i));choose(0)
+ btns.forEach((b,i)=>b.onclick=()=>{window.edsPanel?.($('#detail'),b);choose(i)});choose(0)
 }
 function calendar(){
  extra.insertAdjacentHTML('beforeend','<p>每月五周，每周八日。选择日期查看当日的主要月相、节令交接与潮差趋势。时刻均采用伊顿统一时间。</p><div class="picker"><button>上月</button><strong></strong><button>下月</button><button>今日</button></div><div class="calendar"></div><article id="report"></article>')
@@ -78,4 +78,3 @@ function view(){
 const navigate=()=>measureMotion.route(view)
 addEventListener('hashchange',navigate);navigate()
 })()
-

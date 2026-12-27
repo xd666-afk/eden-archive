@@ -2,16 +2,58 @@
 :root:root{view-transition-name:root}
 body[data-eds] :is(main,header,.grid,[data-eden-focus]){view-transition-name:none!important}
 body[data-eds]::after{content:"";position:fixed;inset:0;pointer-events:none;view-transition-name:eds-edge;z-index:99999}
-:root[data-sweep]{--start:calc(-1 * var(--radius) - 5px);--end:calc(var(--start) + var(--travel));--duration:450ms;--ease-orbit:cubic-bezier(.32,0,.24,1)}
-:root[data-sweep=out]{--start:calc(100vw + var(--radius) + 5px);--end:calc(var(--start) - var(--travel))}
-:root[data-sweep]::view-transition-old(root),:root[data-sweep]::view-transition-new(root){animation:none;mix-blend-mode:normal}
-:root[data-sweep]:not([data-sweep=peer])::view-transition-new(root){animation:reveal-eds var(--duration) var(--ease-orbit) both}
+:root[data-sweep]{
+ --eds-start:calc(-1 * var(--radius) - 5px);
+ --eds-end:calc(var(--eds-start) + var(--travel));
+ --eds-duration:450ms;
+ --ease-orbit:cubic-bezier(.32,0,.24,1)
+}
+:root[data-sweep=out]{
+ --eds-start:calc(100vw + var(--radius) + 5px);
+ --eds-end:calc(var(--eds-start) - var(--travel))
+}
+:root[data-sweep=peer]{--eds-duration:300ms}
+:root[data-sweep]::view-transition{pointer-events:none;clip-path:none}
+:root[data-sweep]::view-transition-group(root),:root[data-sweep]::view-transition-old(root),:root[data-sweep]::view-transition-new(root){
+ animation:none;mix-blend-mode:normal
+}
 ::view-transition-old(eds-edge){display:none}
 ::view-transition-group(eds-edge){z-index:99999;animation:none}
-:root[data-sweep]:not([data-sweep=peer])::view-transition-new(eds-edge){background:radial-gradient(circle var(--radius) at var(--axis) 50%,transparent calc(100% - 2px),#ff7338 calc(100% - 1px) 100%,transparent calc(100% + 1px) calc(100% + 7px),#e9ebe68a calc(100% + 8px),transparent calc(100% + 9px));animation:edge-eds var(--duration) var(--ease-orbit) both}
-@property --axis{syntax:"<length>";inherits:false;initial-value:0px}
-@keyframes reveal-eds{from{clip-path:circle(var(--radius) at var(--start) 50%)}to{clip-path:circle(var(--radius) at var(--end) 50%)}}
-@keyframes edge-eds{from{--axis:var(--start)}to{--axis:var(--end)}}
+:root[data-sweep]::view-transition-new(eds-edge){mix-blend-mode:normal}
+/* One position drives both the cut and the ink. Keeping them on the same
+   animation timeline prevents the line getting a compositor frame ahead. */
+@property --eds-axis{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+:root[data-sweep]:not([data-sweep=peer])::view-transition,
+:root[data-sweep]:not([data-sweep=peer]) .eds-page-rule{
+ animation:reveal-eds var(--eds-duration) var(--ease-orbit) both
+}
+:root[data-sweep]:not([data-sweep=peer])::view-transition-new(root){
+ clip-path:circle(var(--radius) at var(--eds-axis) 50%)
+}
+:root[data-sweep]:not([data-sweep=peer])::view-transition-new(eds-edge),
+:root[data-sweep]:not([data-sweep=peer]) .eds-page-rule{
+ background:radial-gradient(circle var(--radius) at var(--eds-axis) 50%,transparent calc(100% - 2px),#ff7338 calc(100% - 1px) 100%,transparent calc(100% + 1px) calc(100% + 7px),#e9ebe68a calc(100% + 8px),transparent calc(100% + 9px))
+}
+@keyframes reveal-eds{from{--eds-axis:var(--eds-start)}to{--eds-axis:var(--eds-end)}}
+
+:root[data-flow=forward]{--line-angle:90deg;--line-start:-50%;--line-end:50%}
+:root[data-flow=back]{--line-angle:270deg;--line-start:50%;--line-end:-50%}
+:root[data-sweep=peer]::view-transition{animation:peer-eds var(--eds-duration) var(--ease-orbit) both}
+:root[data-sweep=peer][data-flow=forward]::view-transition-new(root){clip-path:inset(0 calc(100vw - var(--eds-axis)) 0 0)}
+:root[data-sweep=peer][data-flow=back]::view-transition-new(root){clip-path:inset(0 0 0 calc(100vw - var(--eds-axis)))}
+:root[data-sweep=peer]::view-transition-new(eds-edge),
+:root[data-sweep=peer] .eds-page-rule,.eds-panel-rule{
+ background:linear-gradient(var(--line-angle),transparent calc(var(--eds-axis) - 2px),#ff7338 calc(var(--eds-axis) - 2px) var(--eds-axis),transparent var(--eds-axis) calc(var(--eds-axis) + 6px),#e9ebe680 calc(var(--eds-axis) + 6px) calc(var(--eds-axis) + 7px),transparent calc(var(--eds-axis) + 7px))
+}
+@keyframes peer-eds{from{--eds-axis:0px}to{--eds-axis:100vw}}
+.eds-page-rule,.eds-panel-rule{position:fixed;pointer-events:none;z-index:99999}
+.eds-page-rule{inset:0}
+:root[data-sweep=peer] .eds-page-rule,.eds-panel-rule{
+ --eds-axis:50%;
+ animation:line-eds 300ms cubic-bezier(.32,0,.24,1) both
+}
+.eds-panel-rule{animation-duration:220ms;z-index:2}
+@keyframes line-eds{from{transform:translateX(var(--line-start))}to{transform:translateX(var(--line-end))}}
 .eds-wait{position:fixed;bottom:24px;right:24px;z-index:50000;background:#0e151bf5;color:#e9ebe6;padding:12px;border:1px solid #a8b9be52;font:14px var(--sans)}
 .eds-wait svg{display:block;width:96px;height:96px}
 .eds-wait g{animation:orbit-eds linear infinite}

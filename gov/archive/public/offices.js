@@ -10,7 +10,7 @@
   ];
   E.orgs=[];
   function org(group,id,name,duty,label,intro,scope,example,related,records,book,chapter,art){
-    E.orgs.push({group,id,name,duty,label,intro,scope,example,related:related.split(' '),records:records.split(' '),book,chapter,art});
+    E.orgs.push({group,id,name,duty,label,intro,scope,example,related:related.split(' '),records:records?records.split(' '):[],book,chapter,art});
   }
   org('assembly','house','伊顿议会','立法与预算','上院',
     '各聚居地选出的议员在登陆城议会大厦审议法律、公共预算和跨地区建设计划。议会选举七名执行委员，听取项目报告，决定是否延续特别授权。',
@@ -61,7 +61,11 @@
   org('special','geo','地理信息局','地形、流域与勘测归档','议会专业机构',
     '接收区域测绘机构送交的工作图、剖面及说明，保留测量范围、季节和不确定之处。向测绘、地质和交通部门提供同一记录的副本。',
     '勘路图上的实地通行、季节性限制和工程可行性分别记录。新路线具备徒步通过记录后，仍须另行评估洪水、落石和封冻条件。',
-    '101年，伊莱亚斯·铁木交回十四页工作图。中段通道归档意见为“可行但困难，需长期评估”。','survey planning traffic','pass cities','pass',8,69);
+    '101年，伊莱亚斯·铁木交回十四页工作图。中段通道归档意见为“可行但困难，需长期评估”。','survey planning traffic space','pass cities','pass',8,69);
+  org('special','space','伊顿太空探索总局','天体观测、星历编制与星表维护','议会专业机构',
+    '总局汇集各地观测记录，保管入系初编星表和历次修订记录，编制新太阳系天体名录与星历。公开记录分别列出实测现象、轨道推算和仍待核实的解释。',
+    '核对天体位置与轨道周期，整理食、掩星和光谱观测，发布天然卫星与行星环的观测记录。星历采用伊顿统一时间，历日和授时基准由伊顿计量局发布。',
+    '外缘的克瑞斯与赫玛绕共同质心运行。总局分别编列两颗行星的资料，两者共同的卫星斯蒂吉亚在名录中只登记一次。','geo education survey','',null,null,69);
   org('special','traffic','北地交通委员会','跨区道路与运输衔接','地区协调机构',
     '汇集北地各区的道路、桥梁和转运情况，协调铁路、公路、河港及沿海航线的衔接。灾时向议会报告干线中断与替代运输条件。',
     '交接记录区分干线到达与末段通行。货物抵达外港时，如码头、栈桥或接驳道路中断，仍需记录岸上接收和转运条件。',

@@ -163,6 +163,7 @@ const RailMap=(()=>{
      if(e.target.closest('[data-train]')&&speed){toggle(false);paint()}
      const target=e.target.closest('[data-route],[data-run],[data-zoom]');if(!target)return;
      if(target.hasAttribute('data-route')){
+       window.edsPanel?.(q('.dispatch'),target);
        filter=target.dataset.route;runKey='';
        main.querySelectorAll('[data-route]').forEach(n=>n.setAttribute('aria-pressed',n===target));
        main.querySelectorAll('[data-line]').forEach(n=>n.style.opacity=!filter||filter===n.dataset.line?1:.14);

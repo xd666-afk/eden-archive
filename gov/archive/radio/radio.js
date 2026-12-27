@@ -225,6 +225,7 @@
       visual(!audio.paused);
     };
     panel.querySelectorAll('.filters button').forEach(el=>el.onclick=()=>{
+      window.edsPanel?.($('hits'),el);
       for(const b of el.parentElement.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===el));
       if('city' in el.dataset)city=el.dataset.city;
       else tag=el.dataset.tag;
@@ -234,7 +235,7 @@
   }
   function route(autoplay=false,restore=false){
     const paint=()=>renderRoute(autoplay,restore);
-    if(!view||!window.edsTurn||autoplay)paint();
+    if(!view||!window.edsTurn)paint();
     else window.edsTurn(paint);
   }
   function renderRoute(autoplay,restore){

@@ -182,6 +182,12 @@ const Editorial = (() => {
     const series=t===E.entryName('saltbank')?1:t===E.entryName('landing')?2:0;
     const strip=images.length?`<div class="plate-strip">${images.map(k=>`<button type="button" onclick="photo(${k},true,${series})" aria-label="展开${title(k)}">${img(k)}<span>${title(k)}</span></button>`).join('')}</div>`:'';
     const reading=docs.map(k=>action(referenceURL(k),title(k),'图书馆　/　专题文献')).join('');
+    if(cat===4){
+      const dual=t==='波洛与因特德',agency='伊顿太空探索总局';
+      const related=dual?[['ephemeris','双月轨道与引潮作用'],['ephemeris/sky','从伊顿看日环食']]:[['objects','新太阳系天体名录'],['history/formation','星系演化六阶段']];
+      return `<article class="exhibit">${top}${stellarPlate(t)}<div class="art-credit">${dual?'波洛与因特德':'新太阳与夏尔德'}　/　着色示意，大小与间距不按比例</div>
+        <p>${p.join('</p><p>')}</p><div class="exhibit-links"><h3>关联查阅</h3>${related.map(([key,text])=>action('/eden-archive/gov/space/#'+key,text,agency)).join('')}${reading}</div></article>`;
+    }
     const more=additions(t,true);
     return `<article class="exhibit">${top}<button class="cover" onclick="photo(${primary},true,${series})"><img src="${full}" alt="${title(primary)}"><span>${E.icon('image')}</span></button>
       <div class="art-credit">${credit+title(primary)}</div><p>${p[0]}</p>${strip}${pins}
@@ -189,8 +195,11 @@ const Editorial = (() => {
   }
   function resultsFor(q){
     const row=(href,t,note)=>`<a class="row portal-hit" href="${href}"><span>${t}</span><small>${note}　↗</small></a>`;
-    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网');
+    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网')+row('/eden-archive/gov/measure/','计量标准与历表','伊顿计量局')+row('/eden-archive/gov/space/','新太阳系天体名录','伊顿太空探索总局');
     const items=[];
+    if(E.match('伊顿太空探索总局 天文 新太阳系 星历 观测',q))items.push(row('/eden-archive/gov/space/','伊顿太空探索总局','新太阳系 · 天体观测与星历'));
+    for(const o of window.NovaSol||[])if(E.match([o.name,o.latin,o.type,o.tags].join(' '),q))items.push(row('/eden-archive/gov/space/#body/'+o.id,o.name,'伊顿太空探索总局　/　'+o.type));
+    if(E.match('伊顿计量局 计量标准 统一授时 长度 质量 容积 温度 历表 送检 采购',q))items.push(row('/eden-archive/gov/measure/','伊顿计量局','计量标准 · 统一授时'));
     if('伊顿概览'.includes(q))items.push(row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆'));
     for(const b of E.books){
       const subject=E.match([b.name,b.type,b.by,b.desc,b.edition,b.note,b.novel?'小说':'','书籍 图书馆 读物'].join(' '),q);
@@ -285,15 +294,17 @@ const Editorial = (() => {
       node.querySelectorAll('[data-feature]').forEach((b,j)=>b.setAttribute('aria-pressed',String(n===j)));
     }
     display(0);
-    node.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>display(+b.dataset.feature));
+    node.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>{
+      window.edsPanel?.(node.querySelector('.special-plate'),b);
+      display(+b.dataset.feature);
+    });
     node.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
       if(b.getAttribute('aria-pressed')==='true')return;
+      window.edsPanel?.(grid,b);
       const group=+b.dataset.choice;
       node.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      let visible=0;
       [...grid.children].forEach((el,j)=>{
         el.hidden=group>0&&category(cat,all[j])!==group;
-        if(!el.hidden&&!still.matches)el.animate([{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,delay:Math.min(visible++,7)*25,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
       });
     });
   }

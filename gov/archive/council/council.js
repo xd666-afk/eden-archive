@@ -43,6 +43,7 @@
     fig.onclick=e=>{
       const trigger=e.target.closest('button');
       if(!trigger||shot===Number(trigger.dataset.slide))return;
+      window.edsPanel?.(fig,trigger);
       shot=Number(trigger.dataset.slide);
       fig.innerHTML=feature(shot);
       if(!e.detail)fig.querySelector('[aria-pressed=true]').focus({preventScroll:true});
@@ -50,6 +51,7 @@
     for(const btn of main.querySelectorAll('[data-filter]')){
       btn.onclick=()=>{
         if(group===btn.dataset.filter)return;
+        window.edsPanel?.(main.querySelector('.org-list'),btn);
         group=btn.dataset.filter;
         for(const button of main.querySelectorAll('[data-filter]'))button.setAttribute('aria-pressed',String(group===button.dataset.filter));
         renderDirectory();
@@ -83,11 +85,12 @@
       <div class="also">${line('关联机构与席位')}<div class="office-links">${o.related.map(officeLink).join('')}</div></div>
      </article>
      <aside class="sidelinks">
-      <img class="detail-image" src="${image(o.art)}" alt="${E.artTitle(o.art)}">
-      <p class="caption">${E.artTitle(o.art)}</p>
+      ${o.id==='space'?'<img class="detail-image" src="/eden-archive/gov/space/plates/keres.webp" alt="克瑞斯地表示意"><p class="caption">外缘双行星　/　克瑞斯地表示意</p>':`<img class="detail-image" src="${image(o.art)}" alt="${E.artTitle(o.art)}">
+      <p class="caption">${E.artTitle(o.art)}</p>`}
       ${o.records.map(id=>link(caseURL(id),record(id).name,'议事档案')).join('')}
       ${o.id==='traffic'?link('/eden-archive/gov/transport/','列车时刻与乘车凭证','伊顿公共交通网'):''}
-      ${link(bookURL(o.book,o.chapter),'《'+E.book(o.book).name+'》','关联选读 · 伊顿图书馆')}
+      ${o.id==='space'?link('/eden-archive/gov/space/','新太阳系天体名录与星历','伊顿太空探索总局')+link('/eden-archive/gov/space/#history','伊顿天文观测沿革','观测志'):''}
+      ${o.book?link(bookURL(o.book,o.chapter),'《'+E.book(o.book).name+'》','关联选读 · 伊顿图书馆'):''}
      </aside></div></div>`;
     if(o.id==='traffic')E.transfer(main.querySelector('#grain-transfer'));
   }
@@ -168,7 +171,7 @@
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
       stages.innerHTML=`<ol class="dates">${steps.map(([label,txt,key],i)=>`<li style="--i:${i}"><h2>${label}</h2><p>${txt}</p>${officeLink(key)}</li>`).join('')}</ol>${link(caseURL(id),record(id).name,'查阅实例')}`;
     }
-    buttons.forEach((b,n)=>b.onclick=()=>draw(n));draw(i);
+    buttons.forEach((b,n)=>b.onclick=()=>{window.edsPanel?.(stages,b);draw(n)});draw(i);
   }
   let previous='',previousKey='';
   history.scrollRestoration='manual';

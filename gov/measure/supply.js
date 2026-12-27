@@ -20,6 +20,7 @@ function supply(root){
  $('#sfilters').innerHTML=filters.map(v=>'<button>'+v+'</button>').join('')
  const buttons=root.querySelectorAll('#sfilters button')
  buttons.forEach((b,k)=>b.onclick=()=>{
+ window.edsPanel?.($('#products'),b)
  buttons.forEach((el,j)=>el.classList.toggle('active',k===j))
  $('#products').innerHTML=items.map(([id,name,cat,spec,use,unit,link],i)=>!k||cat===filters[k]?'<section><a href="#standards/'+link+'">'+cat+'　/　'+id+' ↗</a><h3>'+name+'</h3><p>'+spec+'<br>'+use+'</p><button data-i="'+i+'">＋ 加入清单</button></section>':'').join('')
 

@@ -97,6 +97,7 @@
    }
    section.onclick=e=>{
      const b=e.target.closest('button[aria-pressed]');if(!b)return;
+     window.edsPanel?.(list,b);
      b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
      if(b.dataset.dir)arr=b.dataset.dir==='arrive';else plus=+b.dataset.offset;
      repaint(true);
@@ -263,6 +264,7 @@
    }
    $('.sorts').onclick=e=>{
      const b=e.target.closest('[data-sort]');if(!b)return;
+     window.edsPanel?.($('.options'),b);
      sortBy=b.dataset.sort;$('.sorts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint(true);
    };
    $('.options').onclick=e=>{

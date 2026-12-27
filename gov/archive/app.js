@@ -27,7 +27,7 @@ function switchView(name,dir,paint){
  document.documentElement.dataset.direction=dir<0?'back':'forward'
  if(still.matches||!window.edsTurn||!main.firstChild){changing=null;delete document.documentElement.dataset.motion;paint();return}
  document.documentElement.dataset.motion=name
- const effect=window.edsTurn(()=>{if(revision===ticket)paint()})
+ const effect=window.edsTurn(()=>{if(revision===ticket)paint()},name==='filter'?dir:0)
  changing=effect
  effect.ready.catch(()=>{})
  effect.finished.finally(()=>{
@@ -150,11 +150,16 @@ const groundArt={
  '登陆城':[65,53,30],'穗城':[66,54,32],'西港':[67,55,34],
  '铁岭与内陆干盆地':[56,24],'北境针叶林与灰湖':[57,26],'西港半岛与海湾':[58,28],
  '三大陆与南极冰盖':[52,25],'气候与陆地水系':[50,27],'海底地形与环流':[28,29],
- '六足动物与林下生境':[48,23],'波洛与因特德':[51,28],'新太阳系':[52,51],
+ '六足动物与林下生境':[48,23],
  '新港':[68,59,31,47],'南原':[70,61,35,49],'铁岭':[69,60,33,51],'沿岸风暴与交通建设':[47,31],
  '重力与建筑':[49,35],'环线铁路与地区供电':[49,35],'两河河口湿地':[22,50],
  '东岸绒草原':[62,21],'中央高地山谷':[63,25],'北地南部低纬河谷':[64,27],
  '登陆山脉铁木林':[23,48],'环境改造与物种更替':[48,22]
+}
+function stellarPlate(t){
+ const dual=t==='波洛与因特德'
+ const bodies=dual?['polo','interd']:['sol','charred']
+ return `<span class="stellar-plate ${dual?'lunar':'solar'}" aria-hidden="true">${bodies.map(id=>`<img src="/eden-archive/gov/space/plates/${id}.webp" alt="">`).join('')}<small>${dual?'S01  /  S02':'NS  /  P01'}</small></span>`
 }
 function entry(i){panel(Editorial.entryView(i))}
 let target=-1
@@ -188,6 +193,10 @@ function library(m=3,filter=false){
  const names=['城市影像','生态影像','勘察与纪实','地图与图解'],symbols=['city','nature','compass','map']
  const tabs=galleryModes.map((id,i)=>`<button type="button" onclick="library(${id},true)" aria-label="${names[i]}，${opticalSets[id].length} 组" data-short="${['城市','生态','纪实','图解'][i]}">${Eden.symbol(symbols[i])}<span>${names[i]}</span><small>${pad(opticalSets[id].length)}</small></button>`).join('')
  main.innerHTML=`<section><div class="kicker"><i></i>EDEN　 /　 ${en[section]}</div><h2>${nav[section]}</h2>${section===5?`<div class="tabs">${tabs}</div><a class="to-rack" href="/eden-archive/gov/library/#rack">${Eden.symbol('shelf')}<span>图书馆书架</span>${Eden.icon('go')}</a>`:''}<div class="grid"></div></section>`
+ if(section===4) $('.grid').insertAdjacentHTML('beforebegin',`<a class="space-door" href="/eden-archive/gov/space/">
+  <img src="/eden-archive/gov/space/plates/fasnet.webp" alt="法斯内特与环带示意">
+  <div><small>伊顿太空探索总局　 /　 公开星表</small><strong>新太阳系</strong><span>恒星 01　 行星 10　 天然卫星 13</span></div>
+  <b>查阅星表　${Eden.icon('go')}</b></a>`)
  if(section===5)selectTab('.tabs button',tab,'sel')
  renderCards(m)
 }
@@ -199,6 +208,10 @@ function renderCards(m){
   grid.parentElement.classList.add('readingRoom')
   grid.classList.add('onRack')
   return lightTable(grid,m)
+ }
+ if(section===4){
+  grid.innerHTML=entries.map(({cat,title},i)=>cat===section?btn(stellarPlate(title)+'<strong>'+title+arrow+'</strong>','entry('+i+')','card'):'').join('')
+  return
  }
  grid.innerHTML=entries.map(({cat,pic,title},i)=>cat===section?card(groundArt[title]?.[0]??pic,title,'entry('+i+')'):'').join('')
  if(section===2||section===3)Editorial.guide(section,grid)

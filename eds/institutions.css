@@ -140,3 +140,29 @@ body.page0[data-eds] .hero a{pointer-events:auto}
 @media(max-height:370px) and (min-aspect-ratio:6/5){
  body.page0[data-eds] .hero .kicker,body.page0[data-eds] footer small{display:none}
 }
+/* 深空档案与公开星表共用一套天体图版。 */
+body.page4[data-eds] .space-door{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;margin:0 0 var(--gap);padding:clamp(28px,3vw,56px);background:#0a1219 url("../gov/space/sky.svg") 66% 50% / cover no-repeat;color:var(--ink);border:1px solid var(--line);text-decoration:none}
+body.page4[data-eds] .space-door img{position:absolute;z-index:-1;top:50%;left:62%;width:46%;height:auto;transform:translate(-50%,-50%);transition:transform .6s ease}
+body.page4[data-eds] .space-door small{color:var(--dim);font:13px var(--mono);letter-spacing:.1em}
+body.page4[data-eds] .space-door small::before{content:"";display:inline-block;width:26px;height:11px;margin-right:12px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--eden) 0 6px,transparent 6px 10px)}
+body.page4[data-eds] .space-door strong{display:block;margin:14px 0;font-size:clamp(28px,3vw,48px);line-height:1.16;letter-spacing:.04em}
+body.page4[data-eds] .space-door span{font:14px var(--mono);color:var(--dim)}
+body.page4[data-eds] .space-door b{display:flex;align-items:center;gap:8px;color:var(--eden);font-size:16px}
+body.page4[data-eds] .space-door b svg{width:20px;height:20px}
+body.page4[data-eds] .space-door:is(:hover,:focus-visible){border-color:var(--eden)}
+body.page4[data-eds] .space-door+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (prefers-reduced-motion:no-preference){body.page4[data-eds] .space-door:hover img{transform:translate(-50%,-50%) scale(1.045)}}
+@media(max-width:800px){
+ body.page4[data-eds] .space-door{flex-direction:column;align-items:flex-start;gap:24px;padding:24px 16px}
+ body.page4[data-eds] .space-door img{left:82%;width:66%}
+ body.page4[data-eds] .space-door span,body.page4[data-eds] .space-door small{font-size:12px;letter-spacing:0}
+ body.page4[data-eds] .space-door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#0a1219 20%,#0a1219c0 48%,transparent 82%)}
+}
+@media(max-width:560px){body.page4[data-eds] .space-door+.grid{grid-template-columns:1fr}}
+body[data-eds=gov] .stellar-plate{display:block;aspect-ratio:2.06;position:relative;overflow:hidden;background:var(--space-black) url("../gov/space/sky.svg") center/cover}
+body[data-eds=gov] .stellar-plate img{display:block;position:absolute;left:-8%;top:50%;width:78%;height:auto;aspect-ratio:8/5;object-fit:contain;transform:translateY(-50%);filter:none;background:transparent}
+body[data-eds=gov] .stellar-plate img+img{left:51%;width:48%}
+body[data-eds=gov] .stellar-plate.solar img:first-child{left:-19%;width:89%}
+body[data-eds=gov] .stellar-plate.solar img+img{width:58%;left:52%}
+body[data-eds=gov] .stellar-plate small{position:absolute;bottom:12px;right:16px;letter-spacing:.08em;color:var(--dim);font:12px var(--mono)}
+body[data-eds=gov] .exhibit .stellar-plate{margin:20px 0 0}

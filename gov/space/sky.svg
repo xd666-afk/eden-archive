@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" fill="none" stroke="#a8b9be">
+  <defs>
+    <pattern id="grid" width="125" height="125" x="0" y="0" patternUnits="userSpaceOnUse">
+      <path d="M125 0H0V125" opacity=".16"/>
+      <path d="M58 62.5h9m-4.5-4.5v9" opacity=".38"/>
+      <circle cx="29" cy="96" r="1" fill="#a8b9be" stroke="none" opacity=".6"/>
+    </pattern>
+    <path id="cross" d="M-9 0H9M0-9V9"/>
+    <path id="tick" d="M0 -260V-248"/>
+    <g id="dial"><use href="#tick"/><use href="#tick" transform="rotate(15)"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(45)"/><use href="#tick" transform="rotate(60)"/><use href="#tick" transform="rotate(75)"/></g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h1000v625H0z" stroke="none"/>
+  <g transform="translate(500 312.5)">
+    <g opacity=".35">
+      <circle r="250" stroke-dasharray="1 5.545" stroke-width="6"/>
+      <circle r="272" stroke-opacity=".6"/>
+      <circle r="347" stroke-dasharray="4 6" stroke-opacity=".5"/>
+      <use href="#dial"/><use href="#dial" transform="rotate(90)"/><use href="#dial" transform="rotate(180)"/><use href="#dial" transform="rotate(270)"/>
+      <path d="M0 -312V312M-500 0H500" stroke-opacity=".6"/>
+    </g>
+    <g opacity=".56"><use href="#cross" x="-375" y="-125"/><use href="#cross" x="375" y="125"/></g>
+    <path d="M-532 143Q-70 427 408 -344" stroke="#81969F" opacity=".46"/>
+    <path d="M-340 -329Q-138 -69 550 -128" opacity=".26"/>
+    <path d="M-400 245Q125 489 392 -380" opacity=".22"/>
+  </g>
+</svg>

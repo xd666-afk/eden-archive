@@ -127,6 +127,7 @@
     };
     main.querySelector('.shelf-tabs').onclick=e=>{
       const btn=e.target.closest('button');if(!btn||filter===btn.dataset.section)return;
+      window.edsPanel?.(main.querySelector('.books'),btn);
       filter=btn.dataset.section;
       history.replaceState(history.state,'','#'+shelfRoute());
       draw();
@@ -320,7 +321,8 @@
     current={b,n,ready:false,passage};
     const diagram=E.figures?.slot(b.id,n)||'';
     const endLink=b.ref?`<a href="#rack/${b.id}"><span><small>本册读毕</small>回到书架</span>${E.symbol('shelf')}</a>`:`<a href="#book/${b.peer}"><span><small>本册读毕　/　关联阅读</small>${book(b.peer).name}</span>${icon('arrow')}</a>`;
-    const further=b.ref?link('#rack/'+b.id,'返回馆藏书架','伊顿图书馆')+(related?link(E.entryURL(related),E.entryName(related),'文明档案馆'):link('/eden-archive/gov/#4','深空档案','文明档案馆')):link(E.entryURL(related),E.entryName(related),'文明档案馆')+(mapLink||link(caseURL(b.record),E.record(b.record).name,'议会档案'));
+    const starTable=b.id==='ref10'?link('/eden-archive/gov/space/#objects','天体名录与观测记录','伊顿太空探索总局'):'';
+    const further=b.ref?starTable+link('#rack/'+b.id,'返回馆藏书架','伊顿图书馆')+(related?link(E.entryURL(related),E.entryName(related),'文明档案馆'):link('/eden-archive/gov/#4','深空档案','文明档案馆')):link(E.entryURL(related),E.entryName(related),'文明档案馆')+(mapLink||link(caseURL(b.record),E.record(b.record).name,'议会档案'));
     main.innerHTML=`<div class="read-meter" aria-hidden="true"><i></i></div>
       <div class="read-layout wrap">
       <aside class="read-index">
