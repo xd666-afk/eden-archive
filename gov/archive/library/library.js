@@ -286,6 +286,7 @@
     const marks=Object.values(libraryState.marks).filter(m=>valid(book(m.id),m.n)).sort((a,b)=>b.time-a.time);
     main.innerHTML=`<div class="wrap lib-index desk"><span class="eyebrow">READING DESK</span><h1>我的书架</h1>
       <p>${persistEnabled?'进度、书签和阅读偏好保存在本机当前浏览器。':'当前浏览器未允许本地保存，本次阅读期间仍可使用书签。'}</p>
+      ${link('/eden-archive/gov/services/#apply/reader','申领公共图书馆借阅证','伊顿居民服务网')}
       <h2>继续阅读</h2>${list.length?`<div class="desk-list">${list.map(b=>{
         const {n,percent}=recent(b);
         return `<a class="desk-item" href="#resume/${b.id}"><img alt="" src="${image(b.cover,true)}"><div>

@@ -10,13 +10,17 @@
    radio:['listen','editions','search'],
    measure:['clock','standards','campus','calendar','service','supply'],
    transport:['home','map','stations','fleet','wallet'],
-   space:['system','objects','ephemeris','history','questions']
+   space:['system','objects','ephemeris','history','questions'],
+   services:['hall','permits','help','cases'],
+   post:['home','send','track','offices','mail']
  };
  const details={
    council:{office:['offices',1],record:['records',1]},
    library:{book:['shelf',1],read:['shelf',2],hit:['shelf',2],passage:['shelf',2],resume:['shelf',2],mark:['shelf',2]},
    transport:{journey:['home',1]},
-   space:{body:['objects',1],question:['questions',1]}
+   space:{body:['objects',1],question:['questions',1]},
+   services:{profile:['hall',1],apply:['permits',1],request:['help',1],review:['permits',2],verify:['help',2],case:['cases',1]},
+   post:{review:['send',1],item:['mail',1]}
  };
  const sites=Object.keys(sections);
  const base=new URL('../',document.currentScript.src).pathname;
@@ -133,10 +137,12 @@
    root.dataset.flow=step<0?'back':'forward';
    requestAnimationFrame(()=>{if(box.isConnected&&!active)rule(box)});
  };
- window.edsTurn=(paint,step=0)=>{
+ // On a hash replacement, currententrychange may already have committed the new URL.
+ // A hashchange caller can still supply the document's previous URL for the sweep.
+ window.edsTurn=(paint,step=0,from=last)=>{
    cancel();
    const ticket=++revision;
-   const animate=!reduced.matches&&direction(last,location.href,step,position()-index);
+   const animate=!reduced.matches&&direction(from,location.href,step,position()-index);
    sync();
    if(!animate||!document.startViewTransition){
      paint();

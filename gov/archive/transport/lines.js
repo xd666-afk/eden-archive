@@ -23,9 +23,10 @@ const Rail=(()=>{
   // 统一授时与票夹存储。
   const storage=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('eden.rail.'+key))??fallback}catch{return fallback}};
   const save=(key,v)=>{try{localStorage.setItem('eden.rail.'+key,JSON.stringify(v));return true}catch{return false}};
-  const now=()=>EUT.now()/60-337*DAY;
+  const epochDay=337;
+  const now=()=>EUT.now()/60-epochDay*DAY;
   function date(d,full=false){
-    const label=EUT.date((337+d)*EUT.day).label;
+    const label=EUT.date((epochDay+d)*EUT.day).label;
     return full?'伊顿纪元 '+label:label.split('年 ')[1];
   }
   const duration=t=>(t>=DAY?Math.floor(t/DAY)+'日 ':'')+hm(t);
@@ -140,5 +141,5 @@ const Rail=(()=>{
     const next=times.length?Math.min(...times.map(m=>m+DAY*Math.ceil((ready-m)/DAY))):null;
     return {gate,mode,dest,walk,next,times,step};
   }
-  return {places,ids,code,name,day,date,now,DAY,duration,stopCount,hm,clockLabel,route,trains,train,board,trips,fare,money,active,connect,storage,save};
+  return {places,ids,code,name,day,date,now,DAY,epochDay,duration,stopCount,hm,clockLabel,route,trains,train,board,trips,fare,money,active,connect,storage,save};
 })();

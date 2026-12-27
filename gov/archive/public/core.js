@@ -40,6 +40,8 @@ window.Eden = (() => {
     file:'M4 2h11l5 5v15H4zM7 10v2h10v-2zM7 15v2h7v-2zM14 4v4h4z',
     measure:'M1 4h22v16H1zM3 6v12h18V6h-2v5h-2V6h-4v9h-2V6H7v5H5V6z',
     space:'M1 19 16 6l-6 13-4-2-5 4zM18 0l1.6 4.5L24 6l-4.4 1.5L18 12l-1.6-4.5L12 6l4.4-1.5zM8 22a11 11 0 0 0 14-10h-3A8 8 0 0 1 9 19z',
+    services:'M3 3h18v18H3zM5 5v14h14V5zM9 10a3 3 0 1 1 6 0 3 3 0 1 1-6 0M7 18v-2l3-2h4l3 2v2z',
+    post:'M1 5h22l-11 8zM1 8l11 8 11-8v12H1z',
     compass:'M12 1l10 11-10 11L2 12zM12 5l-3 10 3-1 3 1z'
   };
   E.symbol=name=>'<svg class="eden-symbol" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="'+(glyph[name]||glyph.file)+'"/></svg>';
@@ -56,7 +58,9 @@ window.Eden = (() => {
       ['radio','伊顿联合广播电台','United Radio','/eden-archive/gov/radio/'],
       ['measure','伊顿计量局','Metrology','/eden-archive/gov/measure/'],
       ['transport','伊顿公共交通网','Public Transport','/eden-archive/gov/transport/'],
-      ['space','伊顿太空探索总局','Space Exploration','/eden-archive/gov/space/']
+      ['space','伊顿太空探索总局','Space Exploration','/eden-archive/gov/space/'],
+      ['services','伊顿居民服务网','Resident Services','/eden-archive/gov/services/'],
+      ['post','伊顿邮政局','Postal Service','/eden-archive/gov/post/']
     ];
     const root=document.createElement('div');
     root.className='eden-net';
@@ -83,7 +87,9 @@ window.Eden = (() => {
       radio:['radio/mark','伊顿联合广播电台','UNITED RADIO'],
       measure:['measure/mark','伊顿计量局','METROLOGY'],
       transport:['transport/mark','伊顿公共交通网','PUBLIC TRANSPORT'],
-      space:['space/mark','伊顿太空探索总局','SPACE EXPLORATION']
+      space:['space/mark','伊顿太空探索总局','SPACE EXPLORATION'],
+      services:['services/mark','伊顿居民服务网','RESIDENT SERVICES'],
+      post:['post/mark','伊顿邮政局','POSTAL SERVICE']
     }[site];
     const head=document.querySelector('.portal-header');
     head.innerHTML='<a class="portal-logo" href="/eden-archive/gov/'+site+'/"><img src="/eden-archive/gov/archive/'+mark+'.svg" alt=""><div>'+name+'<small>EDEN '+subtitle+'</small></div></a>'+
@@ -96,7 +102,7 @@ window.Eden = (() => {
       else el.removeAttribute('aria-current');
     }
   };
-  E.change = (paint,mode='view',{y=0}={})=>{
+  E.change = (paint,mode='view',{y=0,from}={})=>{
     const main=document.querySelector('main');
     const apply=()=>{
       paint();
@@ -104,7 +110,7 @@ window.Eden = (() => {
       main.focus({preventScroll:true});
     };
     if(!main.firstElementChild||!window.edsTurn)apply();
-    else window.edsTurn(apply);
+    else window.edsTurn(apply,0,from);
   };
   return E;
 })();

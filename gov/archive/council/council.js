@@ -88,6 +88,13 @@
       ${o.id==='space'?'<img class="detail-image" src="/eden-archive/gov/space/plates/keres.webp" alt="克瑞斯地表示意"><p class="caption">外缘双行星　/　克瑞斯地表示意</p>':`<img class="detail-image" src="${image(o.art)}" alt="${E.artTitle(o.art)}">
       <p class="caption">${E.artTitle(o.art)}</p>`}
       ${o.records.map(id=>link(caseURL(id),record(id).name,'议事档案')).join('')}
+      ${o.id==='post'?link('/eden-archive/gov/post/','收寄、查件与邮局网点','伊顿邮政局'):''}
+      ${o.id==='interior'?link('/eden-archive/gov/services/','居民登记、票证申领与求助','伊顿居民服务网'):''}
+      ${o.id==='corner'?link('/eden-archive/gov/services/#apply/seat','街角议事旁听票','居民服务'):''}
+      ${o.id==='library'?link('/eden-archive/gov/services/#apply/reader','申领公共图书馆借阅证','居民服务'):''}
+      ${o.id==='port'?link('/eden-archive/gov/services/#apply/harbor','申领新港访客通行证','居民服务'):''}
+      ${o.id==='station'?link('/eden-archive/gov/services/#apply/field','试验站参观票','居民服务'):''}
+      ${o.id==='education'?link('/eden-archive/gov/services/#apply/class','铁岭夜校听课票','居民服务'):''}
       ${o.id==='traffic'?link('/eden-archive/gov/transport/','列车时刻与乘车凭证','伊顿公共交通网'):''}
       ${o.id==='space'?link('/eden-archive/gov/space/','新太阳系天体名录与星历','伊顿太空探索总局')+link('/eden-archive/gov/space/#history','伊顿天文观测沿革','观测志'):''}
       ${o.book?link(bookURL(o.book,o.chapter),'《'+E.book(o.book).name+'》','关联选读 · 伊顿图书馆'):''}

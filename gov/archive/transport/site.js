@@ -189,7 +189,7 @@
       <div class="portrait"><img src="${['east','water','shed'].includes(id)?'/eden-archive/gov/archive/transport/'+id+'.webp':image(plate)}" alt="${title}一带"><div><div class="code">${abbr}　/　${place}</div><h2>${stationName(id)}</h2></div></div>
       <div class="legend">${services.map(([,r])=>`<span style="--track:${r.color}"><i></i>${r.name}</span>`).join('')}</div>
       <p>${note}</p>
-      <div class="tools"><a class="button" href="#journey/${id}/${other}/${d}">从本站出发 ${icon('arrow')}</a>${atHome(id)?link('/eden-archive/gov/#1/'+id,'行星定位')+link('/eden-archive/gov/#3/'+id,'城市档案'):''}</div>
+      <div class="tools"><a class="button" href="#journey/${id}/${other}/${d}">从本站出发 ${icon('arrow')}</a>${link('/eden-archive/gov/post/#offices/'+id,'本站邮局')}${atHome(id)?link('/eden-archive/gov/#1/'+id,'行星定位')+link('/eden-archive/gov/#3/'+id,'城市档案'):''}</div>
       <div class="transfer"><h2>到站换乘</h2>
        <label class="pick"><select aria-label="选择到站时刻"><option value="now">按当前站钟</option>${opt}</select>${icon('down')}</label>
       </div><div class="onward"></div><p class="note">接续时刻已计入从站台到候车处的步行时间。${['harbor','grain'].includes(id)?'水路班次按常水位列出，开航以码头挂牌为准。':''}</p>
