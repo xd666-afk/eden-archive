@@ -31,14 +31,14 @@ const Showroom=(()=>{
  }
  const offers={
    gorge:[
-    ['bottle','带一瓶','矮绿瓶，冰过更爽口。留好瓶子，回程到柜台退押。','挑一瓶'],
-    ['glass','坐下喝','西港主街临海的小窗，冰陶罐里现倒。等细泡落下，再添满。','去喝一杯'],
-    ['six','拎一箱','一箱六瓶，木格隔开瓶肩。比单买省下 <span class="s-credit">'+price(Book.crateSaving)+'</span>，喝完还能退押。','看整箱']
+    ['bottle','带一瓶','每瓶五杯，冰过更爽口。留好瓶子，回程到柜台退押。','挑一瓶'],
+    ['glass','坐下喝','西港主街临海的小窗，每份半量，从冰陶罐里现倒。等细泡落下，再添满。','去喝一杯'],
+    ['six','拎一箱','六瓶共三十杯，木格隔开瓶肩。比单买省下 <span class="s-credit">'+price(Book.crateSaving)+'</span>，喝完还能退押。','看整箱']
    ],
    silo:[
     ['beans','两人分','咸肉丁煸香，矿工豆炖透。舀两碗，分一张热饼。','浓汤罐'],
-    ['small','一人带','浅口小罐，少汤多豆。赶车时，往挎包里塞一罐就够。','行装罐'],
-    ['green','吃清淡','绿线罐里是穗城高台的当季菜，和矿工豆一起慢慢炖。','净豆蔬菜罐']
+    ['small','一人带','半锭一罐，少汤多豆。赶车时，往挎包里塞一罐就够。','行装罐'],
+    ['green','吃清淡','每罐六块，绿线罐里是穗城高台的当季菜，和矿工豆一起慢慢炖。','净豆蔬菜罐']
    ]
  };
  const offerContent=row=>`<p>${row[2]}</p>${purchase(row[0],row[3])}`;
@@ -78,7 +78,7 @@ const Showroom=(()=>{
       </div>
     </div>
     <div class="fish-bar">
-     <span>${sign('reef')}十二罐一箱，省下一罐的钱。</span>
+     <span>${sign('reef')}每罐二十分锭，十二罐一箱，省下一罐的钱。</span>
       ${purchase('fish','尝一罐')}${purchase('pack','带一箱')}
     </div>
    </section>`;
@@ -134,14 +134,14 @@ const Showroom=(()=>{
    </section>`;
  }
  function qin(){
-   const fields=[['wagons','过磅车次','车',1],['bays','占用仓格','格',2],['nights','寄存夜数','夜',1]];
+   const fields=[['wagons','过磅车次','车',1],['bays','占用仓位','位',2],['nights','寄存夜数','夜',1]];
    return `<section class="show s-qin">
      <div class="depot-scene">${image('qin')}</div>
-     <div class="depot-title">${label('qin','南原　/　站南仓场街十四号')}<h1>散货过磅 <br>整格寄仓</h1>
+     <div class="depot-title">${label('qin','南原　/　站南仓场街十四号')}<h1>散货过磅 <br>按位寄仓</h1>
       <p>今夜寄，明早走。先把账算明白。</p>${link('depot','带车来，找秦记秤台')}</div>
      <form class="reckon">
        <div class="receipt-title"><div>${sign('qin')}<span>秦记转运货栈<small>QIN　/　FREIGHT</small></span></div><b>估价单</b></div>
-       <div class="receipt-price">每车 ${price(get('weigh').price)}　 /　 每格每夜 ${price(get('keep').price)}</div>
+       <div class="receipt-price">每车 ${price(get('weigh').price)}　 /　 每仓位每夜 ${price(get('keep').price)}</div>
        ${fields.map(([name,text,unit,n],i)=>`<div class="receipt-row"><label for="q-${name}">0${i+1}　${text}</label><span>
         <button type="button" data-step="-1" aria-label="减少${text}">${svg('minus')}</button>
         <input id="q-${name}" name="${name}" type="number" min="0" max="999" step="1" inputmode="numeric" value="${n}" required><small>${unit}</small>
