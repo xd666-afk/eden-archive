@@ -99,6 +99,14 @@
     $('place').title='查阅'+current.place+'档案';
     $('topic').textContent=current.tag;
     $('position').textContent=pad(index+1)+' / '+pad(issue.tracks.length);
+    const card=E.postcards?.find(c=>c.broadcast===issue.id+'/'+(index+1));
+    const send=$('send-card');
+    send.hidden=!card;
+    if(card){
+      send.href='../post/#send/card/'+card.key;
+      send.innerHTML=E.symbol('post')+'写明信片'+E.icon('go');
+      send.title='寄一张《'+card.title+'》';
+    }else send.removeAttribute('href');
     $('expand').innerHTML='<span>'+esc(issue.name)+'　'+issue.time+'</span><strong>'+esc(current.title)+'</strong>';
     $('previous').disabled=index===0;
     $('next').disabled=index===issue.tracks.length-1;
@@ -112,6 +120,8 @@
   }
   function load(b,i){
     ++serial;audio.pause();issue=b;index=i;current=issue.tracks[i];error('');
+    seekRequest=null;
+    if(clipURL){URL.revokeObjectURL(clipURL);clipURL=''}
     audio.src='/eden-archive/gov/archive/radio/audio/'+current.audio;
     audio.load();updateLead();visual(false);measure();
   }
@@ -136,7 +146,31 @@
     if(chain&&index<issue.tracks.length-1)step(1,true);
     else {visual(false);progress()}
   });
-  $('seek').oninput=()=>{audio.currentTime=Number($('seek').value);progress()};
+  // 有些本地静态站只能返回整段录音。首次拖动时，改用可定位的本机副本。
+  let seekRequest=null,clipURL='';
+  $('seek').oninput=async()=>{
+    const at=Number($('seek').value);
+    if(seekRequest){seekRequest.at=at;return}
+    if(clipURL||(audio.seekable.length&&audio.seekable.end(audio.seekable.length-1)>=at)){
+      audio.currentTime=at;progress();return;
+    }
+    const pending=seekRequest={at};
+    try{
+      const response=await fetch(audio.src);
+      if(!response.ok)throw Error('Audio unavailable');
+      const blob=await response.blob();
+      if(seekRequest!==pending)return;
+      const resume=!audio.paused;
+      clipURL=URL.createObjectURL(blob);
+      audio.src=clipURL;
+      audio.currentTime=pending.at;
+      if(resume)start();
+    }catch{
+      if(seekRequest===pending)error('未能跳转，请重新播放本条短讯。');
+    }finally{
+      if(seekRequest===pending)seekRequest=null;
+    }
+  };
   function level(){
     const amount=audio.muted?0:Math.round(audio.volume*100);
     $('volume').value=amount;$('volume').style.setProperty('--volume',amount+'%');

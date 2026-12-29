@@ -30,7 +30,10 @@
 .origin a svg{width:17px;height:17px}
 .origin a svg:last-child{width:13px;height:13px;opacity:.83}
 .origin span:before{content:"";width:3px;height:3px;background:#ffffff68;display:inline-block;vertical-align:middle;margin-right:17px}
-.origin span:last-child{font:14px/1 var(--mono);letter-spacing:.08em}
+.origin{flex-wrap:wrap;row-gap:10px}
+.origin #send-card[hidden]{display:none}
+.origin #send-card{white-space:nowrap}
+.origin #position{font:14px/1 var(--mono);letter-spacing:.08em}
 .deck{border-top:1px solid #ffffff3b;padding-block:clamp(17px,1.54vw,26px) clamp(23px,1.85vw,34px);gap:clamp(24px,2.4vw,41px)}
 .deck button{color:#f2f4f4;justify-content:center;min-height:40px;flex:none}
 .transport{gap:clamp(8px,1vw,23px)}
@@ -59,7 +62,7 @@
 #volume{--volume:80%;appearance:none;cursor:pointer;width:clamp(56px,5.5vw,94px);height:24px;background:linear-gradient(to right,#f2f2f2 var(--volume),#ffffff4f var(--volume)) center/100% 3px no-repeat;margin:0}
 #volume::-webkit-slider-thumb{appearance:none;background:white;width:5px;height:14px;border:0}
 #volume::-moz-range-thumb{background:white;width:5px;height:14px;border:0;border-radius:0}
-#chain{gap:9px;letter-spacing:.12em;font-size:14px}
+#chain{white-space:nowrap;gap:9px;letter-spacing:.12em;font-size:14px}
 #chain i{display:inline-flex;align-items:center;width:28px;height:15px;padding:3px;background:#5e6972;transition:background-color .24s;border-radius:12px}
 #chain i:before{content:"";width:9px;height:9px;border-radius:100%;background:#fff;transition:transform .2s var(--ease)}
 #chain[aria-pressed="true"] i{background:var(--eden)}
@@ -181,7 +184,8 @@
  .timeline,.browsing .timeline{grid-area:1/1/2/4;flex-direction:row;align-items:center;gap:15px}
  .readout{font-size:12px;gap:.26em}
  .readout span{min-width:3em}
- .transport{justify-self:start;gap:7px}
+ .transport{justify-self:start;gap:4px}
+ .deck{column-gap:clamp(8px,3vw,17px)}
  .wave{height:36px}
  .level{gap:4px}.level button{width:29px}
  #volume{width:54px}
@@ -233,6 +237,11 @@
  .caption h3{margin:3px 0 6px}.caption small{margin-top:2px}
  .issue p{min-height:0;line-height:1.6}
 }
+@media(max-width:455px){
+ .lead .edition #date{font-size:11px;letter-spacing:0}
+ .lead .edition #time{font-size:12px;letter-spacing:.015em}
+ .lead .edition strong:after{margin-inline:6px}
+}
 @media(max-width:399px){
  .edition{font-size:11px;letter-spacing:0}
  .edition strong{font-size:13px;letter-spacing:.06em}
@@ -243,14 +252,17 @@
  .deck{column-gap:12px}
  .section-heading{gap:8px}
  .section-heading h2{font-size:18px}
- .level #volume{width:46px}
+ .level #volume{width:38px}
+ .edition{gap:2px 0}
+ .origin{column-gap:8px}
+ .origin span:before{margin-right:8px}
  .summary,.go{font-size:12px}
  .copy strong{font-size:14px}
  .portal-logo{font-size:16px}
 }
 @media(max-width:355px){
  .edition b{margin-left:6px}
- .transport{gap:3px}.transport button{width:30px}.deck{column-gap:8px}.level #volume{width:34px}.level{gap:2px}
+ .transport{gap:3px}.transport button{width:30px}.deck{column-gap:4px}.level #volume{width:34px}.level{gap:2px}
  .search-cuts .crop{display:none}
  .lead h1{font-size:24px}
  .section-heading{gap:6px}

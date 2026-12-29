@@ -47,18 +47,19 @@
      <div class="opening"><div class="serial">北地邮路　 /　 13 个收寄网点</div>
       <h1>伊顿邮政局</h1>
       <p>信函、明信片与包裹收寄</p>
-      <div class="actions">${act('#send',d?'续填邮单':'填写邮单')}${link('#offices/'+id,'查找邮局','locate')}</div>
+      <div class="actions">${act('#send',d?'续填邮单':'填写邮单')}${link('#send/card','写明信片')}</div>
      </div>
      <div class="postal-art">${postArt(id,t,k)}</div>
      <div class="stamp-switch" aria-label="北地纪念邮票">${Object.keys(A.editions).map((v,i)=>`<button aria-pressed="${k===v}" data-plate="${v}" aria-label="${A.editions[v][0]}纪念邮票">${pad(i+1)}</button>`).join('')}</div>
     </div></div>
     <div class="wrap counter-home">
      <div class="postal-strip">${finder()}${C.bar()}</div>
+     ${Postcard.preview()}
      <div class="post-columns">
       <section><div class="section-cap"><h2>近期发车</h2>${link('#offices/'+id,office(id),'locate')}</div>
        ${trainList(id)}<p class="muted">按铁路运行图列出。本局封发后，邮袋随可接续的班次转运。</p></section>
       <section><div class="section-cap"><h2>我的邮单</h2>${link('#mail','全部邮单')}</div>
-       ${recent.length?rows(recent):`<div class="first-post"><div class="tiny-stamp">${A.stamp('city')}</div><div><b>从一张明信片开始</b><p>选一枚纪念邮票，给远方的朋友写几行近况。</p>${link('#send/card','写明信片')}</div></div>`}</section>
+       ${recent.length?rows(recent):`<div class="first-post"><div class="tiny-stamp">${A.stamp('city')}</div><div><b>还没有交寄记录</b><p>填好邮单后，可以在这里查进度、下载副联。</p>${link('#offices/'+id,'查找邮局','locate')}</div></div>`}</section>
      </div>
     </div>`,init(){
       bindFinder();
@@ -78,12 +79,15 @@
    const round=midnight(min)+Math.ceil((min-midnight(min))/(16*60))*16*60;
    return R.available(round,from,door)?R.earliest(from,door,round):round;
  }
- function initDraft(route){
+ function initDraft(route,design){
    const me=C.profile(),prior=getDraft()||{};
    const from=Rail.ids.includes(route)?route:town(prior.from||who());
    const d={sender:me.alias||'',origin:me.address||'',receiver:'',to:from==='plain'?'landing':'plain',destination:'',
      take:'desk',drop:'desk',method:'signed',kind:'letter',weight:'1',unit:'锭',item:'',letter:'',stamp:stamp(C.read('post-art')),...prior,from};
-   if(route==='card')d.kind='card';
+   if(route==='card'){
+     d.kind='card';
+     if(Postcard.find(design))d.design=design;
+   }
    if((prior.from||me.town)!==from)d.origin=from===me.town?me.address||'':'';
    if(!C.hub(from))d.take='desk';
    if(!C.hub(d.to))d.drop='desk';
@@ -108,11 +112,13 @@
      <p class="muted">按公制与铁路运行图估算。不扣款，邮路按统一授时推演。</p>`;
  }
  const fill=(k,t)=>`<strong class="part"><small>${k}</small>${t}</strong>`;
- function send(route){
-   const d=initDraft(route),v=d.when;
+ function send(route,design){
+   const d=initDraft(route,design),v=d.when;
    return {tab:'send',title:'填写邮单',html:`<div class="wrap workspace">
-    ${C.title('邮政局　 /　 交寄','填写邮单')}${steps(['填写邮单','核对邮路','收取副联'],0)}
+    <div class="post-editor-head">${C.title('邮政局　 /　 交寄','填写邮单')}${steps(['填写邮单','核对邮路','收取副联'],0)}</div>
     <form id="mailform" data-editor autocomplete="off" novalidate>
+     <fieldset class="radios type-select"><legend>邮件种类</legend>${switcher('kind',d.kind,Object.entries(R.kinds))}</fieldset>
+     ${Postcard.chooser(d)}
      <div class="split">
       <div class="segments">
        <div class="helper"><p>${C.note}</p><div><button type="button" class="inline" id="example">填入示例</button><button type="button" class="inline" id="clean">重填</button></div></div>
@@ -128,7 +134,6 @@
         ${field('destination','投递地址',d.destination,local[d.to][3],60)}</div><p class="muted" id="dest-hint"></p>
        </section>
        <section class="block">${fill('03','邮件内容')}
-        <fieldset class="radios type-select"><legend>邮件种类</legend>${switcher('kind',d.kind,Object.entries(R.kinds))}</fieldset>
         <div class="fields" id="parcel-fields">
         ${field('item','内件品名',d.item,'如绒草挎包',36)}
         <div class="mass"><label class="field"><span>质量</span><input name="weight" type="number" min="1" max="128" step="1" required value="${esc(d.weight)}"></label>
@@ -136,6 +141,7 @@
         <p class="muted wide">请以整数填写。每件限 2 束，1 束合 8 锭，1 锭合 8 块。 ${link('../measure/#standards/mass','对照公制','go')}</p></div>
         <div id="letter-fields">${C.area('letter','留言（选填）',d.letter,'在这里写下要寄出的文字。',480,false)}</div>
         <fieldset class="radios art-options"><legend>纪念邮票</legend>${switcher('stamp',stamp(d.stamp),Object.entries(A.editions).map(([k,[name]])=>[k,A.stamp(k),name]))}</fieldset>
+        <button class="inline" type="button" id="check-back" hidden>预览留言面 ${icon('go')}</button>
        </section>
        <section class="block">${fill('04','寄送方式与时间')}
         <fieldset class="radios modes"><legend>寄送方式</legend>${switcher('method',d.method,Object.entries(R.methods).map(([k,a])=>[k,a[0],a[1]]))}</fieldset>
@@ -150,7 +156,7 @@
     </form></div>`,init:bindSend};
  }
  function bindSend(){
-   const f=$('#mailform'),e=f.elements;
+   const f=$('#mailform'),e=f.elements,updateCard=Postcard.bind(f);
    const get=()=>{
      const d=C.formData(f);
      d.when=Number(d.day)+Number(d.hour)*HOUR+Number(d.minute)*60;
@@ -181,7 +187,9 @@
      e.letter.disabled=parcel;
      e.weight.max=128/R.weightUnits[e.unit.value];
      $('#hours').textContent=(door?'揽收':'窗口')+'时段　'+R.hours(a,door)+'　/　每时 64 分';
+     $('#card-designs').disabled=e.kind.value!=='card';
      const d=get();
+     updateCard(d,origin);
      const warn=R.available(d.when,a,door)||(parcel&&(!Number.isInteger(Number(d.weight))||Number(d.weight)<1||R.weight(d)>128)?'请核对质量。按整块、整锭或整束填写，每件限 2 束。':'');
      const msg=$('.error-text');msg.hidden=!warn;msg.textContent=warn;
      $('#estimate').innerHTML=warn?`<h2>邮路与资费</h2><p class="error-text">${esc(warn)}</p>`:estimate(d,R.plan(d));
@@ -219,10 +227,11 @@
    return s=>{if(Math.floor(s/60)!==minute){minute=Math.floor(s/60);update(null,false)}};
  }
  function mailFacts(d,p){
-   return [['寄件人',d.sender],['寄件地址',Rail.name(d.from)+'　'+d.origin],['收件人',d.receiver],['收件地点',recipient(d)],['邮件',goods(d)+'　/　'+R.methods[d.method][0]],d.kind==='parcel'?['内件',d.item]:d.letter?['留言',d.letter]:null,['交寄方式',accepted(d)+'　/　'+office(d.from)],['预约时间',time(p.at)],['预计封发',time(p.seal)],...p.legs.map(l=>[l.no,Rail.name(l.from)+' → '+Rail.name(l.to)+'　'+time(l.dep)+' — '+time(l.arr)]),[d.drop==='desk'?'预计可取':'预计投递',time(p.delivered)],['预估邮资',Rail.money(p.fee)]];
+   const card=d.kind==='card'&&Postcard.find(d.design);
+   return [['寄件人',d.sender],['寄件地址',Rail.name(d.from)+'　'+d.origin],['收件人',d.receiver],['收件地点',recipient(d)],['邮件',goods(d)+'　/　'+R.methods[d.method][0]],card?['明信片图案',card.title+'　/　'+card.style]:null,d.kind==='parcel'?['内件',d.item]:d.letter?['留言',d.letter]:null,['交寄方式',accepted(d)+'　/　'+office(d.from)],['预约时间',time(p.at)],['预计封发',time(p.seal)],...p.legs.map(l=>[l.no,Rail.name(l.from)+' → '+Rail.name(l.to)+'　'+time(l.dep)+' — '+time(l.arr)]),[d.drop==='desk'?'预计可取':'预计投递',time(p.delivered)],['预估邮资',Rail.money(p.fee)]];
  }
  function cover(d,p,num=''){
-   return `<section class="cover paper">
+   return `${Postcard.front(d)}<section class="cover paper">
      <div class="cover-top"><div><b>伊顿邮政</b><small>EDEN POST　 /　 ${esc(Rail.code(d.from))} — ${esc(Rail.code(d.to))}</small></div><div class="frank">${A.stamp(stamp(d.stamp))}${A.postmark(d.from,p.at)}</div></div>
      <div class="to"><small>收件人　 /　 TO</small><h2>${esc(d.receiver)}</h2><p>${esc(recipient(d))}</p></div>
      ${d.kind==='card'&&d.letter?`<div class="card-note">${esc(d.letter)}</div>`:''}
@@ -293,7 +302,10 @@
      ${back('#mail','我的邮单')}${C.title('邮政局　 /　 '+esc(r.id),r.cancelled?'交寄已撤销':'邮单副联')}
      <div class="split"><div class="segments">
        <div class="specimen">${cover(d,p,r.id)}<section class="block"><div class="section-cap"><h2>交寄明细</h2><b class="tag-state">${R.state(r)}</b></div>${data(mailFacts(d,p).filter(a=>a&&['交寄方式','内件','留言','预约时间','预计封发','预计可取','预计投递','预估邮资'].includes(a[0])&&!(a[0]==='留言'&&d.kind==='card')))}</section></div>
-       ${d.kind==='card'?'<div class="actions save-card"><button class="act" id="postcard">保存明信片图片 '+icon('down')+'</button><small>图片不含街道、门牌及邮单号</small></div>':''}
+       ${d.kind==='card'?`<div class="actions save-card">
+         <button class="act" id="postcard">${Postcard.find(d.design)?'保存双面明信片':'保存明信片图片'} ${icon('down')}</button>
+         ${Postcard.find(d.design)?'<button class="inline" data-side="front">仅存正面</button><button class="inline" data-side="back">仅存留言面</button>':''}
+         <small>图片不含街道、门牌及邮单号</small></div>`:''}
        ${C.files(id,'复制邮单号')}
        <div class="minor-actions">${canCancel?'<button class="inline" id="cancel">撤销预约</button>':''}${canReceive?'<button class="act" id="receive">确认签收</button>':''}
        <button class="inline" id="repeat">再寄一件</button>
@@ -303,12 +315,9 @@
        <p class="muted">${r.cancelled?'原预约已撤销。':'行程按封发时刻与铁路运行图推演，签收须手动确认。'}</p></aside>
      </div></div>`,init(){
        C.installSlip('伊顿邮政局 · 邮单副联',id,[['邮单状态',R.state(r)],...mailFacts(d,p)],A.stamp(stamp(d.stamp)));
-       if($('#postcard'))$('#postcard').onclick=async e=>{
-         const button=e.currentTarget;button.disabled=true;
-         try{await Postcard.save(r);C.toast('已生成明信片图片')}
-         catch{C.toast('图片生成失败，请改用下载副联')}
-         finally{button.disabled=false}
-       };
+       for(const btn of main.querySelectorAll('#postcard,[data-side]')){
+         btn.onclick=()=>Postcard.saveWithButton(btn,r,btn.dataset.side);
+       }
        if($('#cancel'))$('#cancel').onclick=()=>C.confirm('撤销交寄预约？','此单将停止流转，仍可查看存根。','撤销预约',()=>{
          if(now()>=p.at){C.toast('已到交寄时间，无法撤销');refresh();return}
          C.put('mail',{...r,cancelled:now()});refresh();
@@ -350,9 +359,9 @@
       return s=>{if(Math.floor(s/60)!==minute){minute=Math.floor(s/60);$('.departures').outerHTML=trainList(id)}};
      }};
  }
- function page(key,id){
+ function page(key,id,extra){
    switch(key){
-    case 'send':return send(id);
+    case 'send':return send(id,extra);
     case 'review':return review();
     case 'mail':case 'track':return list(key,id);
     case 'item':return item(id);
