@@ -195,14 +195,15 @@ const Editorial = (() => {
   }
   function resultsFor(q){
     const row=(href,t,note)=>`<a class="row portal-hit" href="${href}"><span>${t}</span><small>${note}　↗</small></a>`;
-    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网')+row('/eden-archive/gov/measure/','计量标准与历表','伊顿计量局')+row('/eden-archive/gov/space/','新太阳系天体名录','伊顿太空探索总局')+row('/eden-archive/gov/services/','居民登记、票证与求助','伊顿居民服务网')+row('/eden-archive/gov/post/','收寄邮件与查询邮路','伊顿邮政局');
+    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网')+row('/eden-archive/gov/measure/','计量标准与历表','伊顿计量局')+row('/eden-archive/gov/space/','新太阳系天体名录','伊顿太空探索总局')+row('/eden-archive/gov/services/','居民登记、票证与求助','伊顿居民服务网')+row('/eden-archive/gov/post/','收寄邮件与查询邮路','伊顿邮政局')+row('/eden-archive/gov/bank/','个人网银与服务网点','伊顿银行');
     const items=[];
     for(const [href,label,org,terms] of [
       ['services/','伊顿居民服务网','服务大厅','生活服务 办事 居民登记 居民卡'],
       ['services/#permits','票证申领','伊顿居民服务网','申请 居住凭证 借阅证 港区访客 通行证 旁听票 听课票 参观票'],
       ['services/#help','求助与报修','伊顿居民服务网','设施 临时用水 失物招领 邻里协助 邮件查找'],
       ['post/','伊顿邮政局','北地邮路','邮单 邮票 邮件查询 邮局网点 南原站北邮局 水站街'],
-      ['post/#send','填写邮单','伊顿邮政局','寄信 寄件 包裹 明信片 挂号 快邮 投递 揽收']
+      ['post/#send','填写邮单','伊顿邮政局','寄信 寄件 包裹 明信片 挂号 快邮 投递 揽收'],
+      ['bank/','伊顿银行','个人金融服务','个人网银 个人网上银行 模拟账户 银行卡 金融 余额 资产 转账 储蓄 交易流水 电子回单 银行网点']
     ])if(E.match(label+' '+terms,q))items.push(row('/eden-archive/gov/'+href,label,org));
     if(E.match('伊顿太空探索总局 天文 新太阳系 星历 观测',q))items.push(row('/eden-archive/gov/space/','伊顿太空探索总局','新太阳系 · 天体观测与星历'));
     for(const o of window.NovaSol||[])if(E.match([o.name,o.latin,o.type,o.tags].join(' '),q))items.push(row('/eden-archive/gov/space/#body/'+o.id,o.name,'伊顿太空探索总局　/　'+o.type));

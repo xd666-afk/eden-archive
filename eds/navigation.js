@@ -12,7 +12,8 @@
    transport:['home','map','stations','fleet','wallet'],
    space:['system','objects','ephemeris','history','questions'],
    services:['hall','permits','help','cases'],
-   post:['home','send','track','offices','mail']
+   post:['home','send','track','offices','mail'],
+   bank:['home','online','news','guide','branches']
  };
  const details={
    council:{office:['offices',1],record:['records',1]},
@@ -20,7 +21,9 @@
    transport:{journey:['home',1]},
    space:{body:['objects',1],question:['questions',1]},
    services:{profile:['hall',1],apply:['permits',1],request:['help',1],review:['permits',2],verify:['help',2],case:['cases',1]},
-   post:{review:['send',1],item:['mail',1]}
+   post:{review:['send',1],item:['mail',1]},
+   bank:{overview:['online',1],assets:['online',1],transfer:['online',1],savings:['online',1],
+     activity:['online',1],card:['online',1],receipt:['online',2],notice:['news',1],branch:['branches',1]}
  };
  const sites=Object.keys(sections);
  const base=new URL('../',document.currentScript.src).pathname;
@@ -44,6 +47,10 @@
  }
  // Read secondary navigation in its actual display order (including vehicles and stops).
  function order(a,b){
+   if(a.site==='bank'&&a.depth===1){
+     const keys=Object.keys(details.bank);
+     return keys.indexOf(b.key)-keys.indexOf(a.key);
+   }
    if(a.key==='body'&&b.key==='body'){
      const index=id=>window.NovaSol?.findIndex(o=>o.id===id)??0;
      return index(b.item)-index(a.item);

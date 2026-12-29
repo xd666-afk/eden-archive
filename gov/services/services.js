@@ -118,7 +118,7 @@
      ${edit?`<aside><div id="preview-card">${card({alias:me.alias||'居民称呼',address:me.address||'街区与门牌',id:me.id||'RC　/　待登记',town:id,created:me.created||now()})}</div>
         <p class="muted">办证、求助和填写新邮单时，将自动带入以上资料。变更不影响原有副联。</p></aside>`:
         `<section class="stationery"><div class="section-cap"><h2>登记资料</h2>${link('#profile/edit','变更')}</div>${data(rows)}
-         <div class="actions">${act('#permits','申领票证')}${link('../post/#send','填写邮单','go')}</div>
+         <div class="actions">${act('#permits','申领票证')}${link('../post/#send','填写邮单','go')}${link('../bank/#online','个人网银','go')}</div>
          <p class="muted">居民卡仅在本机使用。已签发票证保留申请时的资料。</p><button id="remove-card" class="inline">移除本机居民卡</button></section>`}
     </div></div>`,init(){
       if(edit){
