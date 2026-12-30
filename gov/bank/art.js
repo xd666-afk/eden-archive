@@ -8,8 +8,8 @@ const BankArt=(()=>{
     <path d="M4 16 32 1l28 15v7L32 9 4 23zM4 41l28 14 28-14v7L32 63 4 48z"/>
     <path d="m4 28 13-6.5v8L12 32l5 2.5v8L4 36zm56 0v8l-13 6.5v-8l5-2.5-5-2.5v-8z"/>
     <path fill="${copper}" d="m32 15 10 5v24l-10 5-10-5V20z"/>
-    <text x="84" y="29" font-size="31" font-weight="700" letter-spacing="5">伊顿银行</text>
-    <text x="85" y="55" font-size="17" font-weight="700" letter-spacing="4.6">EDEN BANK</text></g>`;
+    <text x="84" y="29" font-size="29" font-weight="700" letter-spacing="3">伊顿中央银行</text>
+    <text x="85" y="55" font-size="15" font-weight="700" letter-spacing="2.6">EDEN CENTRAL BANK</text></g>`;
   const chip=`<g transform="translate(52 195)" fill="#d3c6a0" stroke="#695d49" stroke-width="2">
     <rect width="77" height="59" rx="8"/><path fill="none" d="M0 19h23l7-6h18l6 6h23M0 40h23l7 6h18l6-6h23M23 19v21m31-21v21M15 0l15 13m18 33 15 13M63 0 48 13M30 46 15 59"/></g>`;
   const hash=i=>Math.sin(i*11.7)*.48+Math.sin(i*4.007)*.32+Math.cos(i*3.1)*.2;
@@ -295,13 +295,13 @@ const BankArt=(()=>{
     const uid='etch'+(++counter),light=['rail','grain','ice','clock'].includes(skin);
     const [,,description,en]=BankConfig.designs.find(d=>d[0]===skin);
     const code=Eden.esc(id||'EB　/　PERSONAL');
-    return `<svg xmlns="http://www.w3.org/2000/svg" class="eb-card" viewBox="0 0 800 490" width="800" height="490" role="img" aria-label="${description} · 电子卡${back?'背面':'正面'}" font-family="Microsoft YaHei, sans-serif">
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="eb-card" viewBox="0 0 800 490" width="800" height="490" role="img" aria-label="${description} · 实体卡图样${back?'背面':'正面'}" font-family="Microsoft YaHei, sans-serif">
       <defs><pattern id="${uid}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#f7efe3" opacity=".45"/></pattern></defs>
       ${back?`<rect width="800" height="490" fill="${navy}"/>
        <rect y="132" width="800" height="78" fill="#091620"/>
        <rect x="48" y="237" width="704" height="64" fill="url(#${uid})"/>
        <path d="M48 326h704" stroke="#829fa8"/>
-       <text fill="${snow}" x="48" y="368" font-size="23" letter-spacing="3">电子卡　 /　 仅供伊顿本机模拟</text>
+       <text fill="${snow}" x="48" y="368" font-size="23" letter-spacing="3">实体卡图样　 /　 仅供伊顿本机模拟</text>
        <text fill="${copper}" x="752" y="77" font-size="22" text-anchor="end" letter-spacing="3">EDEN　/　${en}</text>`
        :`${drawings[skin](uid)}${chip}`}
       ${sign(light&&!back?navy:snow)}

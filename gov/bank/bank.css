@@ -1,4 +1,4 @@
-/* 伊顿银行 · EDS V0.5。沿用公共页眉、授时、表单、图标和页面转场。 */
+/* 伊顿中央银行 · EDS V0.5。沿用公共页眉、授时、表单、图标和页面转场。 */
 body[data-eds="bank"]{--bank-pad:clamp(22px,3vw,48px);--deep:#101e28;--glint:#cbd9d9;--face:#14232d;--soft:#a8b9be1a;--spacer:clamp(36px,4.3vw,70px)}
 body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
 .eb-page,.eb-lower{padding-block:clamp(24px,3.6vw,62px) clamp(54px,6vw,104px)}

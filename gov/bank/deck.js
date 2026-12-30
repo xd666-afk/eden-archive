@@ -25,7 +25,7 @@ const BankDeck=(()=>{
       </div>
       <div class="eb-controls">
         <span class="eb-caption"><b></b><span></span></span>
-        <div class="eb-steps" role="group" aria-label="预览电子卡面">
+        <div class="eb-steps" role="group" aria-label="预览实体卡图样">
           ${cards.map(([k,name,detail])=>`<button type="button" data-design="${k}" aria-label="${name} · ${detail}" title="${name} · ${detail}"></button>`).join('')}
         </div>
         ${control('previous','上一张卡面')}${control('pause','暂停轮播')}${control('next','下一张卡面')}
@@ -61,7 +61,7 @@ const BankDeck=(()=>{
     function label(){
       const [key,name,detail]=cards[index];
       feature.href='#card/'+key;
-      feature.setAttribute('aria-label',`查看${name}电子银行卡 · ${detail}`);
+      feature.setAttribute('aria-label',`查看${name}实体卡图样 · ${detail}`);
       root.querySelector('.eb-caption b').textContent=Eden.pad(index+1);
       root.querySelector('.eb-caption span').textContent=name;
       steps.forEach((el,i)=>el.setAttribute('aria-pressed',i===index));

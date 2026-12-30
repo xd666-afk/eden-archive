@@ -89,6 +89,7 @@
       <p class="caption">${E.artTitle(o.art)}</p>`}
       ${o.records.map(id=>link(caseURL(id),record(id).name,'议事档案')).join('')}
       ${o.id==='post'?link('/eden-archive/gov/post/','收寄、查件与邮局网点','伊顿邮政局'):''}
+      ${o.id==='bank'?link('/eden-archive/gov/bank/','公众银行与企业银行','伊顿中央银行')+link('/eden-archive/gov/bank/#finance/audit','经营与审计资料','金融信息'):''}
       ${o.id==='interior'?link('/eden-archive/gov/services/','居民登记、票证申领与求助','伊顿居民服务网'):''}
       ${o.id==='corner'?link('/eden-archive/gov/services/#apply/seat','街角议事旁听票','居民服务'):''}
       ${o.id==='library'?link('/eden-archive/gov/services/#apply/reader','申领公共图书馆借阅证','居民服务'):''}

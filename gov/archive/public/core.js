@@ -62,7 +62,7 @@ window.Eden = (() => {
       ['space','伊顿太空探索总局','Space Exploration','/eden-archive/gov/space/'],
       ['services','伊顿居民服务网','Resident Services','/eden-archive/gov/services/'],
       ['post','伊顿邮政局','Postal Service','/eden-archive/gov/post/'],
-      ['bank','伊顿银行','Bank','/eden-archive/gov/bank/']
+      ['bank','伊顿中央银行','Central Bank','/eden-archive/gov/bank/']
     ];
     const root=document.createElement('div');
     root.className='eden-net';
@@ -92,7 +92,7 @@ window.Eden = (() => {
       space:['space/mark','伊顿太空探索总局','SPACE EXPLORATION'],
       services:['services/mark','伊顿居民服务网','RESIDENT SERVICES'],
       post:['post/mark','伊顿邮政局','POSTAL SERVICE'],
-      bank:['bank/mark','伊顿银行','BANK']
+      bank:['bank/mark','伊顿中央银行','CENTRAL BANK']
     }[site];
     const head=document.querySelector('.portal-header');
     head.innerHTML='<a class="portal-logo" href="/eden-archive/gov/'+site+'/"><img src="/eden-archive/gov/archive/'+mark+'.svg" alt=""><div>'+name+'<small>EDEN '+subtitle+'</small></div></a>'+

@@ -13,7 +13,7 @@
    space:['system','objects','ephemeris','history','questions'],
    services:['hall','permits','help','cases'],
    post:['home','send','track','offices','mail'],
-   bank:['home','online','news','guide','branches']
+   bank:['home','online','business','currency','finance','branches','guide','rights','news']
  };
  const details={
    council:{office:['offices',1],record:['records',1]},
@@ -23,7 +23,10 @@
    services:{profile:['hall',1],apply:['permits',1],request:['help',1],review:['permits',2],verify:['help',2],case:['cases',1]},
    post:{review:['send',1],item:['mail',1]},
    bank:{overview:['online',1],assets:['online',1],transfer:['online',1],savings:['online',1],
-     activity:['online',1],card:['online',1],receipt:['online',2],notice:['news',1],branch:['branches',1]}
+     activity:['online',1],card:['online',1],requests:['online',1],orders:['online',2],order:['online',3],
+     receipt:['online',2],apply:['online',2],request:['online',3],payment:['business',1],payroll:['business',1],
+     stages:['business',1],credit:['business',1],journal:['business',1],filings:['business',1],deal:['business',2],
+     file:['business',2],filing:['business',3],voucher:['business',2],notice:['news',1],branch:['branches',1]}
  };
  const sites=Object.keys(sections);
  const base=new URL('../',document.currentScript.src).pathname;
@@ -42,7 +45,7 @@
    let item=id||({standards:'length',stations:'landing',fleet:'heavy',objects:'all',ephemeris:'compare',history:'stages'}[key]||'');
    if(key==='listen'||key==='search')item=''; // playback and typing are immediate
    if(key==='rack')item=id==='books'||window.Eden?.books?.some(b=>b.id===id)?'books':'';
-   const part=depth?[key,item,sub,...tail].join('/'):item;
+   const part=site==='bank'&&!depth?[item,sub].join('/'):depth?[key,item,sub,...tail].join('/'):item;
    return {site,tab,depth,key,part,item,sub};
  }
  // Read secondary navigation in its actual display order (including vehicles and stops).
