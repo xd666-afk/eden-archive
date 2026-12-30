@@ -39,7 +39,7 @@
   const personal=[...areas.map(a=>a[0]),'online','receipt'];
   let page='',id='',person,snapshot,preview='moons',flipped=false,masked=false,guest=false,pending=false;
   let mode='deposit',pocket='reserve',filter={kind:'',q:'',period:''},office={q:'',service:'',open:false};
-  let receiptFrom='';
+  let receiptFrom='',removeDeck;
   const who=()=>ledger.identity(guest);
   const info=(key,otherwise)=>{try{return sessionStorage.getItem('eden.bank.ui.'+key)??otherwise}catch{return otherwise}};
   function remember(key,value){try{sessionStorage.setItem('eden.bank.ui.'+key,value)}catch{}}
@@ -65,7 +65,11 @@
     }).join('')}</nav>`;
   }
   function cardSwitch(){
-    return `<div class="eb-swatch" role="group" aria-label="预览电子卡面">${designs.map(([k,name,sub],i)=>`<button type="button" data-design="${k}" aria-pressed="${k===preview}" title="${sub}"><span>${pad(i+1)}</span>${name}</button>`).join('')}</div>`;
+    return `<div class="eb-swatch" role="group" aria-label="预览电子卡面">${designs.map(([k,name,sub],i)=>`
+      <button type="button" data-design="${k}" aria-pressed="${k===preview}" title="${sub}">
+        <span class="eb-mini" aria-hidden="true">${BankArt.card(k)}</span>
+        <span><small>${pad(i+1)}</small>${name}</span>
+      </button>`).join('')}</div>`;
   }
   function home(){
     const latest=news[0],town=homeTown(),place=branches[town];
@@ -79,10 +83,7 @@
           <div class="actions">${act('#online','进入个人网银')}${link('#branches','查询网点')}</div>
           <small>${disclosure}</small>
         </div>
-        <div class="eb-showcase">
-          <a class="eb-feature" href="#card/${preview}" aria-label="查看${designs.find(d=>d[0]===preview)[1]}电子银行卡">${BankArt.card(preview)}</a>
-          ${cardSwitch()}
-        </div>
+        <section class="eb-showcase" aria-label="伊顿风物电子卡面" aria-roledescription="轮播"></section>
       </div>
     </section>
     <div class="wrap eb-newsflash"><a href="#notice/${latest[0]}">${glyph('news')}<b>最新公告</b><span>${latest[3]}</span>${icon('arrow')}</a>${bar()}</div>
@@ -297,7 +298,7 @@
         <div class="eb-card-actions">${btn('flip',flipped?'查看正面':'查看背面','inline','turn')}${btn('picture','保存卡面','inline','download')}</div>
       </section>
       <aside>
-        ${section('电子卡面','<small>伊顿风物　/　'+pad(designs.indexOf(chosen)+1)+'</small>')}
+        ${section('电子卡面','<small>伊顿风物　'+pad(designs.indexOf(chosen)+1)+' / '+pad(designs.length)+'</small>')}
         ${cardSwitch()}
         <h3>${chosen[1]}　/　${chosen[2]}</h3>
         <p class="eb-copy">切换卡面保留账户和流水。图片仅供收藏，无支付功能。</p>
@@ -521,6 +522,8 @@
   }
   const views={home,news:newsPage,notice:article,guide,branches:offices,branch,online,overview,assets,transfer,savings,activity,card:cardPage,receipt};
   function draw(enter=false){
+    removeDeck?.();
+    removeDeck=null;
     const isPersonal=personal.includes(page);
     if(isPersonal){
       person=who();snapshot=ledger.open(person);
@@ -538,6 +541,7 @@
     const top=isPersonal&&page!=='online'&&!error?headNav(page):'';
     const html=error?invalid():views[page]();
     main.innerHTML=page==='home'?html:`<div class="wrap eb-page">${caution}${top}${html}</div>`;
+    if(page==='home')removeDeck=BankDeck.mount($('.eb-showcase'),preview);
     if(!error&&page==='activity')showActivity();
     if(page==='branches')showPlaces();
     lastMinute=null;tick();
@@ -591,8 +595,13 @@
     const button=e.target.closest('button');
     if(!button||pending)return;
     const {do:cmd,design,mode:next,pocket:key,sum}=button.dataset;
-    if(design){
+    if(design&&page==='card'){
       preview=design;flipped=false;
+      // 从首页进入时链接指定了款式。手动换图同步此链接，不替用户选用卡面。
+      if(id){
+        id=design;
+        history.replaceState(history.state,'','#card/'+design);
+      }
       refresh(`[data-design="${design}"]`);return;
     }
     if(key||next){

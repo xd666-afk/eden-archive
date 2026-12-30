@@ -45,16 +45,28 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
 .eb-title .actions{margin:36px 0 13px;gap:16px 32px}
 .eb-title .act{padding-inline:25px;min-height:54px;gap:28px}
 .eb-title small{letter-spacing:.035em}
-.eb-showcase{display:grid;justify-items:center;align-self:stretch;align-content:center;padding:clamp(46px,4.6vw,84px) 0 24px;gap:clamp(32px,3vw,56px)}
-.eb-feature{width:clamp(360px,33vw,590px);max-width:89%;display:block;transform:rotate(-7deg);position:relative;isolation:isolate}
-.eb-feature:before{content:"";position:absolute;inset:0;background:#07151e;box-shadow:9px 10px 0 #07151e,9px 10px 0 1px #667f8a;z-index:-1}
-.eb-feature:hover .eb-card,.eb-feature:focus-visible .eb-card{outline:2px solid var(--ink)}
-.eb-swatch{display:flex;width:max-content;max-width:100%;align-items:stretch;background:var(--bg)}
-.eb-swatch button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;color:var(--glint);min-height:44px;min-width:94px;border:1px solid var(--line);white-space:nowrap}
-.eb-swatch button+button{border-left:0}
-.eb-swatch button span{font:12px var(--mono);color:var(--dim)}
-.eb-swatch button[aria-pressed=true]{box-shadow:inset 0 -3px var(--eden);background:var(--sheet);color:var(--ink)}
-.eb-swatch button[aria-pressed=true] span,.eb-swatch button:hover{color:var(--eden)}
+.eb-showcase{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-self:stretch;align-content:center;padding:clamp(46px,4.6vw,84px) 0 24px;gap:clamp(40px,3.9vw,72px);min-width:0}
+.eb-stage{width:clamp(344px,33vw,590px);max-width:87%;aspect-ratio:80/49;position:relative;isolation:isolate}
+.eb-pack,.eb-feature{position:absolute;inset:0}
+.eb-pack{isolation:isolate;pointer-events:none}
+main .eb-feature{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.eb-layer{position:absolute;inset:0;pointer-events:none;box-shadow:0 2px 0 #081017,0 7px 13px #04111e4a}
+.eb-layer::after{content:"";position:absolute;inset:0;background:#081723;opacity:0}
+.eb-layer[data-depth="1"]::after{opacity:.21}
+.eb-layer[data-depth="2"]::after{opacity:.39}
+@media(hover:hover){.eb-stage:hover .eb-layer[data-depth="0"] .eb-card{outline:1px solid var(--ink)}}
+.eb-controls{display:flex;align-items:stretch;width:clamp(360px,33vw,590px);max-width:100%;background:#0d171fee;border:1px solid var(--rule)}
+.eb-caption,.eb-controls button,.eb-steps{display:flex;align-items:center;justify-content:center}
+.eb-caption{gap:10px;flex:none;min-width:92px;font-size:15px;font-weight:650;white-space:nowrap}
+.eb-caption b{color:var(--eden);font:600 14px var(--mono)}
+.eb-steps{flex:1;align-items:stretch;padding:0 12px 0 1px}
+.eb-steps button{flex:1;min-width:0;padding-inline:2px}
+.eb-steps button::before{content:"";height:3px;width:100%;background:#526773;transform:skew(-22deg)}
+.eb-steps button[aria-pressed=true]::before{background:var(--eden);height:6px}
+.eb-steps button:hover::before{background:var(--ink)}
+.eb-controls [data-deck]{width:44px;min-height:44px;color:var(--glint);border-left:1px solid var(--rule)}
+.eb-controls [data-deck]:hover{color:var(--eden);background:var(--sheet)}
+.eb-controls [data-deck=pause] svg{width:17px}
 .eb-newsflash,.eb-newsflash a{display:flex;align-items:center;gap:18px}
 .eb-newsflash{background:var(--tint);border-block:1px solid var(--line);justify-content:space-between;min-height:66px}
 .eb-newsflash a{min-width:0;padding:16px 0}
@@ -84,7 +96,7 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
 @keyframes eb-entrance{from{opacity:.2;transform:translate(12px,-8px)}}
 @keyframes eb-bearing{0%,100%{transform:translate(0,0)}50%{transform:translate(35px,19px)}}
 @media(prefers-reduced-motion:no-preference){
- .eb-feature .eb-card,.eb-flip .eb-card{animation:eb-entrance .32s var(--ease)}
+ .eb-flip .eb-card{animation:eb-entrance .32s var(--ease)}
  .eb-beacon{animation:eb-bearing 16s ease-in-out infinite}
 }
 
@@ -188,8 +200,13 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
 .eb-gallery>*{width:min(100%,640px)}
 .eb-card-actions{margin-top:22px;flex-wrap:wrap}
 .eb-flip{display:block}
-.eb-manage .eb-swatch{width:100%;margin-bottom:24px}
-.eb-manage .eb-swatch button{min-width:0;min-height:52px}
+.eb-swatch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.eb-swatch button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;border:1px solid var(--rule);padding:6px 6px 9px;background:#13212b;font-weight:600;color:var(--glint)}
+.eb-mini{opacity:.76}
+.eb-swatch button small{font:12px var(--mono);margin-right:7px}
+.eb-swatch button[aria-pressed=true]{box-shadow:inset 0 -3px var(--eden);background:var(--sheet);color:var(--ink);border-color:var(--eden)}
+.eb-swatch button[aria-pressed=true] small,.eb-swatch button:hover{color:var(--eden)}
+.eb-swatch button:is(:hover,[aria-pressed=true]) .eb-mini{opacity:1}
 .eb-current{min-height:50px;font-weight:600;color:var(--eden)}
 .eb-filter{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;padding:20px var(--unit);background:var(--tint);border-block:1px solid var(--line)}
 .eb-filter .eb-check{display:flex;gap:12px;align-items:center;cursor:pointer}
@@ -249,7 +266,8 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
  .eb-title p{font-size:16px;letter-spacing:0}
  .eb-title .act{min-height:48px;padding:10px 14px;font-size:15px;gap:12px}
  .eb-hero-inner{grid-template-columns:5fr 6fr;min-height:366px}
- .eb-feature{width:min(38vw,360px);max-width:100%}
+ .eb-stage{width:min(36vw,346px)}
+ .eb-controls{width:360px}
  .eb-newsflash .service-clock{display:none}
  .eb-newsflash a{width:100%}
  .eb-newsflash a svg:last-child{margin-left:auto}
@@ -303,11 +321,15 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
  .eb-title p{font-size:15px;letter-spacing:.02em}
  .eb-title small{font-size:12px}
  .eb-title .act{min-height:46px;padding-inline:18px}
- .eb-showcase{padding:28px 0 16px;gap:24px}
- .eb-feature{width:clamp(226px,67vw,338px);max-width:90%;transform:rotate(-5deg)}
- .eb-feature:before{box-shadow:5px 6px 0 #07151e,5px 6px 0 1px #667f8a}
- .eb-swatch button{min-width:84px;gap:6px;font-size:14px}
- .eb-swatch button span{font-size:11px}
+ .eb-showcase{padding:clamp(30px,8vw,40px) 0 16px;gap:clamp(29px,8.5vw,42px)}
+ .eb-stage{width:clamp(212px,67vw,338px);max-width:78%}
+ .eb-caption{min-width:72px;gap:7px;font-size:14px}
+ .eb-caption b{font-size:12px}
+ .eb-steps{padding-right:8px}
+ .eb-controls [data-deck]{width:40px;min-height:42px}
+ .eb-swatch{gap:7px;margin-bottom:18px}
+ .eb-swatch button{padding:4px 4px 7px;font-size:14px}
+ .eb-swatch button small{font-size:11px;margin-right:5px}
  .eb-newsflash{min-height:54px}
  .eb-newsflash a{font-size:13px;gap:10px;padding:13px 0}
  .eb-newsflash a svg:first-child{width:18px}
@@ -384,7 +406,7 @@ body[data-eds="bank"] .portal-header nav{gap:clamp(22px,3.05vw,52px)}
  .eb-hero .actions{gap:14px}
  .eb-title .act{padding-inline:13px}
  .eb-hero .serial{font-size:10px}
- .eb-swatch button{min-width:77px}
+ .eb-steps button{padding-inline:1.5px}
  .eb-proof-head{font-size:15px;gap:6px}
  .eb-filter{padding:12px}
  .eb-filter .eb-check{font-size:13px}
