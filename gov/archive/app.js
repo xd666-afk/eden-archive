@@ -9,7 +9,7 @@ $('#search').innerHTML=icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"
 $('#menu').onclick=()=>$('nav').classList.toggle('show')
 $('#search').onclick=()=>find()
 $('nav').innerHTML=nav.map((t,i)=>'<a href="#'+i+'" onclick="$(\'nav\').classList.remove(\'show\')">'+Eden.symbol(['archive','planet','nature','city','stars','photo'][i])+'<span>'+t+'</span></a>').join('')
-;(window.edsLoad||(p=>p))(fetch(orbitRoot+'/eden-archive/gov/catalog.json').then(r=>{
+;(window.edsLoad||(p=>p))(fetch(orbitRoot+'/eden-archive/gov/catalog.json?v=b4b5dca75e').then(r=>{
  if(!r.ok)throw Error('Catalog HTTP '+r.status)
  return r.json()
 }).then(d=>{db=d;f=Object.keys(d);
@@ -125,7 +125,7 @@ function home(){
  stop=()=>observe.disconnect()
  Editorial.homeLinks();if(still.matches)auto=false;choose(season);timer=setInterval(()=>{if(auto&&!dlg.open&&!document.hidden)choose((season+1)%4)},15000)
 }
-function land(i){panel('<article><div class="kicker">登陆城　/　地标 0'+(i+1)+'</div><h2>'+panorama.landmarks[i][2]+'</h2><img class="land" style="object-position:'+['30%','80%','100%'][i]+' top" src="'+url(36+season)+'"><p>'+['方舟号残余船腹改建而成，保留了登陆时的曲面舰壳。外侧增设的地面支承承担舰体自重。圣殿内保存有母舰技术资料和复苏纪元历史档案。','议会大厦位于台地老城。低矮的厅室沿台地横向排列，短跨屋盖由成列肋墙支承。复苏纪元316年，议会通过重返太空的长期建设计划。','河滨钟楼位于下层站区，承担城市报时功能。钟面高于沿岸的站房和仓库，从河道与铁路线均可辨认。'][i]+'</p>'+(i===1?'<a class="row" href="/eden-archive/gov/council/">伊顿议会　↗</a>':'')+btn('登陆城概览 '+arrow,'entry(0)','row')+'</article>')}
+function land(i){panel('<article><div class="kicker">登陆城　/　地标 0'+(i+1)+'</div><h2>'+panorama.landmarks[i][2]+'</h2><img class="land" style="object-position:'+['30%','80%','100%'][i]+' top" src="'+url(36+season)+'"><p>'+['记忆圣殿是北高地方舟号遗址的名称。前部龙骨、中部的部分承重骨架及尾部推进段仍保存在此。流浪时代纪念馆负责遗址保护与远航资料的收藏、研究和展示。','议会大厦位于台地老城。低矮的厅室沿台地横向排列，短跨屋盖由成列肋墙支承。复苏纪元316年，议会通过重返太空的长期建设计划。','河滨钟楼位于下层站区，承担城市报时功能。钟面高于沿岸的站房和仓库，从河道与铁路线均可辨认。'][i]+'</p>'+(i===0?'<a class="row" href="/eden-archive/gov/memorial/#ark">流浪时代纪念馆　/　方舟遗址　↗</a>':'')+(i===1?'<a class="row" href="/eden-archive/gov/council/">伊顿议会　↗</a>':'')+btn('登陆城概览 '+arrow,'entry(0)','row')+'</article>')}
 function choose(i,m){season=i;if(m)auto=false
  document.querySelectorAll('#scene img,.seasons button:not(#play)').forEach((a,j)=>a.classList.toggle('on',j%4===i))
  $('#play').innerHTML=auto?'Ⅱ':'▶';$('#play').ariaLabel=auto?'暂停轮播':'自动轮播'}
@@ -310,7 +310,7 @@ const imageNotes={
  50:'退潮后的水流沿潮沟汇集，在三角洲滩面留下分汊水道。',
  51:'轧钢车间沿谷底轨道排列，山坡上方为分层住区。',
  52:'海岸玄武岩柱向海面延伸，云带横贯西陆火山缓坡。',
- 53:'记忆圣殿保留了方舟号的曲面船腹。沿台地增建的成列支承将舰体重量传至岩基。',
+ 53:'北高地的记忆圣殿仍保留方舟号的部分承重骨架。沿台地增建的成列支承将遗存的重量传至岩基。',
  54:'穗城粮仓、轨道与装卸场共用一座高出浅滩的平台。粮食在仓脚经低位输送廊转入河船。',
  55:'长峡河北岸的住宅依岩坎叠建。同一栋房屋的上下层入口分别通向不同标高的坡道。',
  56:'短时降雨过后，浅沟两侧的草本先行返青。储水的瓶树散布在沟外较干的砾坡上。',

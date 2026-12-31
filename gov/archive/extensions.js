@@ -90,7 +90,7 @@ const Editorial = (() => {
     opticalSets[3].push(71,72,73,81,82,83,84,85,86,87);
     opticalSets.push([74,75,76,77,88,89]);opticalPosition.push(0);
     Object.assign(imageNotes,{
-      71:'议会大厦的厅室沿上层台地展开。广场一侧是缓坡入口，右上方可见记忆圣殿保留的船腹。',
+      71:'议会大厦的厅室沿上层台地展开。广场一侧是缓坡入口，右上方可见记忆圣殿的方舟号遗存。',
       72:'半环形议席沿阶梯排布。上方的高窗为席间提供侧光，较低的平台面向各排座席。',
       73:'登陆城公共图书馆的阅览长桌沿窗设置。书架退入内侧，临窗一带可展开大幅图志。',
       74:'据《越冰船》复原。圣赫尔达号驶近南极冰崖，残存海图上未记有登陆点。',
@@ -105,7 +105,7 @@ const Editorial = (() => {
       83:'穗城西郊的温室与试验田。田块由浅渠分隔，远处为中央粮仓群。',
       84:'工人文化宫入口保留伊顿纪元八十年代的彩色玻璃拼贴画。画面表现井下作业。',
       85:'西港主街北端的一层站房。广场是港区与铁路交接处少有的开阔场地。',
-      86:'伊顿纪元105年，登陆城。联合广播播音室面向站前广场。钟楼上方露出上层台地的船腹。',
+      86:'伊顿纪元105年，登陆城。联合广播播音室面向站前广场。钟楼上方露出北高地的方舟号遗存。',
       87:'登陆城站房钟楼校时复原。钟面背后是传动轴与齿轮，窗下的收音机接收整点报时。',
       88:'伊顿纪元53年6月12日，盐坎晒网坪。木杆上的铁皮喇叭恢复播音。依《水不等人》第四节复原。',
       89:'伊顿纪元53年6月，盐坎街心井。海水越堤后，井内仍有积水。依《水不等人》第一节复原。'
@@ -142,6 +142,9 @@ const Editorial = (() => {
   const action=(href,label,tag)=>`<a class="row press-link" href="${href}"><span><small>${tag}</small>${label}</span>${E.icon('go')}</a>`;
   function additions(t,onlyLinks=false){
     const match=Object.keys(E.topics).find(k=>E.entryName(k)===t);
+    if(t==='方舟号与两个纪元')return '<div class="pub-links"><h3>关联查阅</h3>'+
+      action('/eden-archive/gov/memorial/#chronology','方舟号远航年表','流浪时代纪念馆')+
+      action('/eden-archive/gov/memorial/#ark','记忆圣殿的方舟号遗存','流浪时代纪念馆')+'</div>';
     const ref=refMap[match]||linksByName[t];if(!ref)return '';
     const [b,n,who,caseId,fig]=ref;
     const volume=E.book(b);
@@ -151,6 +154,7 @@ const Editorial = (() => {
       (caseId?action(E.caseURL(caseId),E.record(caseId).name,'议事档案'):'')+
       (who?action(E.orgURL(who),E.org(who).name,'伊顿议会　/　机构名录'):'')+
       (match==='saltbank'?action(E.entryURL('tide'),'潮位与滩面水线','自然档案　/　风暴增水')+action('/eden-archive/gov/library/#passage/shores/4/'+encodeURIComponent('高音喇叭'),'《水不等人》　听见镇名','图书馆　/　晒网坪'):'')+
+      (match==='landing'||t==='伊顿历史年表'?action('/eden-archive/gov/memorial/'+(match==='landing'?'#ark':'#chronology'),'流浪时代纪念馆','记忆圣殿　/　方舟号远航史'):'')+
       (match==='rail'?action('/eden-archive/gov/transport/#map','环山铁路运行图','伊顿公共交通网'):'')+
       (E.towns.some(t=>t.key===match)?action('/eden-archive/gov/transport/#stations/'+match,t+'站换乘与发车时刻','伊顿公共交通网'):'')+
       (match==='landing'?action('/eden-archive/gov/radio/#listen/1050917-1200/2','站钟校时，午后复走','联合广播　/　午间短讯'):'')+
@@ -164,8 +168,9 @@ const Editorial = (() => {
       <button class="cover" onclick="photo(30)"><img src="${E.image(30)}" alt="铁木河南岸所见的登陆城"></button>
       <div class="fact-strip">${stats.map(([g,v,n])=>`<div>${E.symbol(g)}<strong>${v}</strong><small>${n}</small></div>`).join('')}</div>
       <p>伊顿是新太阳的第四颗行星。北地、南地和西陆分布在相连的海洋之间。北地东岸，铁木河在入海前分成数条支汊，登陆城就坐落在三角洲北岸的台地上。</p>
-      <p>方舟号在这里降落，复苏纪元由此开始。三百一十六年后，新的纪年启用。如今老城上方仍保留着母舰的船腹，议会大厦与记忆圣殿隔着广场相望。</p>
+      <p>方舟号在这里降落，复苏纪元由此开始。三百一十六年后，新的纪年启用。如今老城上方仍保留着方舟号的部分骨架，议会大厦与记忆圣殿隔着广场相望。</p>
       <div class="atlas-doors">${[['#1','planet','行星探索'],['#2','nature','自然档案'],['#3','city','文明档案'],['#5','photo','馆藏影像']].map(([url,s,n])=>`<a href="${url}">${E.symbol(s)}${n}${E.icon('go')}</a>`).join('')}</div>
+      ${action('/eden-archive/gov/memorial/','流浪时代纪念馆','北高地　/　方舟号遗址')}
       ${action(referenceURL(12),'伊顿历史年表','图书馆　/　历史')}</article>`);
   }
   function entryView(i){
@@ -195,7 +200,7 @@ const Editorial = (() => {
   }
   function resultsFor(q){
     const row=(href,t,note)=>`<a class="row portal-hit" href="${href}"><span>${t}</span><small>${note}　↗</small></a>`;
-    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网')+row('/eden-archive/gov/measure/','计量标准与历表','伊顿计量局')+row('/eden-archive/gov/space/','新太阳系天体名录','伊顿太空探索总局')+row('/eden-archive/gov/services/','居民登记、票证与求助','伊顿居民服务网')+row('/eden-archive/gov/post/','收寄邮件与查询邮路','伊顿邮政局')+row('/eden-archive/gov/bank/','个人网银与服务网点','伊顿中央银行');
+    if(!q)return row('/eden-archive/gov/#0/overview','伊顿概览','文明档案馆')+row('/eden-archive/gov/library/#rack','馆藏书架与专题文献','伊顿图书馆')+row('/eden-archive/gov/council/','议会机构与议事档案','伊顿议会')+row('/eden-archive/gov/radio/','生活短讯与往期回听','伊顿联合广播电台')+row('/eden-archive/gov/transport/','列车时刻与车票','伊顿公共交通网')+row('/eden-archive/gov/measure/','计量标准与历表','伊顿计量局')+row('/eden-archive/gov/space/','新太阳系天体名录','伊顿太空探索总局')+row('/eden-archive/gov/services/','居民登记、票证与求助','伊顿居民服务网')+row('/eden-archive/gov/post/','收寄邮件与查询邮路','伊顿邮政局')+row('/eden-archive/gov/bank/','个人网银与服务网点','伊顿中央银行')+row('/eden-archive/gov/memorial/','流浪时代纪念馆','方舟号遗址与远航史料');
     const items=[];
     for(const [href,label,org,terms] of [
       ['services/','伊顿居民服务网','服务大厅','生活服务 办事 居民登记 居民卡'],
@@ -203,8 +208,23 @@ const Editorial = (() => {
       ['services/#help','求助与报修','伊顿居民服务网','设施 临时用水 失物招领 邻里协助 邮件查找'],
       ['post/','伊顿邮政局','北地邮路','邮单 邮票 邮件查询 邮局网点 南原站北邮局 水站街'],
       ['post/#send','填写邮单','伊顿邮政局','寄信 寄件 包裹 明信片 挂号 快邮 投递 揽收'],
+      ['memorial/','流浪时代纪念馆','北高地 · 记忆圣殿','方舟号遗址 远航 火星 北高地 记忆圣殿 登陆城 历史年表 船内生活 远航人物 航行史料 历史馆藏 天然降水 memorial'],
       ['bank/','伊顿中央银行','公众与企业金融服务','伊顿银行 公众银行 企业银行 工资代发 货币管理 权益保障 筹 个人网银 个人网上银行 模拟账户 银行卡 金融 余额 资产 转账 储蓄 交易流水 电子回单 银行网点']
     ])if(E.match(label+' '+terms,q))items.push(row('/eden-archive/gov/'+href,label,org));
+    const memorial=window.WanderingIndex;
+    if(memorial){
+      const url='/eden-archive/gov/memorial/', name='流浪时代纪念馆';
+      const hits=[];
+      for(const [group,kind] of [['people','person'],['events','event'],['items','item']]){
+        for(const entry of memorial[group]){
+          const title=entry.name||entry.title, code=kind==='item'?entry.id:'';
+          if(E.match([code,title,entry.en,entry.epithet,entry.role,entry.type,entry.summary].join(' '),q))
+            hits.push(row(url+'#'+kind+'/'+entry.id,E.esc(title),name+(code?'　/　'+code:'')));
+        }
+      }
+      items.push(...hits.slice(0,6));
+      if(hits.length>6)items.push(row(url+'#collection?q='+encodeURIComponent(q),'在馆藏目录中检索',name));
+    }
     if(E.match('伊顿太空探索总局 天文 新太阳系 星历 观测',q))items.push(row('/eden-archive/gov/space/','伊顿太空探索总局','新太阳系 · 天体观测与星历'));
     for(const o of window.NovaSol||[])if(E.match([o.name,o.latin,o.type,o.tags].join(' '),q))items.push(row('/eden-archive/gov/space/#body/'+o.id,o.name,'伊顿太空探索总局　/　'+o.type));
     if(E.match('伊顿计量局 计量标准 统一授时 长度 质量 容积 温度 历表 送检 采购',q))items.push(row('/eden-archive/gov/measure/','伊顿计量局','计量标准 · 统一授时'));

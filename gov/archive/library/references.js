@@ -21,7 +21,7 @@
   }));
   E.loadReferences=async()=>{
     try{
-      const r=await fetch('/eden-archive/gov/catalog.json');
+      const r=await fetch('/eden-archive/gov/catalog.json?v=b4b5dca75e');
       if(!r.ok)throw Error('catalog');
       const db=await r.json(),docs=new Map(E.references.map(b=>[b.name+'.md',b]));
       const path=src=>{

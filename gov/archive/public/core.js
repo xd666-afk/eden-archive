@@ -42,6 +42,7 @@ window.Eden = (() => {
     space:'M1 19 16 6l-6 13-4-2-5 4zM18 0l1.6 4.5L24 6l-4.4 1.5L18 12l-1.6-4.5L12 6l4.4-1.5zM8 22a11 11 0 0 0 14-10h-3A8 8 0 0 1 9 19z',
     services:'M3 3h18v18H3zM5 5v14h14V5zM9 10a3 3 0 1 1 6 0 3 3 0 1 1-6 0M7 18v-2l3-2h4l3 2v2z',
     bank:'M1 6 12 0l11 6v3L12 3 1 9zm0 12 11 6 11-6v-3l-11 6-11-6zM8 8l4-2 4 2v8l-4 2-4-2zm-7 3 5-2v6l-5-2zm22 0v2l-5 2V9z',
+    memorial:'M2 18V9a10 8 0 0 1 20 0v9h-3V9A7 5 0 0 0 5 9v9zm5 0V10a5 4 0 0 1 10 0v8h-3v-8a2 1.6 0 0 0-4 0v8zm-6 2h22v3H1z',
     post:'M1 5h22l-11 8zM1 8l11 8 11-8v12H1z',
     compass:'M12 1l10 11-10 11L2 12zM12 5l-3 10 3-1 3 1z'
   };
@@ -62,7 +63,8 @@ window.Eden = (() => {
       ['space','伊顿太空探索总局','Space Exploration','/eden-archive/gov/space/'],
       ['services','伊顿居民服务网','Resident Services','/eden-archive/gov/services/'],
       ['post','伊顿邮政局','Postal Service','/eden-archive/gov/post/'],
-      ['bank','伊顿中央银行','Central Bank','/eden-archive/gov/bank/']
+      ['bank','伊顿中央银行','Central Bank','/eden-archive/gov/bank/'],
+      ['memorial','流浪时代纪念馆','Wandering Era','/eden-archive/gov/memorial/']
     ];
     const root=document.createElement('div');
     root.className='eden-net';
@@ -92,7 +94,8 @@ window.Eden = (() => {
       space:['space/mark','伊顿太空探索总局','SPACE EXPLORATION'],
       services:['services/mark','伊顿居民服务网','RESIDENT SERVICES'],
       post:['post/mark','伊顿邮政局','POSTAL SERVICE'],
-      bank:['bank/mark','伊顿中央银行','CENTRAL BANK']
+      bank:['bank/mark','伊顿中央银行','CENTRAL BANK'],
+      memorial:['memorial/mark','流浪时代纪念馆','MEMORIAL']
     }[site];
     const head=document.querySelector('.portal-header');
     head.innerHTML='<a class="portal-logo" href="/eden-archive/gov/'+site+'/"><img src="/eden-archive/gov/archive/'+mark+'.svg" alt=""><div>'+name+'<small>EDEN '+subtitle+'</small></div></a>'+

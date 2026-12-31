@@ -13,7 +13,8 @@
    space:['system','objects','ephemeris','history','questions'],
    services:['hall','permits','help','cases'],
    post:['home','send','track','offices','mail'],
-   bank:['home','online','business','currency','finance','branches','guide','rights','news']
+   bank:['home','online','business','currency','finance','branches','guide','rights','news'],
+   memorial:['home','chronology','people','ark','collection','life','events','research','visit','notices']
  };
  const details={
    council:{office:['offices',1],record:['records',1]},
@@ -26,7 +27,8 @@
      activity:['online',1],card:['online',1],requests:['online',1],orders:['online',2],order:['online',3],
      receipt:['online',2],apply:['online',2],request:['online',3],payment:['business',1],payroll:['business',1],
      stages:['business',1],credit:['business',1],journal:['business',1],filings:['business',1],deal:['business',2],
-     file:['business',2],filing:['business',3],voucher:['business',2],notice:['news',1],branch:['branches',1]}
+     file:['business',2],filing:['business',3],voucher:['business',2],notice:['news',1],branch:['branches',1]},
+   memorial:{year:['chronology',1],person:['people',1],item:['collection',1],event:['events',1],study:['research',1],notice:['notices',1]}
  };
  const sites=Object.keys(sections);
  const base=new URL('../',document.currentScript.src).pathname;

@@ -11,6 +11,7 @@
   ['measure/','伊顿计量局','计量标准　/　统一授时','measure/mark.svg','波洛 潮汐 日历 时间 温度 长度 质量 容积 锭 格 量 保障温标 团体采购 器具 送检 EUT'],
   ['council/','伊顿议会','议会机构　/　公共事务','parliament.svg','政府 行政 议员 机构 部门 委员会 议案 委员厅 登陆城 parliament'],
   ['#0','伊顿文明档案馆','行星探索　/　自然与文明影像','','地理 世界 地图 城市 历史 地表 卫星 深空 生态 照片 档案馆 典藏 archive 北地 南地 西陆 登陆城 穗城 新港 铁岭 南原 西港'],
+  ['memorial/','流浪时代纪念馆','方舟号遗址　/　远航史料','memorial/mark.svg','记忆圣殿 登陆城 北高地 历史年表 远航人物 船内生活 火星 史料 馆藏 方舟公约 天然降水 memorial '+Object.values(window.WanderingIndex||{}).flat().map(r=>[r.id,r.title,r.name,r.en,r.role,r.summary].join(' ')).join(' ')],
   ['library/','伊顿图书馆','阅读馆藏　/　地方文献','library/mark.svg','书 阅读 小说 水不等人 铁轨两端 穿山行记 越冰船 文学 书架 图书馆 登陆城 library'],
   ['radio/','伊顿联合广播电台','收听广播　/　生活短讯','radio/mark.svg','新闻 电台 声音 播送 节目 快讯 登陆城 radio'],
   ['transport/','伊顿公共交通网','查车次　/　票价与换乘','transport/mark.svg','交通 车票 公交 火车 车站 铁路 列车 时刻表 车次 票夹 运行图 北境线 南麓线 登陆城 新港 铁岭 南原 穗城 西港 灰湖 石台驿 北原镇 东门镇 西峡口 三号工棚 十九号水站 环山铁路 transport'],
