@@ -41,6 +41,7 @@ main *,main *:before,main *:after{min-width:0}
 @media(max-height:450px){.portal-header{position:relative}.era-block>header{position:static!important}}
 /* 封面以右侧完整推进段为构图边界。窄屏将图版移到标题下方。 */
 .frontispiece{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(470px,39.5vw,740px);background:#0e1921;border-bottom:1px solid var(--line)}
+.frontispiece.text-only{min-height:0}
 .frontispiece figure{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .site-art{height:100%;width:100%;object-fit:cover;object-position:right 52%}
 .frontispiece .site-art{position:absolute;right:0;max-width:2060px}
@@ -264,6 +265,7 @@ main .button:not(.ghost):focus-visible{outline-color:var(--ink)!important;outlin
 .ark-parts h2,.area-map h3{margin:12px 0;font-size:clamp(18px,1.46vw,24px)}
 .ark-parts .note{grid-column:1/-1}
 .arrival{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;background:var(--tint);border:1px solid var(--line)}
+.arrival.text-only{display:block}
 .arrival>div{padding:clamp(23px,3vw,55px)}
 .arrival h2{font-size:clamp(21px,2vw,30px)}
 .arrival h2 svg,.area-map svg{color:var(--eden);width:28px;height:28px;vertical-align:-.18em}
@@ -295,6 +297,7 @@ main .button:not(.ghost):focus-visible{outline-color:var(--ink)!important;outlin
  .frontispiece{display:flex;flex-direction:column-reverse;align-items:stretch}
  .frontispiece figure::after{background:linear-gradient(180deg,#111e26,transparent 26%)}
  .frontispiece figcaption{font-size:10px;right:var(--pad);bottom:10px;padding:3px 7px}
+ .frontispiece.text-only .opening{padding-bottom:clamp(30px,7.9vw,48px)}
  .opening{position:relative;z-index:1;padding-top:clamp(30px,7.9vw,48px);padding-bottom:0}
  .opening .rubric{font-size:12px;letter-spacing:.04em;gap:10px}
  .opening h1{font-size:clamp(32px,9.45vw,55px);margin:17px 0 9px}

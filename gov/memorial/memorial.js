@@ -62,7 +62,13 @@
     }
     return `<nav class="pager" aria-label="相邻记录">${neighbour(-1)}<a href="${backTo(key)}">${icon('index')}<span>${order[key]}</span></a>${neighbour(1)}</nav>`
   }
-  const heroImage = `<img class="site-art" src="keel.svg?v=2d70b308cc" width="1600" height="710" alt="北高地遗址示意。裸露的前部龙骨延伸至中段的承重骨架，尾部保留推进段。">`
+  const heroImage = `<img class="site-art" loading="lazy" fetchpriority="high" src="keel.svg?v=2d70b308cc" width="1600" height="710" alt="北高地遗址示意。裸露的前部龙骨延伸至中段的承重骨架，尾部保留推进段。">`
+  // 图版可独立加载。网络中断时沿用图下的构件说明，撤去失去参照的编号与图注。
+  main.addEventListener('error',({target})=>{
+    if(!target.matches?.('img.site-art'))return
+    target.closest('.frontispiece,.arrival')?.classList.add('text-only')
+    target.closest('figure')?.remove()
+  },true)
   const artLabel = `<figcaption>方舟号遗址　/　形态示意</figcaption>`
   const locationName = '登陆城　·　北高地　·　记忆圣殿'
 
