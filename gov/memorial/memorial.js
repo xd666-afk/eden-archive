@@ -109,7 +109,7 @@
         <p class="intro-copy">一页课堂作业，一份百年纪念记录，一次地表勘测。写下第一份和最后一份记录的人，相隔159年。</p>
         <div class="excerpt-row">${quotes.map(([n,text])=>{
           const d=documents.find(r=>r.item===fm(n))
-          return `<a class="excerpt" href="#item/${d.item}"><small>${d.period}　/　${d.item}</small><blockquote>“${text}”</blockquote><span>${d.title}${icon('arrow')}</span></a>`
+          return `<a class="excerpt" href="#item/${d.item}">${plateImage(d.item)}<small>${d.period}　/　${d.item}</small><blockquote>“${text}”</blockquote><span>${d.title}${icon('arrow')}</span></a>`
         }).join('')}</div>
         <div class="essays-link">${jump('#life','船内生活')}${jump('#research','研究档案')}${jump('#year/0','启航后的第一份公共广播')}</div>
       </section>
@@ -276,28 +276,126 @@
       ...events.filter(e=>e.items.includes(n)).map(e=>e.title),doc?.by,doc?.title,...(doc?.text||[])]
     return {item,record,doc,corpus:corpus.join(' ')}
   })
+  // 复原图不改变档案的来源与保存状态。没有图版时仍可查阅全文和原有目录。
+  const plates=window.VoyagePlates||{}
+  const hasPlates=items.some(it=>plates[it.id])
+  function plateImage(id,full=false){
+    const plate=plates[id]
+    if(!plate)return ''
+    const {width,height,alt}=plate
+    const src=`plates/${full?'':'thumbs/'}${id}.webp`
+    const image=`<img class="museum-image" src="${src}" width="${width}" height="${height}" alt="复原示意。${esc(alt)}" loading="lazy" decoding="async"${full?' fetchpriority="high"':''}>`
+    if(!full)return `<figure class="plate-thumb">${image}<figcaption>复原示意</figcaption></figure>`
+    return `<figure class="plate-detail">
+      <button type="button" id="inspect-plate" aria-haspopup="dialog">${image}
+        <span>${icon('search')}查看大图</span>
+      </button>
+      <figcaption><strong>${id}　/　复原示意</strong>${jump('#notice/sources','馆藏标识说明')}</figcaption>
+    </figure>`
+  }
+  function showPlate(trigger){
+    const img=$('img',trigger)
+    const viewer=document.createElement('dialog')
+    viewer.className='plate-viewer'
+    viewer.setAttribute('aria-labelledby','viewer-title')
+    viewer.innerHTML=`<div class="viewer-head">
+      <div><small>${esc($('.page-lead .rubric').textContent)}　/　复原示意</small><h2 id="viewer-title">${esc($('.page-lead h1').textContent)}</h2></div>
+      <button type="button" id="plate-scale" aria-pressed="false" aria-controls="plate-window">放大</button>
+      <button type="button" id="plate-close" aria-label="关闭大图" autofocus>${icon('close')}</button>
+    </div><div tabindex="0" role="region" id="plate-window" aria-label="展品图版，放大后可用方向键、拖动或滑动查看"></div>`
+    const frame=$('#plate-window',viewer),scale=$('#plate-scale',viewer)
+    const image=img.cloneNode()
+    image.loading='eager'
+    image.draggable=false
+    image.onerror=()=>viewer.close()
+    frame.append(image)
+    function zoom(x=.5,y=.5){
+      const large=frame.classList.toggle('enlarged')
+      scale.textContent=large?'还原':'放大'
+      scale.setAttribute('aria-pressed',String(large))
+      if(large){
+        frame.scrollLeft=x*image.clientWidth-frame.clientWidth/2
+        frame.scrollTop=y*image.clientHeight-frame.clientHeight/2
+        frame.focus({preventScroll:true})
+      }
+    }
+    scale.onclick=()=>zoom()
+    let drag,moved=false
+    image.onpointerdown=e=>{
+      moved=false
+      if(!frame.classList.contains('enlarged')||e.pointerType!=='mouse'||e.button!==0)return
+      image.setPointerCapture(e.pointerId)
+      drag={x:e.clientX,y:e.clientY,left:frame.scrollLeft,top:frame.scrollTop}
+    }
+    image.onpointermove=e=>{
+      if(!drag)return
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+      if(!moved&&Math.hypot(dx,dy)<4)return
+      moved=true
+      frame.scrollTo(drag.left-dx,drag.top-dy)
+    }
+    image.onlostpointercapture=()=>{drag=null}
+    image.onclick=e=>{
+      if(moved)return
+      const r=image.getBoundingClientRect()
+      zoom((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+    }
+    frame.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}
+    }
+    $('#plate-close',viewer).onclick=()=>viewer.close()
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+    viewer.onclose=()=>viewer.remove()
+    document.body.append(viewer)
+    viewer.showModal()
+  }
+  main.addEventListener('error',({target})=>{
+    if(target.matches?.('img.museum-image'))target.closest('figure')?.remove()
+  },true)
+  main.addEventListener('click',e=>{
+    const button=e.target.closest('#inspect-plate')
+    if(button)showPlate(button)
+  })
+
   function collection(query){
     const key=query.get('type'), selected=types.includes(key)?key:''
-    return page('collection',lead('历史馆藏','本期目录　/　'+items.length+' 项','检索馆藏编号、名称、关联人物或文中用语。原件的保存情况与本页可查阅的内容分别标明。')+
+    const list=query.get('view')==='list'||!hasPlates
+    const modes=hasPlates?`<div class="catalog-modes" role="group" aria-label="馆藏视图">
+      <button type="button" aria-controls="records" aria-pressed="${!list}" data-view="gallery">${icon('list')}图版</button>
+      <button type="button" aria-controls="records" aria-pressed="${list}" data-view="list">${icon('index')}列表</button>
+    </div>`:''
+    return page('collection','<div class="collection-head">'+lead('历史馆藏','本期目录　/　'+items.length+' 项',hasPlates?'图版均为<a href="#notice/sources" class="source-key" aria-label="复原示意，查看馆藏标识说明">复原示意</a>。保存情况见各条目。':'可按馆藏编号、名称、人物或文中用语检索。')+
       `<form class="query-box" role="search">
         <label for="query">${icon('search')}<span>检索馆藏</span></label>
-        <input type="search" id="query" maxlength="120" autocomplete="off" value="${esc(query.get('q')||'')}" placeholder="编号、人物或关键词">
+        <input type="search" id="query" aria-label="检索馆藏" maxlength="120" autocomplete="off" value="${esc(query.get('q')||'')}" placeholder="编号、人物或关键词">
         <button type="reset">重置</button>
-      </form>
-      ${filters([['','全部'],...types.map(t=>[t,t])],selected,'按类别筛选')}
-      <div class="results-bar"><span id="result-count" role="status"></span>${jump('#notice/sources','馆藏标识说明')}</div>
-      <div id="records"></div>
+      </form></div>
+      <div class="catalog-tools">${filters([['','全部'],...types.map(t=>[t,t])],selected,'按类别筛选')}
+      <div class="results-bar"><span id="result-count" role="status"></span>${hasPlates?modes:jump('#notice/sources','馆藏标识说明')}</div></div>
+      <div id="records" class="${list?'':'plate-grid'}"></div>
       <section class="other-reads">${titleRow('六份展读资料')}
         <p class="note">首份公共广播附于启航记录，其余五份收录在本期馆藏目录内。</p>
         <div class="more-docs">${documents.map(d=>mini(d.item?'#item/'+d.item:'#year/0',d.title,d.period+'　/　'+d.label)).join('')}</div>
       </section>`)
   }
+  function entry({item,record},gallery){
+    if(gallery)return `<a class="plate-card" href="#item/${item.id}">
+      ${plateImage(item.id)}
+      <div class="plate-label">
+        <div><small>${item.id}</small><span>${item.type}</span>${icon('arrow')}</div>
+        <h2>${item.title}</h2>
+        <div><span>${record.period}</span><span>${record.status}</span></div>
+      </div>
+    </a>`
+    return `<a class="object-row" href="#item/${item.id}">
+      <small>${item.id}</small><span>${item.type}</span><div><h2>${item.title}</h2><p>${item.summary}</p></div>
+      <span>${record.period}</span><span>${record.status}</span>${icon('arrow')}</a>`
+  }
   function updateResults(type,q){
     const matches=combinations.filter(({item,corpus})=>(!type||type===item.type)&&E.match(corpus,q))
+    const box=$('#records'),gallery=box.classList.contains('plate-grid')
     $('#result-count').textContent=`匹配 ${matches.length} 项　/　共 ${items.length} 项`
-    $('#records').innerHTML=matches.length?matches.map(({item,record})=>`<a class="object-row" href="#item/${item.id}">
-      <small>${item.id}</small><span>${item.type}</span><div><h2>${item.title}</h2><p>${item.summary}</p></div>
-      <span>${record.period}</span><span>${record.status}</span>${icon('arrow')}</a>`).join(''):
+    box.innerHTML=matches.length?matches.map(row=>entry(row,gallery)).join(''):
       `<div class="no-items"><h2>未找到匹配的馆藏</h2><p>可减少关键词或清除类别限制。</p><button class="button ghost" id="reset-empty" type="button">重置筛选</button></div>`
   }
   function itemView(item){
@@ -306,12 +404,12 @@
     const reverse=records.filter(row=>row.also.includes(n)).map(numberOf)
     const toc=unique([...record.also,...reverse]).filter(other=>other!==n)
     const relatedYears=years.filter(related).map(y=>y.year)
-    const photos=item.type==='影像'?'本页提供影像说明，未附原始图版。':''
+    const photos=item.type==='影像'?'原始影像未在此展出。图版中的场景依据档案说明复原。':''
     const sheet=info([['所属时期',record.period],['资料载体',record.medium],['展示形式',record.status],['保存情况',record.preservation]])
     const side=refs({people:item.people,events:indexLinks(events.filter(related)),items:toc,years:relatedYears,studies:indexLinks(studies.filter(related))},'对照馆藏')
     const paired={26:[43,'159年后 · 地表勘测报告'],43:[26,'159年前 · 课堂里的雨'],45:[1,'同一座船厂 · 沃恩的工作证'],1:[45,'同一座船厂 · 方舟号宣传册']}
     const forward=paired[n]?jump('#item/'+fm(paired[n][0]),paired[n][1]):''
-    const body=`${documentView(doc)}<section class="interpretation"><h2>馆藏说明</h2><p>${record.body}</p>${photos?`<p class="note">${photos}</p>`:''}</section>${diagram(item.id)}${sheet}${forward}`
+    const body=`${plateImage(item.id,true)}${documentView(doc)}<section class="interpretation"><h2>馆藏说明</h2><p>${record.body}</p>${photos?`<p class="note">${photos}</p>`:''}</section>${diagram(item.id)}${sheet}${forward}`
     return page('item',crumb('collection')+lead(item.title,item.id+'　/　'+item.type)+content(body,side)+adjacent('collection',items,item,'item',it=>it.id+' · '+it.title))
   }
 
@@ -374,6 +472,7 @@
         const params=new URLSearchParams()
         if(stage)params.set(isYears?'stage':'type',stage)
         if(q)params.set('q',q)
+        if(!isYears&&hasPlates&&!box.classList.contains('plate-grid'))params.set('view','list')
         history.replaceState(history.state,'','#'+key+(params.toString()?'?'+params:''))
       }
       filtered.set(key,location.hash)
@@ -398,6 +497,14 @@
         e.target.value=''
       }
     }else{
+      const modes=[...main.querySelectorAll('.catalog-modes button')]
+      modes.forEach(mode=>mode.onclick=()=>{
+        if(mode.getAttribute('aria-pressed')==='true')return
+        window.edsPanel?.(box,mode)
+        modes.forEach(b=>b.setAttribute('aria-pressed',String(b===mode)))
+        box.classList.toggle('plate-grid',mode.dataset.view==='gallery')
+        render()
+      })
       search.oninput=()=>render()
       search.form.onsubmit=e=>{
         e.preventDefault()
@@ -479,6 +586,7 @@
   })
   history.scrollRestoration='manual'
   function route(event){
+    $('.plate-viewer[open]')?.close()
     const fragment=location.hash.slice(1)
     const split=fragment.indexOf('?')
     const path=split===-1?fragment:fragment.slice(0,split)
